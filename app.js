@@ -1,5 +1,6 @@
 import { firebaseConfig } from './config.js';
 import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js';
+import { mountTopics } from './topics.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, doc, onSnapshot, setDoc, getDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
@@ -27,7 +28,7 @@ let me = null, isGoogle = false, ownerUid = null, owner = false, pendingName = '
 let sets = [], setsReady = false, results = [], lvlFilter = '', loadErr = '';
 let prog = { name: '', sets: {}, days: [] }, progReady = false;
 let tab = 'home', cur = null, act = null, st = null, edit = null, delAsk = null, busy = false;
-let unsubs = [], speakOff = null, learners = [];
+let unsubs = [], speakOff = null, topicsOff = null, learners = [];
 
 const fmt = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => fmt(new Date());
@@ -94,7 +95,7 @@ function renderStats() {
   const n = streakOf(prog.days);
   statsEl.innerHTML = `<span>Cześć, <b>${esc(prog.name || 'kursancie')}</b>!</span><span>Seria: <b>${n}</b> ${n === 1 ? 'dzień' : 'dni'}</span><span>Ukończone ćwiczenia: <b>${doneOf(prog)}</b></span>`;
 }
-function renderNav() { nav.innerHTML = me ? `<button data-tab="home" class="${tab !== 'teacher' && tab !== 'speak' ? 'on' : ''}">Materiały</button><button data-tab="speak" class="${tab === 'speak' ? 'on' : ''}">Mów śmiało</button>` + (owner ? `<button data-tab="teacher" class="${tab === 'teacher' ? 'on' : ''}">Panel nauczyciela</button>` : '') : ''; }
+function renderNav() { nav.innerHTML = me ? `<button data-tab="home" class="${tab !== 'teacher' && tab !== 'speak' && tab !== 'topics' ? 'on' : ''}">Materiały</button><button data-tab="speak" class="${tab === 'speak' ? 'on' : ''}">Mów śmiało</button>` + (owner ? `<button data-tab="teacher" class="${tab === 'teacher' || tab === 'topics' ? 'on' : ''}">Panel nauczyciela</button>` : '') : ''; }
 function renderFoot() {
   if (!me) { foot.innerHTML = ''; return; }
   const parts = [];
@@ -104,12 +105,13 @@ function renderFoot() {
   if (!owner) parts.push(`<button data-a="teach">Panel nauczyciela</button>`);
   foot.innerHTML = parts.join(' · ');
 }
-function leaveSpeak() { if (speakOff) { speakOff(); speakOff = null; } }
+function leaveSpeak() { if (speakOff) { speakOff(); speakOff = null; } if (topicsOff) { topicsOff(); topicsOff = null; } }
 function render() {
   renderNav(); renderStats(); renderFoot();
-  if (tab !== 'speak' || !me) leaveSpeak();
+  if ((tab !== 'speak' && speakOff) || (tab !== 'topics' && topicsOff) || !me) leaveSpeak();
   if (!me) return renderLogin();
   if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast }); return; }
+  if (tab === 'topics' && owner) { if (!topicsOff) { topicsOff = mountTopics(app, { db, toast, back: () => { tab = 'teacher'; render(); scrollTo(0, 0); } }); scrollTo(0, 0); } return; }
   if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
 function safeRender() { if (!me || tab === 'home' || (tab === 'teacher' && !edit) || (tab === 'set' && !act)) render(); }
 
@@ -229,7 +231,7 @@ function speakSection() {
   const ls = learners.filter(l => l.stats?.n).sort((a, b) => (b.stats.last || 0) - (a.stats.last || 0));
   const mins = ms => ms >= 60000 ? Math.round(ms / 60000) + ' min' : Math.round(ms / 1000) + ' s';
   const avg = (t, k) => (t[k] / t.rated).toFixed(1).replace('.', ',');
-  return `<section><h2 class="h">Mów śmiało: postępy kursantów</h2>${ls.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Ostatnio</th><th>Poziom</th><th>Ćwiczenia</th><th>Czas mówienia</th><th>Seria</th><th>Stres przed → po</th></tr></thead><tbody>${ls.map(l => { const t = l.stats; return `<tr><td><strong>${esc(l.name || 'Bez imienia')}</strong>${l.id === me.uid ? ' <span class="small mute">(Ty)</span>' : ''}</td><td>${t.last ? esc(new Date(t.last).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })) : '–'}</td><td>${esc(l.level)}: ${esc(STEPS[(l.level || 1) - 1]?.name || '')}</td><td>${t.n}</td><td>${mins(t.ms || 0)}</td><td>${speakStreak(t.days)} ${speakStreak(t.days) === 1 ? 'dzień' : 'dni'}</td><td>${t.rated ? avg(t, 'before') + ' → ' + avg(t, 'after') : '–'}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Gdy kursanci zrobią pierwsze ćwiczenie w „Mów śmiało”, zobaczysz tu ich postępy.</p>'}</section>`;
+  return `<section><div class="top" style="margin-bottom:12px"><h2 class="h" style="margin:0">Mów śmiało</h2><button data-a="topics">Tematy i pytania do ćwiczeń</button></div><h3 style="margin:0 0 12px">Postępy kursantów</h3>${ls.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Ostatnio</th><th>Poziom</th><th>Ćwiczenia</th><th>Czas mówienia</th><th>Seria</th><th>Stres przed → po</th></tr></thead><tbody>${ls.map(l => { const t = l.stats; return `<tr><td><strong>${esc(l.name || 'Bez imienia')}</strong>${l.id === me.uid ? ' <span class="small mute">(Ty)</span>' : ''}</td><td>${t.last ? esc(new Date(t.last).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })) : '–'}</td><td>${esc(l.level)}: ${esc(STEPS[(l.level || 1) - 1]?.name || '')}</td><td>${t.n}</td><td>${mins(t.ms || 0)}</td><td>${speakStreak(t.days)} ${speakStreak(t.days) === 1 ? 'dzień' : 'dni'}</td><td>${t.rated ? avg(t, 'before') + ' → ' + avg(t, 'after') : '–'}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Gdy kursanci zrobią pierwsze ćwiczenie w „Mów śmiało”, zobaczysz tu ich postępy.</p>'}</section>`;
 }
 
 const CLAUDE_PROMPT = `Jestem nauczycielką angielskiego. Z materiału z lekcji, który załączam, przygotuj ćwiczenia dla polskich kursantów. Opieraj się na słownictwie, gramatyce i tematach z materiału. Poziom dobierz do materiału.
@@ -419,6 +421,7 @@ app.addEventListener('click', async e => {
     document.getElementById('lr').innerHTML = `<div class="fb ${pct >= 70 ? 'ok' : 'bad'}">Wynik: ${ok} z ${st.qs.length} (${pct}%)</div><div class="row"><button data-a="act" data-v="listen">Posłuchaj jeszcze raz</button><button class="ghost" data-a="leave">Inne ćwiczenie</button></div>`;
   }
   else if (a === 'readDone') finish(100);
+  else if (a === 'topics') { tab = 'topics'; edit = null; act = null; render(); }
   else if (a === 'new') { tab = 'teacher'; edit = {}; act = null; render(); scrollTo(0, 0); }
   else if (a === 'sample') { try { await setDoc(doc(db, 'sets', 'sample-travel'), { ...SAMPLE, created: Date.now(), updated: Date.now() }); toast('Dodano przykładowy zestaw.'); } catch { toast('Nie udało się dodać zestawu.'); } }
   else if (a === 'edit') { const s = sets.find(x => x.id === v); if (s) { tab = 'teacher'; edit = { ...s }; act = null; render(); scrollTo(0, 0); } }
