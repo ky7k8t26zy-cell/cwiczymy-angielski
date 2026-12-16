@@ -155,7 +155,7 @@ export function mountSpeak(root, ctx) {
   function begin() {
     ex.before = +$('#ms-before').value; ex.started = true;
     if (ex.level === 1) ex.items = ['Hi, my name is ' + (P.name || 'Alex') + '.', ...pick(SENT, 4)];
-    if (ex.level === 3) { ex.t = pick(TOPICS, 1)[0]; ex.topic = ex.t.topic; }
+    if (ex.level === 3) { const own = (ctx.topics?.() || []).map(t => ({ topic: String(t.topic), pl: String(t.pl || ''), hints: Array.isArray(t.hints) ? t.hints.map(String) : [] })); ex.t = pick(own.length ? own : TOPICS, 1)[0]; ex.topic = ex.t.topic; }
     if (ex.level === 2 || ex.level === 4) { ex.qs = pick(QS, QS.length); const first = `Hi ${P.name || 'there'}! ` + (ex.level === 2 ? ex.qs[0] : 'How are you today?'); ex.log.push(['ai', first]); }
     draw();
     if (ex.log.length) speakIfOn(ex.log[0][1]);

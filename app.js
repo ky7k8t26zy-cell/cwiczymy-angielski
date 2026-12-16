@@ -27,7 +27,11 @@ let me = null, isGoogle = false, ownerUid = null, owner = false, pendingName = '
 let sets = [], setsReady = false, results = [], lvlFilter = '', loadErr = '';
 let prog = { name: '', sets: {}, days: [] }, progReady = false;
 let tab = 'home', cur = null, act = null, st = null, edit = null, delAsk = null, busy = false;
-let unsubs = [], speakOff = null, learners = [];
+let unsubs = [], speakOff = null, learners = [], speakTopics = [];
+const isFuture = d => /^\d{4}-\d\d-\d\d$/.test(d || '') && d > today();
+const shown = s => s.visible !== false && !isFuture(s.from);
+const plDate = d => { const [y, m, dd] = String(d).split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); };
+const fromBadge = d => isFuture(d) ? `<span class="lvl" style="background:var(--sun);color:#1f1c2e">Od ${esc(plDate(d))}</span>` : '';
 
 const fmt = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => fmt(new Date());
@@ -109,7 +113,7 @@ function render() {
   renderNav(); renderStats(); renderFoot();
   if (tab !== 'speak' || !me) leaveSpeak();
   if (!me) return renderLogin();
-  if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast }); return; }
+  if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast, topics: () => speakTopics.filter(t => !isFuture(t.from) && t.topic) }); return; }
   if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
 function safeRender() { if (!me || tab === 'home' || (tab === 'teacher' && !edit) || (tab === 'set' && !act)) render(); }
 
@@ -124,7 +128,7 @@ function renderLogin() {
 function renderHome() {
   if (!setsReady || loadErr) { app.innerHTML = `<p class="note">${esc(loadErr || 'Ładuję materiały…')}</p>`; return; }
   if (me && !prog.name && progReady) return renderName();
-  const all = sets.filter(s => owner || s.visible !== false).sort((a, b) => (b.created || 0) - (a.created || 0));
+  const all = sets.filter(s => owner || shown(s)).sort((a, b) => (b.created || 0) - (a.created || 0));
   if (!all.length) { app.innerHTML = owner ? '<div class="empty"><h2>Nie ma jeszcze materiałów</h2><p>Dodaj pierwszy zestaw albo wczytaj przykładowy, żeby zobaczyć, jak to działa.</p><div class="row" style="justify-content:center"><button data-a="new">Dodaj zestaw</button><button class="ghost" data-a="sample">Dodaj przykładowy zestaw</button></div></div>' : '<div class="empty"><h2>Jeszcze nic tu nie ma</h2><p>Materiały pojawią się tu wkrótce.</p></div>'; return; }
   const lv = LEVELS.filter(l => all.some(s => s.level === l));
   const list = all.filter(s => !lvlFilter || s.level === lvlFilter);
@@ -137,7 +141,7 @@ function renderName() {
 }
 function card(s) {
   const a = avail(s), p = prog.sets[s.id], done = p ? a.filter(x => p.best[x] != null).length : 0, pct = a.length ? Math.round(done / a.length * 100) : 0;
-  return `<button class="set" data-a="open" data-v="${esc(s.id)}">${s.level ? `<span class="lvl">${esc(s.level)}</span>` : ''}<strong>${esc(s.title || 'Bez tytułu')}</strong>${s.topic ? `<span class="mute">${esc(s.topic)}</span>` : ''}<span class="small mute">${esc(metaText(s))}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="small mute">Zrobione: ${done} z ${a.length} ćwiczeń</span>${s.visible === false ? '<span class="draft">Szkic</span>' : ''}</button>`;
+  return `<button class="set" data-a="open" data-v="${esc(s.id)}">${s.level ? `<span class="lvl">${esc(s.level)}</span>` : ''}<strong>${esc(s.title || 'Bez tytułu')}</strong>${s.topic ? `<span class="mute">${esc(s.topic)}</span>` : ''}<span class="small mute">${esc(metaText(s))}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="small mute">Zrobione: ${done} z ${a.length} ćwiczeń</span>${s.visible === false ? '<span class="draft">Szkic</span>' : isFuture(s.from) ? `<span class="draft">Od ${esc(plDate(s.from))}</span>` : ''}</button>`;
 }
 function renderSet() {
   const s = sets.find(x => x.id === cur); if (!s) { tab = 'home'; cur = null; return render(); }
@@ -218,13 +222,24 @@ function renderTeacher() {
   const list = sets.slice().sort((a, b) => (b.created || 0) - (a.created || 0));
   const rs = results.filter(r => r.id !== me.uid || doneOf(r) > 0).sort((a, b) => lastOf(b) - lastOf(a));
   app.innerHTML = `<div class="panel"><section><div class="top"><h2 class="h" style="margin:0">Twoje zestawy</h2><div class="row" style="margin:0"><button data-a="new">+ Nowy zestaw</button>${list.length ? '' : '<button class="ghost" data-a="sample">Przykładowy zestaw</button>'}</div></div>
-  ${list.length ? `<div class="list">${list.map(s => `<div class="item"><div><strong>${esc(s.title || 'Bez tytułu')}</strong> ${s.level ? `<span class="lvl">${esc(s.level)}</span>` : ''} ${s.visible === false ? '<span class="lvl" style="background:var(--sun);color:#1f1c2e">Szkic</span>' : ''}<div class="small mute">${esc(metaText(s))}</div></div><div class="btns"><button class="ghost small" data-a="open" data-v="${esc(s.id)}">Podgląd</button><button class="ghost small" data-a="edit" data-v="${esc(s.id)}">Edytuj</button><button class="ghost small" data-a="vis" data-v="${esc(s.id)}">${s.visible === false ? 'Pokaż kursantom' : 'Ukryj'}</button><button class="small" style="background:${delAsk === s.id ? 'var(--bad)' : 'transparent'};color:${delAsk === s.id ? '#fff' : 'var(--bad)'};border:2px solid var(--line)" data-a="del" data-v="${esc(s.id)}">${delAsk === s.id ? 'Na pewno usunąć?' : 'Usuń'}</button></div></div>`).join('')}</div>` : '<p class="mute">Nie masz jeszcze zestawów. Kliknij „Nowy zestaw”.</p>'}</section>
+  ${list.length ? `<div class="list">${list.map(s => `<div class="item"><div><strong>${esc(s.title || 'Bez tytułu')}</strong> ${s.level ? `<span class="lvl">${esc(s.level)}</span>` : ''} ${s.visible === false ? '<span class="lvl" style="background:var(--sun);color:#1f1c2e">Szkic</span>' : fromBadge(s.from)}<div class="small mute">${esc(metaText(s))}</div></div><div class="btns"><button class="ghost small" data-a="open" data-v="${esc(s.id)}">Podgląd</button><button class="ghost small" data-a="edit" data-v="${esc(s.id)}">Edytuj</button><button class="ghost small" data-a="vis" data-v="${esc(s.id)}">${s.visible === false ? 'Pokaż kursantom' : 'Ukryj'}</button><button class="small" style="background:${delAsk === s.id ? 'var(--bad)' : 'transparent'};color:${delAsk === s.id ? '#fff' : 'var(--bad)'};border:2px solid var(--line)" data-a="del" data-v="${esc(s.id)}">${delAsk === s.id ? 'Na pewno usunąć?' : 'Usuń'}</button></div></div>`).join('')}</div>` : '<p class="mute">Nie masz jeszcze zestawów. Kliknij „Nowy zestaw”.</p>'}</section>
   <section><h2 class="h">Postępy kursantów</h2>${rs.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Ostatnio</th><th>Seria</th><th>Ukończone</th><th>Średni wynik</th><th></th></tr></thead><tbody>${rs.map(r => { const a = avgOf(r), l = lastOf(r); return `<tr><td><strong>${esc(r.name || 'Bez imienia')}</strong>${r.id === me.uid ? ' <span class="small mute">(Ty)</span>' : ''}</td><td>${l ? esc(new Date(l).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })) : '–'}</td><td>${streakOf(r.days)} dni</td><td>${doneOf(r)}</td><td>${a == null ? '–' : a + '%'}</td><td>${r.id === me.uid ? '' : `<button class="small ghost" data-a="rmres" data-v="${esc(r.id)}">${delAsk === 'r:' + r.id ? 'Na pewno?' : 'Usuń'}</button>`}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Gdy kursanci zaczną ćwiczyć, zobaczysz tu ich wyniki.</p>'}</section>
+  ${topicsSection()}
   ${speakSection()}
   <section class="help"><strong>Jak dać dostęp kursantom?</strong> Wyślij im po prostu adres tej strony: <code>${esc(location.origin + location.pathname)}</code>. Na telefonie mogą wybrać w przeglądarce „Dodaj do ekranu głównego”, a wtedy będą mieć ikonkę jak w aplikacji.</section>
   <section class="help"><strong>Kopia zapasowa</strong><p style="margin:4px 0 10px">Pobierz wszystkie zestawy do pliku albo wczytaj je z wcześniej pobranej kopii.</p><div class="row" style="margin:0"><button class="ghost small" data-a="export">Pobierz kopię materiałów</button><label class="small" style="align-self:center;font-weight:700;cursor:pointer;color:var(--link)">Wczytaj kopię<input type="file" id="imp" accept="application/json,.json" style="display:none"></label></div></section></div>`;
 }
 
+function topicsSection() {
+  const list = speakTopics.slice().sort((a, b) => String(a.from || '').localeCompare(String(b.from || '')) || (a.created || 0) - (b.created || 0));
+  return `<section><h2 class="h">Mów śmiało: Twoje tematy</h2><p class="mute" style="margin-top:-8px">Tematy do mówienia przez 30 sekund (poziom 3). Gdy dodasz własne, kursanci dostają je zamiast tematów wbudowanych. Każdy temat pojawi się od wybranego dnia.</p>
+  ${list.length ? `<div class="list" style="margin-bottom:16px">${list.map(t => `<div class="item"><div><strong>${esc(t.topic)}</strong> ${fromBadge(t.from)}<div class="small mute">${esc(t.pl || '')}${t.hints?.length ? ' · podpowiedzi: ' + esc(t.hints.join(', ')) : ''}${t.from && !isFuture(t.from) ? ' · widoczny od ' + esc(plDate(t.from)) : ''}</div></div><div class="btns"><button class="ghost small" data-a="tEdit" data-v="${esc(t.id)}">Edytuj</button><button class="small" style="background:${delAsk === 't:' + t.id ? 'var(--bad)' : 'transparent'};color:${delAsk === 't:' + t.id ? '#fff' : 'var(--bad)'};border:2px solid var(--line)" data-a="tDel" data-v="${esc(t.id)}">${delAsk === 't:' + t.id ? 'Na pewno?' : 'Usuń'}</button></div></div>`).join('')}</div>` : ''}
+  <form id="tp" class="help" autocomplete="off"><strong>${tEdit ? 'Edytuj temat' : 'Dodaj temat'}</strong>
+  <div class="two" style="margin-top:10px"><label>Temat po angielsku<input name="topic" required maxlength="100" value="${esc(tEdit?.topic || '')}" placeholder="np. My favourite holiday"></label><label>Po polsku<input name="pl" maxlength="100" value="${esc(tEdit?.pl || '')}" placeholder="np. Moje ulubione święto"></label></div>
+  <div class="two"><label>Pokaż od dnia<input type="date" name="from" value="${esc(tEdit?.from || '')}"></label><label>Podpowiedzi (oddziel przecinkami)<input name="hints" maxlength="200" value="${esc((tEdit?.hints || []).join(', '))}" placeholder="np. Christmas, family, presents"></label></div>
+  <div class="row" style="margin:0"><button>${tEdit ? 'Zapisz zmiany' : 'Dodaj temat'}</button>${tEdit ? '<button type="button" class="ghost" data-a="tCancel">Anuluj</button>' : ''}</div></form></section>`;
+}
+let tEdit = null;
 function speakSection() {
   const ls = learners.filter(l => l.stats?.n).sort((a, b) => (b.stats.last || 0) - (a.stats.last || 0));
   const mins = ms => ms >= 60000 ? Math.round(ms / 60000) + ' min' : Math.round(ms / 1000) + ' s';
@@ -262,11 +277,12 @@ function renderEditor() {
   <label style="margin:0">Transkrypcja (opcjonalnie)<small>Kursant może ją odkryć po wysłuchaniu.</small><textarea name="listenScript" rows="4">${esc(s.listenScript || '')}</textarea></label></fieldset>
   <label>Tekst do czytania lub notatka z lekcji<textarea name="text" rows="7" placeholder="Wklej tekst, dialog albo zasady gramatyczne.">${esc(s.text || '')}</textarea></label>
   <label>Link (np. film, piosenka, artykuł)<input name="link" type="url" value="${esc(s.link || '')}" placeholder="https://"></label>
+  <label>Pokaż kursantom od dnia<small>Zostaw puste, żeby zestaw był widoczny od razu. Jeśli wybierzesz datę, zestaw sam pojawi się kursantom tego dnia. Ty widzisz go już teraz.</small><input type="date" name="from" value="${esc(s.from || '')}" style="max-width:220px"></label>
   <label class="check"><input type="checkbox" name="visible" ${s.visible !== false ? 'checked' : ''}> Widoczny dla kursantów</label>
   <p id="pv" class="mute"></p><div class="row"><button>Zapisz zestaw</button><button type="button" class="ghost" data-a="cancel">Anuluj</button></div></form>`;
   preview();
 }
-const FIELDS = ['title', 'level', 'topic', 'words', 'gaps', 'translate', 'quiz', 'listenLink', 'listenQs', 'listenScript', 'text', 'link'];
+const FIELDS = ['title', 'level', 'topic', 'words', 'gaps', 'translate', 'quiz', 'listenLink', 'listenQs', 'listenScript', 'text', 'link', 'from'];
 function formObj() { const f = document.getElementById('ed'), o = {}; for (const n of FIELDS) o[n] = f.elements[n].value.trim(); o.visible = f.elements.visible.checked; return o; }
 function preview() { const el = document.getElementById('pv'); if (el) el.textContent = 'Ćwiczenia z tego zestawu: ' + (avail(formObj()).map(a => ACTS[a][0]).join(', ') || 'jeszcze żadne (dodaj materiały)'); }
 const newId = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -359,6 +375,7 @@ onAuthStateChanged(auth, async u => {
   if (!u) { render(); return; }
   isGoogle = u.providerData.some(p => p.providerId === 'google.com');
   const timer = setTimeout(() => { if (!setsReady) { loadErr = 'Nie udało się wczytać materiałów. Odśwież stronę.'; safeRender(); } }, 12000);
+  unsubs.push(onSnapshot(collection(db, 'speakTopics'), snap => { speakTopics = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit && !document.activeElement?.closest?.('#tp')) render(); }, e => console.warn(e)));
   unsubs.push(onSnapshot(collection(db, 'sets'), snap => { clearTimeout(timer); sets = snap.docs.map(d => ({ ...d.data(), id: d.id })); setsReady = true; loadErr = ''; if (tab === 'set' && act && !sets.some(x => x.id === cur)) act = null; safeRender(); }, e => { clearTimeout(timer); console.warn(e); loadErr = 'Nie udało się wczytać materiałów. Odśwież stronę.'; safeRender(); }));
   try { await loadProg(); } catch (e) { console.warn(e); }
   if (!prog.name) { prog.name = pendingName || (isGoogle ? (u.displayName || '').split(' ')[0] : '') || ''; if (prog.name) saveProg(); }
@@ -384,6 +401,12 @@ app.addEventListener('submit', async e => {
   if (id === 'lg') { const n = document.getElementById('lgn').value.trim(); if (!n || busy) return; busy = true; pendingName = n; try { await signInAnonymously(auth); } catch (er) { console.warn(er); toast('Nie udało się wejść. Sprawdź internet i spróbuj ponownie.'); } busy = false; }
   if (id === 'nm') { const n = document.getElementById('nmi').value.trim(); if (!n) return; prog.name = n; await saveProg(); render(); }
   if (id === 'ed') saveSet();
+  if (id === 'tp') {
+    const f = e.target, g = n => f.elements[n].value.trim(), topic = g('topic'); if (!topic || busy) return; busy = true;
+    const tid = tEdit?.id || newId(), o = { topic, pl: g('pl'), hints: g('hints').split(',').map(x => x.trim()).filter(Boolean).slice(0, 8), from: g('from'), created: tEdit?.created || Date.now(), updated: Date.now() };
+    try { await setDoc(doc(db, 'speakTopics', tid), o); tEdit = null; toast(o.from && isFuture(o.from) ? `Temat pojawi się kursantom ${plDate(o.from)}.` : 'Dodano temat.'); render(); } catch (er) { console.warn(er); toast('Nie udało się zapisać tematu. Sprawdź, czy wkleiłaś nowe zasady w Firebase.'); }
+    busy = false;
+  }
   if (id === 'wf' && !st.res) { const v = document.getElementById('wi').value, w = st.qs[st.i]; if (!v.trim()) return; const ok = alts(w.en).includes(norm(v)); if (ok) st.ok++; st.res = { ok, val: v }; render(); }
   if (id === 'tf' && !st.res) { const v = document.getElementById('ti').value, w = st.qs[st.i]; if (!v.trim()) return; const ok = alts(w.en).includes(norm(v)); if (ok) st.ok++; st.res = { ok, val: v }; render(); }
 });
@@ -427,6 +450,9 @@ app.addEventListener('click', async e => {
   else if (a === 'fill') fillFromPaste();
   else if (a === 'export') exportSets();
   else if (a === 'vis') { const s = sets.find(x => x.id === v); if (s) { const { id, ...rest } = s; try { await setDoc(doc(db, 'sets', v), { ...rest, visible: s.visible === false, updated: Date.now() }); } catch { toast('Nie udało się zmienić.'); } } }
+  else if (a === 'tEdit') { tEdit = speakTopics.find(t => t.id === v) || null; render(); document.getElementById('tp')?.scrollIntoView({ block: 'center' }); }
+  else if (a === 'tCancel') { tEdit = null; render(); }
+  else if (a === 'tDel') { const k = 't:' + v; if (delAsk !== k) { delAsk = k; render(); setTimeout(() => { if (delAsk === k) { delAsk = null; safeRender(); } }, 5000); } else { delAsk = null; try { await deleteDoc(doc(db, 'speakTopics', v)); toast('Usunięto temat.'); } catch { toast('Nie udało się usunąć.'); } } }
   else if (a === 'rmres') { const k = 'r:' + v; if (delAsk !== k) { delAsk = k; render(); setTimeout(() => { if (delAsk === k) { delAsk = null; safeRender(); } }, 5000); } else { delAsk = null; try { await deleteDoc(doc(db, 'results', v)); toast('Usunięto kursanta z listy.'); } catch { toast('Nie udało się usunąć.'); } } }
   else if (a === 'del') { if (delAsk !== v) { delAsk = v; render(); setTimeout(() => { if (delAsk === v) { delAsk = null; safeRender(); } }, 5000); } else { delAsk = null; try { await deleteDoc(doc(db, 'sets', v)); toast('Usunięto zestaw.'); } catch { toast('Nie udało się usunąć.'); } } }
 });
