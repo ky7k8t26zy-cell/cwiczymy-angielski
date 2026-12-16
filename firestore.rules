@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function ownerDoc() { return /databases/$(database)/documents/meta/owner; }
+    function isTeacher() { return signedIn() && exists(ownerDoc()) && get(ownerDoc()).data.uid == request.auth.uid; }
+
+    // Kto jest nauczycielem: pierwsza osoba zalogowana kontem Google, która kliknie "Panel nauczyciela".
+    match /meta/owner {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'at']);
+      allow update, delete: if false;
+    }
+
+    // Zestawy materiałów: czytają wszyscy zalogowani, zmienia tylko nauczyciel.
+    match /sets/{id} {
+      allow read: if signedIn();
+      allow write: if isTeacher();
+    }
+
+    // Wyniki: każdy kursant widzi i zapisuje tylko swoje, nauczyciel widzi wszystkie.
+    match /results/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isTeacher());
+      allow create, update: if signedIn() && request.auth.uid == uid && request.resource.size() < 200;
+      allow delete: if isTeacher();
+    }
+  }
+}
