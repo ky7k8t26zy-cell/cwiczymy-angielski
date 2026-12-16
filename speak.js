@@ -28,6 +28,9 @@ const QS = ['Where do you live?', 'Do you prefer coffee or tea?', 'What did you 
 const REACT = ['Nice!', 'Great answer!', 'Oh, interesting!', 'Thanks for sharing!', 'Cool!'];
 const TOPICS = [{ topic: 'Your perfect breakfast', pl: 'Twoje idealne śniadanie', hints: ['usually', 'coffee', 'delicious'] }, { topic: 'Your last weekend', pl: 'Twój ostatni weekend', hints: ['I went', 'I met', 'relaxing'] }, { topic: 'Your favorite place in your town', pl: 'Twoje ulubione miejsce w mieście', hints: ['quiet', 'I often go', 'because'] }, { topic: 'Your dream vacation', pl: 'Wakacje marzeń', hints: ['I would like to', 'beach', 'road trip'] }, { topic: 'What you do to relax', pl: 'Jak odpoczywasz', hints: ['music', 'walk', 'after work'] }, { topic: 'Your favorite food', pl: 'Twoje ulubione jedzenie', hints: ['taste', 'I cook', 'spicy'] }];
 const LOCAL_KEY = 'mowsmialo-v1';
+// Gotowe listy: kursanci widzą je, gdy nauczycielka nie ma na danym poziomie żadnego włączonego tematu w bazie (speakItems).
+export const DEFAULTS = { 1: SENT.map(en => ({ en })), 2: QS.map(en => ({ en })), 3: TOPICS.map(t => ({ en: t.topic, pl: t.pl, hints: t.hints })), 4: QS.map(en => ({ en })) };
+export const ITEM_KINDS = { 1: ['Zdania do powtarzania', 'zdanie'], 2: ['Pytania, na które odpowiada się jednym zdaniem', 'pytanie'], 3: ['Tematy na 30 sekund mówienia', 'temat'], 4: ['Pytania do spokojnej rozmowy', 'pytanie'] };
 
 /* ---------- mowa w przeglądarce (en-US) ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -57,18 +60,22 @@ const cleanSession = s => ({ ts: +s.ts || Date.now(), date: /^\d{4}-\d\d-\d\d$/.
 export function mountSpeak(root, ctx) {
   const { db, uid, toast } = ctx;
   const userRef = doc(db, 'users', uid), sessRef = collection(db, 'users', uid, 'sessions');
-  let P = null, recent = [], view = 'load', ex = null, rec = null, listening = false, t0 = 0, tick = null, alive = true;
+  let P = null, items = {}, recent = [], view = 'load', ex = null, rec = null, listening = false, t0 = 0, tick = null, alive = true;
 
   const $ = s => root.querySelector(s);
   const save = async () => { P.updated = Date.now(); P.name = String(P.name || '').slice(0, 40); await setDoc(userRef, P); };
 
   async function load() {
+    const own = getDocs(collection(db, 'speakItems')).then(q => {
+      for (const d of q.docs) { const x = d.data(); if (x.on !== false && x.en && x.level >= 1 && x.level <= 4) (items[x.level] ||= []).push(x); }
+    }).catch(e => console.warn(e));
     try {
       const snap = await getDoc(userRef);
       if (snap.exists()) P = snap.data();
       else await migrateLocal();
       if (P) { const q = await getDocs(query(sessRef, orderBy('ts', 'desc'), limit(8))); recent = q.docs.map(d => d.data()).reverse(); }
     } catch (e) { console.warn(e); if (alive) { root.innerHTML = '<p class="note">Nie udało się wczytać Twoich postępów. Sprawdź internet i odśwież stronę.</p>'; } return; }
+    await own;
     if (!alive) return;
     view = P ? 'home' : 'onb'; draw();
   }
@@ -151,12 +158,15 @@ export function mountSpeak(root, ctx) {
   const speakIfOn = t => { if (P.voice !== false && !listening) say(t); };
   const setProg = t => { const e = $('#ms-prog'); if (e) e.textContent = t; };
 
+  // Tematy od nauczycielki z bazy, a gdy na tym poziomie nie ma żadnego włączonego, gotowa lista.
+  const listFor = n => items[n]?.length ? items[n] : DEFAULTS[n];
+
   function openEx(n) { stopMic(); ex = { level: n, name: STEPS[n - 1].name, speakMs: 0, words: 0, said: [], step: 0, answers: 0, items: [], log: [] }; view = 'ex'; draw(); }
   function begin() {
     ex.before = +$('#ms-before').value; ex.started = true;
-    if (ex.level === 1) ex.items = ['Hi, my name is ' + (P.name || 'Alex') + '.', ...pick(SENT, 4)];
-    if (ex.level === 3) { ex.t = pick(TOPICS, 1)[0]; ex.topic = ex.t.topic; }
-    if (ex.level === 2 || ex.level === 4) { ex.qs = pick(QS, QS.length); const first = `Hi ${P.name || 'there'}! ` + (ex.level === 2 ? ex.qs[0] : 'How are you today?'); ex.log.push(['ai', first]); }
+    if (ex.level === 1) ex.items = ['Hi, my name is ' + (P.name || 'Alex') + '.', ...pick(listFor(1), 4).map(x => x.en)];
+    if (ex.level === 3) { const t = pick(listFor(3), 1)[0]; ex.t = { topic: t.en, pl: t.pl || '', hints: t.hints || [] }; ex.topic = t.en; }
+    if (ex.level === 2 || ex.level === 4) { const l = listFor(ex.level); ex.qs = pick(l, l.length).map(x => x.en); const first = `Hi ${P.name || 'there'}! ` + (ex.level === 2 ? ex.qs[0] : 'How are you today?'); ex.log.push(['ai', first]); }
     draw();
     if (ex.log.length) speakIfOn(ex.log[0][1]);
   }
@@ -171,7 +181,7 @@ export function mountSpeak(root, ctx) {
   }
   function showL3() {
     const t = ex.t;
-    $('#ms-stage').innerHTML = `<p class="small mute">Mów przez około 30 sekund. Możesz zacząć od: „I'd like to talk about…”</p><p class="ms-big">${esc(t.topic)}</p><p class="mute">${esc(t.pl)}</p><div class="ms-btns">${t.hints.map(h => `<span class="ms-hint">${esc(h)}</span>`).join('')}</div><div class="ms-timer"><span id="ms-secs">0 s</span><div class="track"><div class="fill" id="ms-fill"></div></div></div>`;
+    $('#ms-stage').innerHTML = `<p class="small mute">Mów przez około 30 sekund. Możesz zacząć od: „I'd like to talk about…”</p><p class="ms-big">${esc(t.topic)}</p>${t.pl ? `<p class="mute">${esc(t.pl)}</p>` : ''}<div class="ms-btns">${t.hints.map(h => `<span class="ms-hint">${esc(h)}</span>`).join('')}</div><div class="ms-timer"><span id="ms-secs">0 s</span><div class="track"><div class="fill" id="ms-fill"></div></div></div>`;
   }
   function showChat() {
     $('#ms-stage').innerHTML = ex.level === 2 ? '<p class="small mute">Odpowiadaj krótko, jednym zdaniem. Nie ma złych odpowiedzi.</p><p class="ms-big">5 pytań, 5 zdań</p>' : '<p class="small mute">Rozmawiaj spokojnie. Zakończ, kiedy chcesz.</p><p class="ms-big">Rozmowa z życzliwym rozmówcą</p>';
