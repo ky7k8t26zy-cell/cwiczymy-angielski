@@ -1,4 +1,5 @@
 import { firebaseConfig } from './config.js';
+import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, doc, onSnapshot, setDoc, getDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
@@ -26,7 +27,7 @@ let me = null, isGoogle = false, ownerUid = null, owner = false, pendingName = '
 let sets = [], setsReady = false, results = [], lvlFilter = '', loadErr = '';
 let prog = { name: '', sets: {}, days: [] }, progReady = false;
 let tab = 'home', cur = null, act = null, st = null, edit = null, delAsk = null, busy = false;
-let unsubs = [];
+let unsubs = [], speakOff = null, learners = [];
 
 const fmt = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => fmt(new Date());
@@ -41,8 +42,8 @@ function speak(t) {
   if (!canSay) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t), vs = speechSynthesis.getVoices();
-  u.lang = 'en-GB'; u.rate = .95;
-  const v = vs.find(v => /^en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+  u.lang = 'en-US'; u.rate = .95;
+  const v = vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
   if (v) u.voice = v;
   speechSynthesis.speak(u);
 }
@@ -93,7 +94,7 @@ function renderStats() {
   const n = streakOf(prog.days);
   statsEl.innerHTML = `<span>Cześć, <b>${esc(prog.name || 'kursancie')}</b>!</span><span>Seria: <b>${n}</b> ${n === 1 ? 'dzień' : 'dni'}</span><span>Ukończone ćwiczenia: <b>${doneOf(prog)}</b></span>`;
 }
-function renderNav() { nav.innerHTML = me ? `<button data-tab="home" class="${tab !== 'teacher' ? 'on' : ''}">Materiały</button>` + (owner ? `<button data-tab="teacher" class="${tab === 'teacher' ? 'on' : ''}">Panel nauczyciela</button>` : '') : ''; }
+function renderNav() { nav.innerHTML = me ? `<button data-tab="home" class="${tab !== 'teacher' && tab !== 'speak' ? 'on' : ''}">Materiały</button><button data-tab="speak" class="${tab === 'speak' ? 'on' : ''}">Mów śmiało</button>` + (owner ? `<button data-tab="teacher" class="${tab === 'teacher' ? 'on' : ''}">Panel nauczyciela</button>` : '') : ''; }
 function renderFoot() {
   if (!me) { foot.innerHTML = ''; return; }
   const parts = [];
@@ -103,7 +104,13 @@ function renderFoot() {
   if (!owner) parts.push(`<button data-a="teach">Panel nauczyciela</button>`);
   foot.innerHTML = parts.join(' · ');
 }
-function render() { renderNav(); renderStats(); renderFoot(); if (!me) return renderLogin(); if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
+function leaveSpeak() { if (speakOff) { speakOff(); speakOff = null; } }
+function render() {
+  renderNav(); renderStats(); renderFoot();
+  if (tab !== 'speak' || !me) leaveSpeak();
+  if (!me) return renderLogin();
+  if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast }); return; }
+  if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
 function safeRender() { if (!me || tab === 'home' || (tab === 'teacher' && !edit) || (tab === 'set' && !act)) render(); }
 
 function renderLogin() {
@@ -124,6 +131,7 @@ function renderHome() {
   app.innerHTML = '<h2 class="h">Zestawy do ćwiczeń</h2>' + (lv.length > 1 ? `<div class="chips"><button data-a="lvl" data-v="" class="${!lvlFilter ? 'on' : ''}">Wszystkie</button>${lv.map(l => `<button data-a="lvl" data-v="${l}" class="${lvlFilter === l ? 'on' : ''}">${l}</button>`).join('')}</div>` : '') + '<div class="grid">' + list.map(card).join('') + '</div>';
 }
 function renderName() {
+  leaveSpeak();
   app.innerHTML = `<div class="login"><h2>Jak masz na imię?</h2><p>Dzięki temu nauczycielka zobaczy Twoje postępy.</p><form id="nm"><input id="nmi" maxlength="40" required value="${esc(prog.name || '')}" placeholder="np. Kasia"><div class="row"><button>Zapisz</button>${prog.name ? '<button type="button" class="ghost" data-a="home">Anuluj</button>' : ''}</div></form></div>`;
   document.getElementById('nmi')?.focus();
 }
@@ -212,8 +220,16 @@ function renderTeacher() {
   app.innerHTML = `<div class="panel"><section><div class="top"><h2 class="h" style="margin:0">Twoje zestawy</h2><div class="row" style="margin:0"><button data-a="new">+ Nowy zestaw</button>${list.length ? '' : '<button class="ghost" data-a="sample">Przykładowy zestaw</button>'}</div></div>
   ${list.length ? `<div class="list">${list.map(s => `<div class="item"><div><strong>${esc(s.title || 'Bez tytułu')}</strong> ${s.level ? `<span class="lvl">${esc(s.level)}</span>` : ''} ${s.visible === false ? '<span class="lvl" style="background:var(--sun);color:#1f1c2e">Szkic</span>' : ''}<div class="small mute">${esc(metaText(s))}</div></div><div class="btns"><button class="ghost small" data-a="open" data-v="${esc(s.id)}">Podgląd</button><button class="ghost small" data-a="edit" data-v="${esc(s.id)}">Edytuj</button><button class="ghost small" data-a="vis" data-v="${esc(s.id)}">${s.visible === false ? 'Pokaż kursantom' : 'Ukryj'}</button><button class="small" style="background:${delAsk === s.id ? 'var(--bad)' : 'transparent'};color:${delAsk === s.id ? '#fff' : 'var(--bad)'};border:2px solid var(--line)" data-a="del" data-v="${esc(s.id)}">${delAsk === s.id ? 'Na pewno usunąć?' : 'Usuń'}</button></div></div>`).join('')}</div>` : '<p class="mute">Nie masz jeszcze zestawów. Kliknij „Nowy zestaw”.</p>'}</section>
   <section><h2 class="h">Postępy kursantów</h2>${rs.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Ostatnio</th><th>Seria</th><th>Ukończone</th><th>Średni wynik</th><th></th></tr></thead><tbody>${rs.map(r => { const a = avgOf(r), l = lastOf(r); return `<tr><td><strong>${esc(r.name || 'Bez imienia')}</strong>${r.id === me.uid ? ' <span class="small mute">(Ty)</span>' : ''}</td><td>${l ? esc(new Date(l).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })) : '–'}</td><td>${streakOf(r.days)} dni</td><td>${doneOf(r)}</td><td>${a == null ? '–' : a + '%'}</td><td>${r.id === me.uid ? '' : `<button class="small ghost" data-a="rmres" data-v="${esc(r.id)}">${delAsk === 'r:' + r.id ? 'Na pewno?' : 'Usuń'}</button>`}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Gdy kursanci zaczną ćwiczyć, zobaczysz tu ich wyniki.</p>'}</section>
+  ${speakSection()}
   <section class="help"><strong>Jak dać dostęp kursantom?</strong> Wyślij im po prostu adres tej strony: <code>${esc(location.origin + location.pathname)}</code>. Na telefonie mogą wybrać w przeglądarce „Dodaj do ekranu głównego”, a wtedy będą mieć ikonkę jak w aplikacji.</section>
   <section class="help"><strong>Kopia zapasowa</strong><p style="margin:4px 0 10px">Pobierz wszystkie zestawy do pliku albo wczytaj je z wcześniej pobranej kopii.</p><div class="row" style="margin:0"><button class="ghost small" data-a="export">Pobierz kopię materiałów</button><label class="small" style="align-self:center;font-weight:700;cursor:pointer;color:var(--link)">Wczytaj kopię<input type="file" id="imp" accept="application/json,.json" style="display:none"></label></div></section></div>`;
+}
+
+function speakSection() {
+  const ls = learners.filter(l => l.stats?.n).sort((a, b) => (b.stats.last || 0) - (a.stats.last || 0));
+  const mins = ms => ms >= 60000 ? Math.round(ms / 60000) + ' min' : Math.round(ms / 1000) + ' s';
+  const avg = (t, k) => (t[k] / t.rated).toFixed(1).replace('.', ',');
+  return `<section><h2 class="h">Mów śmiało: postępy kursantów</h2>${ls.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Ostatnio</th><th>Poziom</th><th>Ćwiczenia</th><th>Czas mówienia</th><th>Seria</th><th>Stres przed → po</th></tr></thead><tbody>${ls.map(l => { const t = l.stats; return `<tr><td><strong>${esc(l.name || 'Bez imienia')}</strong>${l.id === me.uid ? ' <span class="small mute">(Ty)</span>' : ''}</td><td>${t.last ? esc(new Date(t.last).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })) : '–'}</td><td>${esc(l.level)}: ${esc(STEPS[(l.level || 1) - 1]?.name || '')}</td><td>${t.n}</td><td>${mins(t.ms || 0)}</td><td>${speakStreak(t.days)} ${speakStreak(t.days) === 1 ? 'dzień' : 'dni'}</td><td>${t.rated ? avg(t, 'before') + ' → ' + avg(t, 'after') : '–'}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Gdy kursanci zrobią pierwsze ćwiczenie w „Mów śmiało”, zobaczysz tu ich postępy.</p>'}</section>`;
 }
 
 const CLAUDE_PROMPT = `Jestem nauczycielką angielskiego. Z materiału z lekcji, który załączam, przygotuj ćwiczenia dla polskich kursantów. Opieraj się na słownictwie, gramatyce i tematach z materiału. Poziom dobierz do materiału.
@@ -333,12 +349,13 @@ async function becomeTeacher() {
 function startTeacher() {
   if (startTeacher.on) return; startTeacher.on = true;
   unsubs.push(onSnapshot(collection(db, 'results'), snap => { results = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit) render(); }, e => console.warn(e)));
+  unsubs.push(onSnapshot(collection(db, 'users'), snap => { learners = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit) render(); }, e => console.warn(e)));
 }
-function stopAll() { unsubs.forEach(u => { try { u(); } catch { } }); unsubs = []; startTeacher.on = false; }
+function stopAll() { leaveSpeak(); unsubs.forEach(u => { try { u(); } catch { } }); unsubs = []; startTeacher.on = false; }
 
 onAuthStateChanged(auth, async u => {
   stopAll();
-  me = u; sets = []; setsReady = false; results = []; prog = { name: '', sets: {}, days: [] }; progReady = false; owner = false; tab = 'home'; cur = null; act = null; edit = null;
+  me = u; sets = []; setsReady = false; results = []; learners = []; prog = { name: '', sets: {}, days: [] }; progReady = false; owner = false; tab = 'home'; cur = null; act = null; edit = null;
   if (!u) { render(); return; }
   isGoogle = u.providerData.some(p => p.providerId === 'google.com');
   const timer = setTimeout(() => { if (!setsReady) { loadErr = 'Nie udało się wczytać materiałów. Odśwież stronę.'; safeRender(); } }, 12000);

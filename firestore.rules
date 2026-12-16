@@ -24,5 +24,46 @@ service cloud.firestore {
       allow create, update: if request.auth != null && request.auth.uid == uid;
       allow delete: if isTeacher();
     }
+
+    // „Mów śmiało”: profil kursanta i jego sesje. Kursant widzi i zapisuje tylko swoje dane, nauczycielka czyta dane wszystkich.
+    function isSelf(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function isInt(v, lo, hi) {
+      return v is int && v >= lo && v <= hi;
+    }
+    function validProfile(d) {
+      return d.keys().hasOnly(['name', 'cefr', 'goal', 'fears', 'stress0', 'level', 'voice', 'created', 'updated', 'stats', 'migrated'])
+        && d.name is string && d.name.size() <= 40
+        && d.cefr in ['A1', 'A2', 'B1', 'B2', 'C1']
+        && d.goal in ['work', 'travel', 'an English exam', 'everyday life']
+        && d.fears is list && d.fears.size() <= 5
+        && isInt(d.stress0, 1, 10)
+        && isInt(d.level, 1, 7)
+        && d.voice is bool
+        && d.stats is map;
+    }
+    function validSession(d) {
+      return d.keys().hasOnly(['ts', 'date', 'level', 'speakMs', 'words', 'before', 'after', 'topic'])
+        && d.ts is int && d.date is string && d.date.size() == 10
+        && isInt(d.level, 1, 7)
+        && isInt(d.speakMs, 0, 3600000)
+        && isInt(d.words, 0, 100000)
+        && isInt(d.before, 1, 10)
+        && isInt(d.after, 1, 10)
+        && (!('topic' in d) || (d.topic is string && d.topic.size() <= 120));
+    }
+
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isTeacher();
+      allow create, update: if isSelf(uid) && validProfile(request.resource.data);
+      allow delete: if isSelf(uid) || isTeacher();
+
+      match /sessions/{sid} {
+        allow read: if isSelf(uid) || isTeacher();
+        allow create: if isSelf(uid) && validSession(request.resource.data);
+        allow delete: if isSelf(uid) || isTeacher();
+      }
+    }
   }
 }
