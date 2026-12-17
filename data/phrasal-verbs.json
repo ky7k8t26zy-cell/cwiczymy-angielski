@@ -1,0 +1,5010 @@
+{
+  "nazwa": "Mission Phrasal Verbs",
+  "liczba": 96,
+  "zestawy": [
+    {
+      "zestaw": 1,
+      "nazwa": "Dzień z życia: dom i codzienność",
+      "misja": "Przejdź przez zwykły dzień od pobudki do wieczoru, używając tylko phrasal verbs.",
+      "poziom": "A2–B1",
+      "opis_pol_pochodzenie": "typ 'etymologia' = fakt historyczny o słowie, potwierdzony w słownikach etymologicznych; typ 'logika' = wyjaśnienie, jak znaczenie wynika z czasownika i partykuły (pomoc pamięciowa, nie fakt historyczny).",
+      "phrasal_verbs": [
+        {
+          "id": "z1-01",
+          "phrasal": "wake up",
+          "poziom": "A2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: wake someone up",
+          "znaczenia": [
+            {
+              "pl": "obudzić się",
+              "en": "to stop sleeping"
+            },
+            {
+              "pl": "obudzić kogoś",
+              "en": "to make someone stop sleeping"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I woke up at six this morning and couldn't get back to sleep.",
+              "pl": "Obudziłam się dziś o szóstej i nie mogłam znowu zasnąć."
+            },
+            {
+              "en": "Can you wake me up at seven? I've got an early meeting.",
+              "pl": "Obudzisz mnie o siódmej? Mam wcześnie spotkanie."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Sorry for the late reply, I only woke up an hour ago.",
+            "pl": "Przepraszam za późną odpowiedź, obudziłam się dopiero godzinę temu."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Wake pochodzi ze staroangielskiego i jest spokrewnione z watch (czuwać, pilnować). Dlatego angielskie wake to też czuwanie przy zmarłym. Up dodaje kierunek: wynurzasz się ze snu na powierzchnię."
+          },
+          "trik": "Wake up = otwierasz OCZY. Jeszcze leżysz w łóżku.",
+          "typowy_blad": "Czas przeszły to woke up, nie waked up.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The baby ___ at 3 a.m. and cried for an hour.",
+              "opcje": [
+                "woke up",
+                "got up",
+                "turned on",
+                "came back"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Please don't ___ me ___ before nine on Saturday.",
+              "odpowiedz": "wake / up"
+            }
+          }
+        },
+        {
+          "id": "z1-02",
+          "phrasal": "get up",
+          "poziom": "A2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (w podstawowym znaczeniu)",
+          "znaczenia": [
+            {
+              "pl": "wstać (z łóżka)",
+              "en": "to get out of bed"
+            },
+            {
+              "pl": "wstać, podnieść się (z krzesła, z podłogi)",
+              "en": "to stand up"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I wake up at seven, but I don't get up until half past.",
+              "pl": "Budzę się o siódmej, ale wstaję dopiero wpół do ósmej."
+            },
+            {
+              "en": "Come on, get up! We're going to be late.",
+              "pl": "No dalej, wstawaj! Spóźnimy się."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "On weekdays I usually get up early to go to the gym.",
+            "pl": "W dni robocze zwykle wstaję wcześnie, żeby iść na siłownię."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Get to w angielskim słowo do wszystkiego: oznacza zmianę stanu lub miejsca. Get + up = przejść do pozycji w górze, czyli z leżenia do stania."
+          },
+          "trik": "Wake up = OCZY, get up = NOGI. Najpierw się budzisz, potem wstajesz.",
+          "typowy_blad": "Nie mylić z wake up. Można się obudzić i wcale nie wstać.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I'm so tired. I don't want to ___ yet, let me stay in bed.",
+              "opcje": [
+                "get up",
+                "give up",
+                "pick up",
+                "take off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "She ___ ___ from her chair and walked to the window.",
+              "odpowiedz": "got / up"
+            }
+          }
+        },
+        {
+          "id": "z1-03",
+          "phrasal": "turn on",
+          "poziom": "A2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: turn the light on / turn on the light",
+          "znaczenia": [
+            {
+              "pl": "włączyć (światło, urządzenie, wodę)",
+              "en": "to start a machine or light"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "It's getting dark. Can you turn on the light?",
+              "pl": "Robi się ciemno. Możesz włączyć światło?"
+            },
+            {
+              "en": "I turned the TV on, but there was nothing good on.",
+              "pl": "Włączyłam telewizor, ale nie było nic ciekawego."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "To start the device, turn it on using the button on the side.",
+            "pl": "Aby uruchomić urządzenie, włącz je przyciskiem z boku."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Zanim pojawiły się przyciski, wodę i gaz włączało się, dosłownie przekręcając (turn) kurek lub zawór. Przyciski zastąpiły kurki, a czasownik został."
+          },
+          "trik": "Wyobraź sobie, że przekręcasz kurek: ON = płynie, OFF = nie płynie.",
+          "typowy_blad": "Uwaga: turn someone on (o osobie) to potocznie 'podniecać kogoś'. O urządzeniach nie ma problemu, ale z ludźmi lepiej uważać.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Could you ___ the heating? It's freezing in here.",
+              "opcje": [
+                "turn on",
+                "take off",
+                "throw away",
+                "look for"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I can't see anything. Where do you ___ the lights ___?",
+              "odpowiedz": "turn / on"
+            }
+          }
+        },
+        {
+          "id": "z1-04",
+          "phrasal": "turn off",
+          "poziom": "A2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: turn it off",
+          "znaczenia": [
+            {
+              "pl": "wyłączyć (światło, urządzenie, wodę)",
+              "en": "to stop a machine or light"
+            },
+            {
+              "pl": "skręcić, zjechać (z drogi)",
+              "en": "to leave a road"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Don't forget to turn off the oven before you leave.",
+              "pl": "Nie zapomnij wyłączyć piekarnika przed wyjściem."
+            },
+            {
+              "en": "Turn off at the next exit and you'll see the hotel.",
+              "pl": "Zjedź na następnym zjeździe, a zobaczysz hotel."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Please turn off your mobile phones during the presentation.",
+            "pl": "Prosimy o wyłączenie telefonów komórkowych podczas prezentacji."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Off oznacza odłączenie, oddalenie od czegoś. Turn off = przekręcić tak, żeby odłączyć przepływ. To samo off widać w take off i get off."
+          },
+          "trik": "OFF = ODłączone. Obie wersje zaczynają się podobnie.",
+          "typowy_blad": "Z wodą i gazem w kranie mówi się turn off, nie close (close the tap brzmi nienaturalnie).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Can you ___ the music? I'm trying to sleep.",
+              "opcje": [
+                "turn off",
+                "turn on",
+                "wake up",
+                "go out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Did you ___ the iron ___? I'm worried we left it on.",
+              "odpowiedz": "turn / off"
+            }
+          }
+        },
+        {
+          "id": "z1-05",
+          "phrasal": "put on",
+          "poziom": "A2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: put your coat on / put on your coat",
+          "znaczenia": [
+            {
+              "pl": "założyć, ubrać (coś na siebie)",
+              "en": "to dress yourself in something"
+            },
+            {
+              "pl": "przytyć (put on weight)",
+              "en": "to become heavier"
+            },
+            {
+              "pl": "włączyć, puścić (muzykę, film)",
+              "en": "to start playing music or a film"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Put a jacket on, it's cold outside.",
+              "pl": "Załóż kurtkę, na dworze jest zimno."
+            },
+            {
+              "en": "I put on three kilos over Christmas.",
+              "pl": "Przytyłam trzy kilo w święta."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Visitors are required to put on protective shoes before entering.",
+            "pl": "Odwiedzający są zobowiązani do założenia obuwia ochronnego przed wejściem."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: położyć coś NA (on) sobie. Przytycie działa tak samo: kilogramy 'kładą się' na ciele."
+          },
+          "trik": "PUT ON = czynność (zakładam teraz). WEAR = stan (mam na sobie).",
+          "typowy_blad": "Nie: 'I put on a red dress today' w znaczeniu 'mam dziś na sobie'. Poprawnie: I'm wearing a red dress.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Wait a second, I need to ___ my shoes.",
+              "opcje": [
+                "put on",
+                "wear",
+                "look after",
+                "turn on"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "He ___ ___ a lot of weight after he stopped running.",
+              "odpowiedz": "put / on"
+            }
+          }
+        },
+        {
+          "id": "z1-06",
+          "phrasal": "take off",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak, gdy chodzi o ubranie: take your shoes off",
+          "znaczenia": [
+            {
+              "pl": "zdjąć (ubranie, buty)",
+              "en": "to remove clothes"
+            },
+            {
+              "pl": "wystartować (o samolocie)",
+              "en": "to leave the ground"
+            },
+            {
+              "pl": "nagle odnieść sukces (potocznie)",
+              "en": "to suddenly become successful"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Please take your shoes off, I've just cleaned the floor.",
+              "pl": "Zdejmij proszę buty, właśnie umyłam podłogę."
+            },
+            {
+              "en": "Her business really took off after that article.",
+              "pl": "Jej firma naprawdę wystrzeliła po tamtym artykule."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Our flight took off two hours late due to fog.",
+            "pl": "Nasz samolot wystartował z dwugodzinnym opóźnieniem z powodu mgły."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Take + off = zabrać coś, odłączając od powierzchni. Buty odłączasz od stóp, a samolot odłącza się od ziemi. Stąd rzeczownik takeoff, czyli start samolotu."
+          },
+          "trik": "Przeciwieństwo put on. Rano put on, wieczorem take off.",
+          "typowy_blad": "Nie mylić z turn off (wyłączyć).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The plane will ___ in ten minutes. Please fasten your seatbelts.",
+              "opcje": [
+                "take off",
+                "put on",
+                "get up",
+                "come back"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "It's hot in here. I'm going to ___ my jumper ___.",
+              "odpowiedz": "take / off"
+            }
+          }
+        },
+        {
+          "id": "z1-07",
+          "phrasal": "pick up",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: pick it up, pick the kids up",
+          "znaczenia": [
+            {
+              "pl": "podnieść (z ziemi)",
+              "en": "to lift something"
+            },
+            {
+              "pl": "odebrać kogoś lub coś",
+              "en": "to collect someone or something"
+            },
+            {
+              "pl": "odebrać telefon",
+              "en": "to answer the phone"
+            },
+            {
+              "pl": "załapać, nauczyć się mimochodem",
+              "en": "to learn without studying"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I'll pick you up from the station at five.",
+              "pl": "Odbiorę cię ze stacji o piątej."
+            },
+            {
+              "en": "I picked up some Spanish when I lived in Madrid.",
+              "pl": "Załapałam trochę hiszpańskiego, kiedy mieszkałam w Madrycie."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Your order is ready. You can pick it up at our store from Monday.",
+            "pl": "Twoje zamówienie jest gotowe. Możesz je odebrać w sklepie od poniedziałku."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Czasownik pick w średniowiecznym angielskim oznaczał m.in. dziobać i wybierać po kawałku, jak ptak ziarna. Pick up to pierwotnie dosłowne podnoszenie czegoś z ziemi. Z czasem 'podnosimy' też ludzi (odbieramy ich), słuchawkę i nowe umiejętności."
+          },
+          "trik": "Wszystkie znaczenia to 'zabrać coś do siebie': przedmiot, osobę, słuchawkę, język.",
+          "typowy_blad": "Z zaimkiem zaimek idzie do środka: pick it up, nie pick up it.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I called you three times. Why didn't you ___?",
+              "opcje": [
+                "pick up",
+                "put on",
+                "look for",
+                "turn off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Can you ___ the kids ___ from school today? I'm working late.",
+              "odpowiedz": "pick / up"
+            }
+          }
+        },
+        {
+          "id": "z1-08",
+          "phrasal": "look for",
+          "poziom": "A2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie: look for it",
+          "znaczenia": [
+            {
+              "pl": "szukać",
+              "en": "to try to find"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Have you seen my keys? I've been looking for them all morning.",
+              "pl": "Widziałeś moje klucze? Szukam ich cały ranek."
+            },
+            {
+              "en": "Are you looking for something specific?",
+              "pl": "Szuka pani czegoś konkretnego?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "We are looking for an experienced accountant to join our team.",
+            "pl": "Szukamy doświadczonego księgowego do naszego zespołu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "For wskazuje cel: patrzysz w celu znalezienia czegoś. Ten sam sens celu jest w wait for (czekać na) i ask for (prosić o)."
+          },
+          "trik": "Look AT = patrzę na coś, co widzę. Look FOR = patrzę, bo tego NIE widzę.",
+          "typowy_blad": "Nie: 'I'm searching my keys'. Search = przeszukiwać miejsce (search the room FOR my keys).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "She's ___ a new flat closer to the city centre.",
+              "opcje": [
+                "looking for",
+                "looking after",
+                "picking up",
+                "finding out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "What are you ___ ___? Maybe I can help.",
+              "odpowiedz": "looking / for"
+            }
+          }
+        },
+        {
+          "id": "z1-09",
+          "phrasal": "find out",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "zwykle nie: find out the truth, find out about something",
+          "znaczenia": [
+            {
+              "pl": "dowiedzieć się, odkryć",
+              "en": "to discover a fact or information"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I just found out that Kasia is pregnant!",
+              "pl": "Właśnie się dowiedziałam, że Kasia jest w ciąży!"
+            },
+            {
+              "en": "Can you find out what time the shop closes?",
+              "pl": "Możesz sprawdzić, o której zamykają sklep?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Click the link below to find out more about our offer.",
+            "pl": "Kliknij link poniżej, aby dowiedzieć się więcej o naszej ofercie."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Out często oznacza wydobycie czegoś ukrytego na zewnątrz. Find out = znaleźć i wyciągnąć na światło dzienne. To samo out jest w work out (rozpracować) i figure out (rozgryźć)."
+          },
+          "trik": "Find = znaleźć rzecz. Find OUT = znaleźć informację.",
+          "typowy_blad": "Know = wiedzieć (stan). Find out = dowiedzieć się (moment). Nie: 'I knew yesterday that...', tylko I found out yesterday that...",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "How did you ___ about the party? It was supposed to be a surprise!",
+              "opcje": [
+                "find out",
+                "turn off",
+                "look for",
+                "pick up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I need to ___ ___ how much the tickets cost.",
+              "odpowiedz": "find / out"
+            }
+          }
+        },
+        {
+          "id": "z1-10",
+          "phrasal": "go out",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "wyjść (z domu, zwłaszcza dla rozrywki)",
+              "en": "to leave home to do something social"
+            },
+            {
+              "pl": "chodzić z kimś, być w związku (go out with)",
+              "en": "to have a romantic relationship"
+            },
+            {
+              "pl": "zgasnąć (światło, ogień)",
+              "en": "to stop burning or shining"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Do you want to go out tonight or stay in?",
+              "pl": "Chcesz dziś gdzieś wyjść czy zostać w domu?"
+            },
+            {
+              "en": "They've been going out for two years.",
+              "pl": "Są razem od dwóch lat."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "We don't go out much these days, so the concert was a real treat.",
+            "pl": "Ostatnio rzadko wychodzimy, więc koncert był prawdziwą przyjemnością."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: iść na zewnątrz. Znaczenie 'chodzić z kimś' bierze się z randek, czyli wspólnego wychodzenia. A ogień, który gaśnie, 'wychodzi' i znika."
+          },
+          "trik": "Przeciwieństwo: stay in = zostać w domu (wieczór z kocem).",
+          "typowy_blad": "Go out with someone to nie tylko 'wyjść z kimś', ale często 'być z kimś w związku'. Kontekst ma znaczenie!",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Suddenly all the lights ___ and the room went dark.",
+              "opcje": [
+                "went out",
+                "turned on",
+                "came back",
+                "got up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Is Tom ___ ___ with anyone at the moment?",
+              "odpowiedz": "going / out"
+            }
+          }
+        },
+        {
+          "id": "z1-11",
+          "phrasal": "come back",
+          "poziom": "A2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "wrócić (tu, gdzie jest mówiący)",
+              "en": "to return to this place"
+            },
+            {
+              "pl": "wrócić do mody, znowu stać się popularnym",
+              "en": "to become popular again"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "What time are you coming back? Should I wait with dinner?",
+              "pl": "O której wracasz? Mam czekać z obiadem?"
+            },
+            {
+              "en": "Seventies fashion is coming back.",
+              "pl": "Moda z lat siedemdziesiątych wraca."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I'm out of the office until Monday. I'll reply when I come back.",
+            "pl": "Jestem poza biurem do poniedziałku. Odpowiem po powrocie."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Come oznacza ruch W STRONĘ mówiącego, go ruch OD niego. Dlatego come back = wrócić tutaj, a go back = wrócić tam. Rzeczownik comeback to powrót (np. artysty na scenę)."
+          },
+          "trik": "Mama w domu dzwoni: 'Come back home!'. Ty na wakacjach myślisz: 'I don't want to go back.'",
+          "typowy_blad": "Gdy mówisz o miejscu, w którym teraz NIE jesteś, użyj go back: I want to go back to Italy.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I'm at the shop now. I'll ___ in twenty minutes.",
+              "opcje": [
+                "come back",
+                "go out",
+                "take off",
+                "find out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Please ___ ___ soon, we miss you!",
+              "odpowiedz": "come / back"
+            }
+          }
+        },
+        {
+          "id": "z1-12",
+          "phrasal": "throw away",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: throw it away",
+          "znaczenia": [
+            {
+              "pl": "wyrzucić (do śmieci)",
+              "en": "to get rid of something you don't want"
+            },
+            {
+              "pl": "zmarnować (szansę, pieniądze)",
+              "en": "to waste an opportunity"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "This milk is off. Throw it away.",
+              "pl": "To mleko jest zepsute. Wyrzuć je."
+            },
+            {
+              "en": "Don't throw away this chance, it might not come again.",
+              "pl": "Nie zmarnuj tej szansy, może się nie powtórzyć."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Please do not throw away your receipt, as you will need it for any returns.",
+            "pl": "Prosimy nie wyrzucać paragonu, będzie potrzebny przy zwrocie."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Away = daleko ode mnie. Rzucasz coś tak, żeby było daleko i już nie wróciło. Stąd przymiotnik throwaway: jednorazowy, rzucony od niechcenia (a throwaway comment)."
+          },
+          "trik": "Away = 'precz'. Throw away = 'wyrzuć precz'.",
+          "typowy_blad": "W brytyjskim angielskim często też throw out. Oba są poprawne.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "We ___ too much food. We should plan our shopping better.",
+              "opcje": [
+                "throw away",
+                "pick up",
+                "put on",
+                "look after"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Don't ___ that box ___, I can use it for my plants.",
+              "odpowiedz": "throw / away"
+            }
+          }
+        },
+        {
+          "id": "z1-13",
+          "phrasal": "tidy up",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny, częstszy w brytyjskim",
+          "rozdzielny": "tak: tidy your room up / tidy up your room",
+          "znaczenia": [
+            {
+              "pl": "posprzątać, zrobić porządek",
+              "en": "to make a place neat"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "My parents are coming, I need to tidy up the living room.",
+              "pl": "Przychodzą moi rodzice, muszę ogarnąć salon."
+            },
+            {
+              "en": "Can you tidy up your toys before dinner?",
+              "pl": "Możesz posprzątać zabawki przed kolacją?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I spent the weekend tidying up the garden after the storm.",
+            "pl": "Spędziłam weekend na porządkowaniu ogrodu po burzy."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Tidy pochodzi od staroangielskiego tīd, czyli 'czas, pora'. Z tego samego słowa jest tide (dawniej 'pora', dziś 'pływ') i Christmastide (okres świąt). W średniowieczu tidy znaczyło 'w dobrym stanie, zdrowy, obfity' (np. o plonach), a znaczenie 'schludny, uporządkowany' pojawiło się dopiero na początku XVIII wieku. Czasownik to tidy (up) jest jeszcze młodszy, z XIX wieku."
+          },
+          "trik": "Tidy up = ułożyć rzeczy na miejsce. Clean = umyć z brudu. Można mieć czysto, ale bałagan!",
+          "typowy_blad": "Tidy up to porządek (rzeczy na miejscu), a clean (up) to usuwanie brudu. Często się łączą, ale to nie to samo.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Your desk is a mess! Please ___ before you start working.",
+              "opcje": [
+                "tidy up",
+                "give up",
+                "wake up",
+                "turn up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "We ___ ___ the kitchen after the party.",
+              "odpowiedz": "tidied / up"
+            }
+          }
+        },
+        {
+          "id": "z1-14",
+          "phrasal": "look after",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny, typowo brytyjski (amerykańskie: take care of)",
+          "rozdzielny": "nie: look after her",
+          "znaczenia": [
+            {
+              "pl": "opiekować się, pilnować",
+              "en": "to take care of someone or something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Could you look after my cat while I'm away?",
+              "pl": "Zaopiekujesz się moim kotem, kiedy mnie nie będzie?"
+            },
+            {
+              "en": "Look after yourself!",
+              "pl": "Dbaj o siebie!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "My grandmother looked after me when my parents were at work.",
+            "pl": "Babcia się mną opiekowała, kiedy rodzice byli w pracy."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "After znaczy 'za'. Look after = patrzeć za kimś, iść wzrokiem za dzieckiem czy zwierzakiem, żeby nic mu się nie stało. Polskie 'pilnować' działa podobnie."
+          },
+          "trik": "Look after = patrzę ZA tobą, bo mi na tobie zależy.",
+          "typowy_blad": "Nie mylić z look for (szukać). Look after the baby = opiekować się, look for the baby = szukać (oby nie!).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Nurses ___ patients day and night.",
+              "opcje": [
+                "look after",
+                "look for",
+                "pick up",
+                "throw away"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Who's going to ___ ___ the plants when we're on holiday?",
+              "odpowiedz": "look / after"
+            }
+          }
+        },
+        {
+          "id": "z1-15",
+          "phrasal": "run out of",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "skończyć się, zabraknąć (komuś czegoś)",
+              "en": "to have no more of something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We've run out of milk. Can you get some on your way home?",
+              "pl": "Skończyło nam się mleko. Kupisz po drodze?"
+            },
+            {
+              "en": "Sorry, I have to go, I'm running out of battery.",
+              "pl": "Sorry, muszę kończyć, padnie mi bateria."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Unfortunately, we have run out of this product. It will be back in stock next week.",
+            "pl": "Niestety ten produkt się wyprzedał. Wróci do sprzedaży w przyszłym tygodniu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Run to też 'płynąć, ciec' (running water = bieżąca woda). Wyobraź sobie płyn lub piasek w klepsydrze, który wycieka (runs out) aż do końca. Bez of: time is running out = czas się kończy."
+          },
+          "trik": "Klepsydra: piasek RUNS OUT. My RUN OUT OF time.",
+          "typowy_blad": "Po polsku 'skończyło się mleko' (mleko jest podmiotem), po angielsku WE've run out of milk (my jesteśmy podmiotem).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The car stopped in the middle of the road. We had ___ petrol.",
+              "opcje": [
+                "run out of",
+                "looked after",
+                "given up",
+                "picked up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Hurry up, we're ___ ___ ___ time!",
+              "odpowiedz": "running / out / of"
+            }
+          }
+        },
+        {
+          "id": "z1-16",
+          "phrasal": "give up",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: give it up",
+          "znaczenia": [
+            {
+              "pl": "rzucić (nałóg, zajęcie)",
+              "en": "to stop doing a habit"
+            },
+            {
+              "pl": "poddać się, zrezygnować",
+              "en": "to stop trying"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I gave up smoking five years ago.",
+              "pl": "Rzuciłam palenie pięć lat temu."
+            },
+            {
+              "en": "Don't give up! You're almost there.",
+              "pl": "Nie poddawaj się! Już prawie się udało."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "She gave up her job in the city to open a small café by the sea.",
+            "pl": "Rzuciła pracę w mieście, żeby otworzyć małą kawiarnię nad morzem."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "To bardzo stary phrasal, znany już w średniowiecznym angielskim. Najstarsze znaczenie to 'oddać, wydać coś komuś', np. oddać zamek wrogowi. Od oddania twierdzy blisko do 'poddać się', a stąd do 'zrezygnować'."
+          },
+          "trik": "Oddajesz (give) coś na górę (up), jak białą flagę podniesioną do góry.",
+          "typowy_blad": "Po give up czasownik ma końcówkę -ing: give up smoking, nie give up to smoke.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I've decided to ___ sugar for a month.",
+              "opcje": [
+                "give up",
+                "get up",
+                "pick up",
+                "tidy up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "The exam was hard, but she didn't ___ ___.",
+              "odpowiedz": "give / up"
+            }
+          }
+        },
+        {
+          "id": "z1-17",
+          "phrasal": "hang out",
+          "poziom": "B1",
+          "rejestr": "potoczny",
+          "rozdzielny": "nie (w znaczeniu 'spędzać czas')",
+          "znaczenia": [
+            {
+              "pl": "spędzać czas, kręcić się gdzieś, kumplować się",
+              "en": "to spend time relaxing with friends"
+            },
+            {
+              "pl": "rozwiesić (pranie)",
+              "en": "to hang wet clothes outside to dry"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We just hung out at my place and watched films.",
+              "pl": "Po prostu posiedzieliśmy u mnie i oglądaliśmy filmy."
+            },
+            {
+              "en": "Do you want to hang out this weekend?",
+              "pl": "Chcesz się spotkać w ten weekend?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Hey! Free on Saturday? We could hang out and grab a coffee.",
+            "pl": "Hej! Masz czas w sobotę? Moglibyśmy się spotkać i wyskoczyć na kawę."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Od początku XIX wieku hang out znaczyło potocznie 'przebywać, bywać gdzieś'. Słowniki łączą to ze zwyczajem wywieszania szyldu przed sklepem: tam, gdzie wisiał szyld, można było kogoś zastać. Znaczenie 'spędzać razem czas' to amerykański slang młodzieżowy, notowany od lat 50. XX wieku. Stąd rzeczownik hangout: ulubione miejsce spotkań."
+          },
+          "trik": "Jak pranie na sznurku: wisisz sobie z przyjaciółmi i nic nie musisz.",
+          "typowy_blad": "To wyrażenie potoczne. W mailu do szefa lepiej: spend time, meet.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "When I was a teenager, I used to ___ at the shopping centre with my friends.",
+              "opcje": [
+                "hang out",
+                "run out",
+                "find out",
+                "take off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I don't really ___ ___ with my colleagues after work.",
+              "odpowiedz": "hang / out"
+            }
+          }
+        },
+        {
+          "id": "z1-18",
+          "phrasal": "calm down",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: calm someone down",
+          "znaczenia": [
+            {
+              "pl": "uspokoić się",
+              "en": "to become less angry, upset or excited"
+            },
+            {
+              "pl": "uspokoić kogoś",
+              "en": "to make someone less upset"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I went for a walk to calm down after the argument.",
+              "pl": "Poszłam na spacer, żeby się uspokoić po kłótni."
+            },
+            {
+              "en": "It took ages to calm the baby down.",
+              "pl": "Uspokojenie dziecka zajęło wieki."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Things have calmed down at work, so I finally have time to reply.",
+            "pl": "W pracy się uspokoiło, więc w końcu mam czas odpowiedzieć."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Down oznacza obniżenie poziomu: emocje 'opadają'. To samo down jest w slow down (zwolnić) i turn down (przyciszyć). Up działa odwrotnie: cheer up = rozweselić."
+          },
+          "trik": "Emocje jak fala: najpierw w górze, potem DOWN.",
+          "typowy_blad": "Uwaga praktyczna: powiedzenie komuś zdenerwowanemu 'Calm down!' często brzmi protekcjonalnie i działa odwrotnie. Łagodniej: Let's take a breath. / It's going to be OK.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "He was really angry, but he ___ after a few minutes.",
+              "opcje": [
+                "calmed down",
+                "gave up",
+                "went out",
+                "woke up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "A cup of tea always helps me ___ ___.",
+              "odpowiedz": "calm / down"
+            }
+          }
+        }
+      ],
+      "uwaga_dla_aplikacji": "W quizie poprawna odpowiedź ma indeks 'poprawna' (tu zawsze 0). Aplikacja powinna losować kolejność opcji przy wyświetlaniu."
+    },
+    {
+      "zestaw": 2,
+      "nazwa": "Praca i biuro",
+      "misja": "Przetrwaj tydzień w międzynarodowym biurze: od nowego projektu po piątkowe podsumowanie.",
+      "poziom": "B1–B2",
+      "opis_pol_pochodzenie": "typ 'etymologia' = fakt historyczny o słowie, potwierdzony w słownikach etymologicznych; typ 'logika' = wyjaśnienie, jak znaczenie wynika z czasownika i partykuły (pomoc pamięciowa, nie fakt historyczny).",
+      "uwaga_dla_aplikacji": "W quizie poprawna odpowiedź ma indeks 'poprawna' (tu zawsze 0). Aplikacja powinna losować kolejność opcji przy wyświetlaniu.",
+      "phrasal_verbs": [
+        {
+          "id": "z2-01",
+          "phrasal": "set up",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: set it up",
+          "znaczenia": [
+            {
+              "pl": "założyć (firmę), zorganizować",
+              "en": "to start a company or organise something"
+            },
+            {
+              "pl": "skonfigurować, przygotować (sprzęt)",
+              "en": "to prepare equipment for use"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "She set up her own business when she was 25.",
+              "pl": "Założyła własną firmę, gdy miała 25 lat."
+            },
+            {
+              "en": "Can you help me set up the projector?",
+              "pl": "Pomożesz mi podłączyć projektor?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I'd like to set up a meeting to discuss the budget.",
+            "pl": "Chciałabym zorganizować spotkanie w sprawie budżetu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Set = postawić, ustawić. Set up = postawić coś w pionie, tak żeby działało: namiot, stoisko, a w przenośni firmę. Stąd rzeczownik setup (konfiguracja, układ)."
+          },
+          "trik": "Set up = rozkładasz namiot. Najpierw stoi pusty plac, potem coś działa.",
+          "typowy_blad": "W mailu set up a meeting brzmi naturalniej niż organise a meeting.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "We need to ___ a new email account for the intern.",
+              "opcje": [
+                "set up",
+                "lay off",
+                "step down",
+                "put off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "My brother ___ ___ a small IT company last year.",
+              "odpowiedz": "set / up"
+            }
+          }
+        },
+        {
+          "id": "z2-02",
+          "phrasal": "carry out",
+          "poziom": "B2",
+          "rejestr": "neutralny, częsty w piśmie",
+          "rozdzielny": "tak, ale zwykle carry out + rzeczownik",
+          "znaczenia": [
+            {
+              "pl": "przeprowadzić, wykonać (badanie, zadanie, plan)",
+              "en": "to do a task, test or plan"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We carried out a quick survey among our clients.",
+              "pl": "Przeprowadziliśmy szybką ankietę wśród klientów."
+            },
+            {
+              "en": "The repairs will be carried out next week.",
+              "pl": "Naprawy zostaną wykonane w przyszłym tygodniu."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The research was carried out by an independent company.",
+            "pl": "Badanie przeprowadziła niezależna firma."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Carry = nieść. Carry out = donieść coś do końca, aż wyjdzie na zewnątrz jako gotowy wynik. Plan jest w głowie, a carry out wynosi go do rzeczywistości."
+          },
+          "trik": "Carry out jak kelner, który WYNOSI gotowe danie z kuchni.",
+          "typowy_blad": "Nie mylić z carry on (kontynuować).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The police are ___ an investigation into the fire.",
+              "opcje": [
+                "carrying out",
+                "carrying on",
+                "calling off",
+                "filling in"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "All tests must be ___ ___ before the product goes on sale.",
+              "odpowiedz": "carried / out"
+            }
+          }
+        },
+        {
+          "id": "z2-03",
+          "phrasal": "deal with",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie: deal with it",
+          "znaczenia": [
+            {
+              "pl": "zająć się, poradzić sobie z czymś",
+              "en": "to take action to solve a problem"
+            },
+            {
+              "pl": "mieć do czynienia z kimś",
+              "en": "to do business with someone"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Don't worry, I'll deal with it.",
+              "pl": "Spokojnie, zajmę się tym."
+            },
+            {
+              "en": "I deal with difficult customers every day.",
+              "pl": "Codziennie mam do czynienia z trudnymi klientami."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Your complaint is being dealt with by our customer service team.",
+            "pl": "Twoją reklamacją zajmuje się nasz dział obsługi klienta."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Deal to też 'rozdawać karty'. Deal with = mieć w ręku karty, które dostałeś, i coś z nimi zrobić. Nie wybierasz problemu, ale musisz go rozegrać."
+          },
+          "trik": "Dostałeś złe karty? Deal with it.",
+          "typowy_blad": "Samo 'Deal with it!' do kogoś brzmi ostro (= Pogódź się z tym!).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Who is ___ this client's complaint?",
+              "opcje": [
+                "dealing with",
+                "setting up",
+                "taking over",
+                "backing up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I'm too tired to ___ ___ this problem today.",
+              "odpowiedz": "deal / with"
+            }
+          }
+        },
+        {
+          "id": "z2-04",
+          "phrasal": "put off",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: put it off",
+          "znaczenia": [
+            {
+              "pl": "odłożyć na później, przełożyć",
+              "en": "to delay doing something"
+            },
+            {
+              "pl": "zniechęcić",
+              "en": "to make someone not want something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Stop putting it off and just call the dentist!",
+              "pl": "Przestań to odkładać i po prostu zadzwoń do dentysty!"
+            },
+            {
+              "en": "The smell put me off the food.",
+              "pl": "Zapach zniechęcił mnie do jedzenia."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Due to the strike, the meeting has been put off until next Thursday.",
+            "pl": "Z powodu strajku spotkanie zostało przełożone na przyszły czwartek."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Put off = odłożyć coś na bok (off = z dala od siebie). Zadanie odkładasz z biurka na półkę 'na później', a niechęć odpycha cię od czegoś."
+          },
+          "trik": "Prokrastynacja w dwóch słowach: put off.",
+          "typowy_blad": "Po put off czasownik z -ing: put off calling, nie put off to call.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I keep ___ my tax return. I really need to do it this week.",
+              "opcje": [
+                "putting off",
+                "putting on",
+                "setting up",
+                "handing in"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Never ___ ___ until tomorrow what you can do today.",
+              "odpowiedz": "put / off"
+            }
+          }
+        },
+        {
+          "id": "z2-05",
+          "phrasal": "call off",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: call it off",
+          "znaczenia": [
+            {
+              "pl": "odwołać (spotkanie, wydarzenie)",
+              "en": "to cancel something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "The match was called off because of the rain.",
+              "pl": "Mecz odwołano z powodu deszczu."
+            },
+            {
+              "en": "They called off the wedding a week before.",
+              "pl": "Odwołali ślub tydzień przed."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Unfortunately, we have to call off tomorrow's training session.",
+            "pl": "Niestety musimy odwołać jutrzejsze szkolenie."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Call = zawołać, ogłosić. Call off = odwołać, dosłownie 'zawołać z powrotem' ludzi i psy z akcji (call off the dogs). Ogłaszasz, że coś jest OFF, czyli wyłączone."
+          },
+          "trik": "Call off = ogłaszasz OFF. Wydarzenie wyłączone.",
+          "typowy_blad": "Call off = odwołać całkowicie. Put off = przełożyć na później.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The strike was ___ after the company agreed to a pay rise.",
+              "opcje": [
+                "called off",
+                "carried out",
+                "set up",
+                "followed up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "If it keeps snowing, they'll have to ___ the flight ___.",
+              "odpowiedz": "call / off"
+            }
+          }
+        },
+        {
+          "id": "z2-06",
+          "phrasal": "take over",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: take it over",
+          "znaczenia": [
+            {
+              "pl": "przejąć (firmę, obowiązki)",
+              "en": "to take control of something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Can you take over while I'm on my break?",
+              "pl": "Możesz mnie zastąpić, jak będę na przerwie?"
+            },
+            {
+              "en": "A big American company took over our firm.",
+              "pl": "Duża amerykańska firma przejęła naszą."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Anna will take over my duties while I'm on maternity leave.",
+            "pl": "Podczas mojego urlopu macierzyńskiego moje obowiązki przejmie Anna."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Over = ponad, z jednej strony na drugą. Take over = wziąć coś, co przechodzi z cudzych rąk do twoich. Stąd rzeczownik takeover = przejęcie firmy."
+          },
+          "trik": "Sztafeta: pałeczka przechodzi OVER z ręki do ręki.",
+          "typowy_blad": "Nie mylić z take off (zdjąć, wystartować).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "When the manager retired, his deputy ___ the department.",
+              "opcje": [
+                "took over",
+                "took off",
+                "stepped down",
+                "laid off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I'm exhausted. Can you ___ ___ the driving for a while?",
+              "odpowiedz": "take / over"
+            }
+          }
+        },
+        {
+          "id": "z2-07",
+          "phrasal": "catch up",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (catch up on/with)",
+          "znaczenia": [
+            {
+              "pl": "nadrobić (zaległości)",
+              "en": "to do work you didn't do earlier"
+            },
+            {
+              "pl": "dogonić kogoś",
+              "en": "to reach someone ahead of you"
+            },
+            {
+              "pl": "pogadać, nadrobić wieści (catch up with someone)",
+              "en": "to talk to someone you haven't seen for a while"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I need to catch up on my emails after the holiday.",
+              "pl": "Muszę nadrobić maile po urlopie."
+            },
+            {
+              "en": "Let's grab a coffee and catch up!",
+              "pl": "Chodźmy na kawę i pogadajmy, co u nas!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Shall we have a quick catch-up call on Monday?",
+            "pl": "Może zrobimy krótką rozmowę w poniedziałek, żeby wymienić się informacjami?"
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Catch = złapać. Catch up = dogonić kogoś, kto jest z przodu (up = do tego samego poziomu). W pracy gonisz zaległości, a ze znajomymi gonisz wszystko, co się wydarzyło."
+          },
+          "trik": "Biegniesz za autobusem i go doganiasz: catch up.",
+          "typowy_blad": "Catch up ON coś (zaległości), catch up WITH kimś (osoba).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I was ill for a week, so now I have to ___ with my work.",
+              "opcje": [
+                "catch up",
+                "call off",
+                "set up",
+                "carry out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "We haven't seen each other in ages. We need to ___ ___!",
+              "odpowiedz": "catch / up"
+            }
+          }
+        },
+        {
+          "id": "z2-08",
+          "phrasal": "follow up",
+          "poziom": "B2",
+          "rejestr": "neutralny, typowy w biznesie",
+          "rozdzielny": "tak: follow it up",
+          "znaczenia": [
+            {
+              "pl": "podjąć dalsze kroki, przypomnieć się, wrócić do tematu",
+              "en": "to take further action after something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I'll follow up with the client tomorrow.",
+              "pl": "Jutro odezwę się jeszcze do klienta."
+            },
+            {
+              "en": "Did anyone follow up on that idea?",
+              "pl": "Czy ktoś pociągnął dalej ten pomysł?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I'm just following up on my email from last week regarding the invoice.",
+            "pl": "Wracam do mojego maila z zeszłego tygodnia w sprawie faktury."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Follow = iść za czymś. Follow up = iść dalej śladem czegoś, co już się zaczęło, żeby to dokończyć. Stąd rzeczownik follow-up = kontynuacja, przypomnienie."
+          },
+          "trik": "Follow-up mail = 'halo, czy pamiętasz o mnie?' napisane uprzejmie.",
+          "typowy_blad": "Just following up… to bardzo uprzejmy sposób przypomnienia się w mailu. Lepszy niż 'You didn't answer'.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I sent the offer on Monday. I'll ___ on Friday if they don't reply.",
+              "opcje": [
+                "follow up",
+                "put off",
+                "take over",
+                "step down"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Thanks for the meeting. I'll ___ ___ with the documents by email.",
+              "odpowiedz": "follow / up"
+            }
+          }
+        },
+        {
+          "id": "z2-09",
+          "phrasal": "figure out",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny, nieco potoczny",
+          "rozdzielny": "tak: figure it out",
+          "znaczenia": [
+            {
+              "pl": "rozgryźć, wymyślić, zrozumieć",
+              "en": "to find the answer or understand something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I can't figure out how this coffee machine works.",
+              "pl": "Nie mogę rozgryźć, jak działa ten ekspres."
+            },
+            {
+              "en": "Don't worry, we'll figure it out.",
+              "pl": "Spokojnie, coś wymyślimy."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "We are still trying to figure out the cause of the problem.",
+            "pl": "Nadal próbujemy ustalić przyczynę problemu."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Figure ma dawne znaczenie 'liczyć' (stąd figures = liczby, dane). Figure out pierwotnie oznaczało dosłownie 'wyliczyć', a dziś 'rozgryźć' dowolny problem."
+          },
+          "trik": "Figures = cyfry. Liczysz, liczysz, aż wychodzi (out) wynik.",
+          "typowy_blad": "Find out = dowiedzieć się (od kogoś, z informacji). Figure out = dojść do tego samemu, myśląc.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I've been trying to ___ what to buy her for her birthday.",
+              "opcje": [
+                "figure out",
+                "carry out",
+                "call off",
+                "fill in"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "It took me ages to ___ ___ the new software.",
+              "odpowiedz": "figure / out"
+            }
+          }
+        },
+        {
+          "id": "z2-10",
+          "phrasal": "come up with",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "wymyślić, wpaść na (pomysł, rozwiązanie)",
+              "en": "to think of an idea or plan"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Who came up with this idea? It's brilliant!",
+              "pl": "Kto na to wpadł? Genialne!"
+            },
+            {
+              "en": "We need to come up with a name for the project.",
+              "pl": "Musimy wymyślić nazwę projektu."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The team came up with three possible solutions.",
+            "pl": "Zespół zaproponował trzy możliwe rozwiązania."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Pomysł 'wychodzi na powierzchnię' (comes up) z głębi głowy, a ty przychodzisz z nim (with) do innych."
+          },
+          "trik": "Pomysł jak bąbelek, który wypływa do góry.",
+          "typowy_blad": "Wszystkie trzy części są potrzebne: come up WITH an idea.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "She always ___ creative solutions.",
+              "opcje": [
+                "comes up with",
+                "puts up with",
+                "catches up on",
+                "deals with"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Can you ___ ___ ___ a better plan?",
+              "odpowiedz": "come / up / with"
+            }
+          }
+        },
+        {
+          "id": "z2-11",
+          "phrasal": "sign up",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak, ale zwykle sign up for",
+          "znaczenia": [
+            {
+              "pl": "zapisać się (na kurs, do newslettera)",
+              "en": "to register for something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I've signed up for a yoga class.",
+              "pl": "Zapisałam się na jogę."
+            },
+            {
+              "en": "Did you sign up for the team-building trip?",
+              "pl": "Zapisałeś się na wyjazd integracyjny?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Sign up for our newsletter and get 10% off your first order.",
+            "pl": "Zapisz się do newslettera i otrzymaj 10% rabatu na pierwsze zamówienie."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Sign = podpisać się. Kiedyś zapisy wyglądały tak, że wpisywało się nazwisko na listę, dosłownie się podpisując."
+          },
+          "trik": "Sign up = wpisujesz się na listę. Log in = wchodzisz na konto, które już masz.",
+          "typowy_blad": "Sign up FOR something, nie sign up ON.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Over fifty people have ___ for the Spanish course.",
+              "opcje": [
+                "signed up",
+                "set up",
+                "laid off",
+                "called off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "You can ___ ___ for the conference online.",
+              "odpowiedz": "sign / up"
+            }
+          }
+        },
+        {
+          "id": "z2-12",
+          "phrasal": "lay off",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: lay someone off",
+          "znaczenia": [
+            {
+              "pl": "zwolnić (pracowników z przyczyn ekonomicznych)",
+              "en": "to end someone's job because there is not enough work"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "The factory laid off 200 workers.",
+              "pl": "Fabryka zwolniła 200 pracowników."
+            },
+            {
+              "en": "He was laid off last month and is looking for a new job.",
+              "pl": "Zwolnili go w zeszłym miesiącu i szuka nowej pracy."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Due to falling sales, the company may have to lay off staff.",
+            "pl": "Z powodu spadku sprzedaży firma może być zmuszona zwolnić pracowników."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Rzeczownik layoff pojawił się w amerykańskim angielskim pod koniec XIX wieku. Najpierw oznaczał odpoczynek, potem sezonową przerwę w pracy, a później tymczasowe zwolnienie. Dziś zwykle oznacza zwolnienie na stałe, ale nadal z przyczyn firmy, nie z winy pracownika. Na zwolnienie tymczasowe mówi się teraz furlough."
+          },
+          "trik": "Lay off = firma 'odkłada' ludzi na bok, bo nie ma pieniędzy.",
+          "typowy_blad": "Fired = zwolniony za coś złego. Laid off = zwolniony, bo firma tnie koszty. To ważna różnica, np. na rozmowie o pracę.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Because of the crisis, the bank ___ 10% of its staff.",
+              "opcje": [
+                "laid off",
+                "took over",
+                "stepped down",
+                "signed up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I wasn't fired, I was ___ ___ when my department closed.",
+              "odpowiedz": "laid / off"
+            }
+          }
+        },
+        {
+          "id": "z2-13",
+          "phrasal": "step down",
+          "poziom": "B2",
+          "rejestr": "formalny/neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "ustąpić ze stanowiska, zrezygnować",
+              "en": "to leave an important job or position"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "The CEO is stepping down at the end of the year.",
+              "pl": "Prezes ustępuje ze stanowiska z końcem roku."
+            },
+            {
+              "en": "She stepped down to spend more time with her family.",
+              "pl": "Zrezygnowała, żeby spędzać więcej czasu z rodziną."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "After ten years as chairman, Mr Novak has decided to step down.",
+            "pl": "Po dziesięciu latach na stanowisku przewodniczącego pan Novak postanowił ustąpić."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: zejść o stopień niżej. Ważne osoby 'stoją wyżej' (na podium, na mównicy), a step down to zejście z tej pozycji."
+          },
+          "trik": "Wyobraź sobie zejście z podium.",
+          "typowy_blad": "Step down jest dobrowolne i dotyczy wysokich stanowisk. O zwykłej pracy powiesz: quit / resign.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The minister ___ after the scandal.",
+              "opcje": [
+                "stepped down",
+                "laid off",
+                "took off",
+                "set up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "He will ___ ___ as team leader in March.",
+              "odpowiedz": "step / down"
+            }
+          }
+        },
+        {
+          "id": "z2-14",
+          "phrasal": "hand in",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: hand it in",
+          "znaczenia": [
+            {
+              "pl": "oddać, złożyć (pracę, dokument, wypowiedzenie)",
+              "en": "to give work or a document to someone in authority"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I need to hand in this report by Friday.",
+              "pl": "Muszę oddać ten raport do piątku."
+            },
+            {
+              "en": "She handed in her notice yesterday.",
+              "pl": "Wczoraj złożyła wypowiedzenie."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "All applications must be handed in by 15 March.",
+            "pl": "Wszystkie wnioski należy złożyć do 15 marca."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: podać ręką (hand) do środka (in), np. przez okienko w urzędzie albo na biurko szefa."
+          },
+          "trik": "Ręka podaje kartkę przez okienko: hand in.",
+          "typowy_blad": "Hand in your notice = złożyć wypowiedzenie (brytyjskie). Nie: give a notice.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Please ___ your timesheets by the end of the week.",
+              "opcje": [
+                "hand in",
+                "fill in",
+                "set up",
+                "step down"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Have you ___ ___ your expenses form yet?",
+              "odpowiedz": "handed / in"
+            }
+          }
+        },
+        {
+          "id": "z2-15",
+          "phrasal": "fill in",
+          "poziom": "B1",
+          "rejestr": "neutralny (amerykańskie częściej: fill out)",
+          "rozdzielny": "tak: fill it in",
+          "znaczenia": [
+            {
+              "pl": "wypełnić (formularz)",
+              "en": "to write information in a form"
+            },
+            {
+              "pl": "zastąpić kogoś (fill in for someone)",
+              "en": "to do someone's job temporarily"
+            },
+            {
+              "pl": "wprowadzić w temat (fill someone in)",
+              "en": "to tell someone what they missed"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Can you fill me in on what happened at the meeting?",
+              "pl": "Wprowadzisz mnie w to, co było na spotkaniu?"
+            },
+            {
+              "en": "I'm filling in for Marek this week.",
+              "pl": "W tym tygodniu zastępuję Marka."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Please fill in the form below and return it to HR.",
+            "pl": "Prosimy wypełnić poniższy formularz i odesłać go do działu kadr."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Fill = napełnić. Fill in = wypełnić puste miejsca: rubryki w formularzu, lukę po nieobecnym pracowniku albo lukę w czyjejś wiedzy."
+          },
+          "trik": "Wszystkie znaczenia to 'zapełnić lukę'.",
+          "typowy_blad": "W brytyjskim fill in a form, w amerykańskim fill out a form. Oba poprawne.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Before you see the doctor, you have to ___ this form with your details.",
+              "opcje": [
+                "fill in",
+                "step down",
+                "lay off",
+                "take over"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Please ___ ___ your personal details in capital letters.",
+              "odpowiedz": "fill / in"
+            }
+          }
+        },
+        {
+          "id": "z2-16",
+          "phrasal": "back up",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: back it up, back me up",
+          "znaczenia": [
+            {
+              "pl": "zrobić kopię zapasową",
+              "en": "to make a copy of computer files"
+            },
+            {
+              "pl": "poprzeć, wesprzeć kogoś",
+              "en": "to support someone"
+            },
+            {
+              "pl": "potwierdzić, poprzeć dowodami",
+              "en": "to prove something is true"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Always back up your files before updating.",
+              "pl": "Zawsze rób kopię plików przed aktualizacją."
+            },
+            {
+              "en": "Thanks for backing me up in the meeting.",
+              "pl": "Dzięki, że mnie poparłeś na spotkaniu."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "These conclusions are backed up by data from three countries.",
+            "pl": "Te wnioski są poparte danymi z trzech krajów."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Back = plecy, tył. Back up = stać za kimś, mieć czyjeś plecy, gotowy pomóc. Kopia zapasowa też 'stoi z tyłu' na wypadek kłopotów. Stąd backup = kopia, zastępstwo."
+          },
+          "trik": "Back up = 'mam twoje plecy' (I've got your back).",
+          "typowy_blad": "Rzeczownik pisze się backup lub back-up, czasownik zawsze osobno: back up.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I lost all my photos because I never ___ my phone.",
+              "opcje": [
+                "backed up",
+                "handed in",
+                "took over",
+                "followed up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Can you ___ that claim ___ with some figures?",
+              "odpowiedz": "back / up"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "zestaw": 3,
+      "nazwa": "Relacje i emocje",
+      "misja": "Opowiedz historię przyjaźni i miłości: od pierwszej randki, przez kłótnię, po pogodzenie się.",
+      "poziom": "B1–B2",
+      "opis_pol_pochodzenie": "typ 'etymologia' = fakt historyczny o słowie, potwierdzony w słownikach etymologicznych; typ 'logika' = wyjaśnienie, jak znaczenie wynika z czasownika i partykuły (pomoc pamięciowa, nie fakt historyczny).",
+      "uwaga_dla_aplikacji": "W quizie poprawna odpowiedź ma indeks 'poprawna' (tu zawsze 0). Aplikacja powinna losować kolejność opcji przy wyświetlaniu.",
+      "phrasal_verbs": [
+        {
+          "id": "z3-01",
+          "phrasal": "get along (with)",
+          "poziom": "B1",
+          "rejestr": "neutralny (brytyjskie także: get on with)",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "dogadywać się, mieć dobre relacje",
+              "en": "to have a friendly relationship"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I get along really well with my sister-in-law.",
+              "pl": "Świetnie dogaduję się z bratową."
+            },
+            {
+              "en": "Do you and your boss get along?",
+              "pl": "Dogadujesz się z szefem?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The new manager seems to get along well with everyone in the team.",
+            "pl": "Nowy kierownik chyba dobrze dogaduje się ze wszystkimi w zespole."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Along = wzdłuż, razem w jednym kierunku. Get along = iść razem tą samą drogą bez potykania się o siebie."
+          },
+          "trik": "Dwie osoby idą obok siebie (along) i się nie przepychają.",
+          "typowy_blad": "Z osobą dodaj WITH: get along with my neighbours. Bez osoby: we get along.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "My two cats don't ___ at all. They fight all the time.",
+              "opcje": [
+                "get along",
+                "break up",
+                "show off",
+                "tell off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "It's important to ___ ___ ___ your colleagues.",
+              "odpowiedz": "get / along / with"
+            }
+          }
+        },
+        {
+          "id": "z3-02",
+          "phrasal": "fall out (with)",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny, typowo brytyjski",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "pokłócić się (i przestać się kontaktować)",
+              "en": "to argue and stop being friendly"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I fell out with my best friend over money.",
+              "pl": "Pokłóciłam się z najlepszą przyjaciółką o pieniądze."
+            },
+            {
+              "en": "They fell out years ago and haven't spoken since.",
+              "pl": "Pokłócili się lata temu i od tamtej pory nie rozmawiają."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The brothers fell out after their father's death.",
+            "pl": "Bracia poróżnili się po śmierci ojca."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: wypaść. Ktoś 'wypada' z dobrych relacji, jak z łódki. Stąd też rzeczownik fallout (skutki, pokłosie czegoś złego)."
+          },
+          "trik": "Wypadacie (fall out) z łódki przyjaźni.",
+          "typowy_blad": "Fall out to coś więcej niż zwykła sprzeczka (an argument). Oznacza, że relacja się popsuła.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Jenny and Kate ___ over a boy and never made up.",
+              "opcje": [
+                "fell out",
+                "got along",
+                "cheered up",
+                "opened up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Don't ___ ___ with your neighbours, you'll see them every day.",
+              "odpowiedz": "fall / out"
+            }
+          }
+        },
+        {
+          "id": "z3-03",
+          "phrasal": "break up",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (break up with someone)",
+          "znaczenia": [
+            {
+              "pl": "rozstać się, zerwać (o parze)",
+              "en": "to end a romantic relationship"
+            },
+            {
+              "pl": "rozpaść się (o zespole muzycznym)",
+              "en": "to stop being together as a group"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "They broke up after five years together.",
+              "pl": "Rozstali się po pięciu latach."
+            },
+            {
+              "en": "She broke up with him by text message!",
+              "pl": "Zerwała z nim SMS-em!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The band broke up in 1970, but their music is still popular.",
+            "pl": "Zespół rozpadł się w 1970 roku, ale jego muzyka wciąż jest popularna."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Break = złamać, rozbić. Up wzmacnia efekt: rozbić całkowicie, na kawałki. Związek pęka i rozpada się. Rzeczownik: a break-up = rozstanie."
+          },
+          "trik": "Talerz, który pęka (break) na kawałki: break up.",
+          "typowy_blad": "Z osobą: break up WITH someone. Nie: break up someone.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "After a lot of arguments, they decided to ___.",
+              "opcje": [
+                "break up",
+                "make up",
+                "ask out",
+                "settle down"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Did you hear? Tom ___ ___ with his girlfriend.",
+              "odpowiedz": "broke / up"
+            }
+          }
+        },
+        {
+          "id": "z3-04",
+          "phrasal": "make up",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (w znaczeniu 'pogodzić się')",
+          "znaczenia": [
+            {
+              "pl": "pogodzić się",
+              "en": "to become friends again after an argument"
+            },
+            {
+              "pl": "wymyślić, zmyślić (historię, wymówkę)",
+              "en": "to invent a story or excuse"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We had a big fight, but we made up the next day.",
+              "pl": "Strasznie się pokłóciliśmy, ale następnego dnia się pogodziliśmy."
+            },
+            {
+              "en": "That's not true, you're making it up!",
+              "pl": "To nieprawda, zmyślasz!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "He made up an excuse about his car breaking down.",
+            "pl": "Wymyślił wymówkę, że zepsuł mu się samochód."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Make = robić, tworzyć. Make up = 'poskładać' coś w całość: zgodę z kawałków albo historię z wyobraźni. Stąd też makeup = makijaż ('składanie' twarzy)."
+          },
+          "trik": "Fall out → make up. Najpierw kłótnia, potem zgoda.",
+          "typowy_blad": "Uwaga na znaczenie: make it up = zmyślić. Make it up TO someone = wynagrodzić komuś.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "They argued all evening but ___ before going to bed.",
+              "opcje": [
+                "made up",
+                "broke up",
+                "fell out",
+                "told off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I don't believe you. I think you ___ the whole story ___.",
+              "odpowiedz": "made / up"
+            }
+          }
+        },
+        {
+          "id": "z3-05",
+          "phrasal": "ask out",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: ask someone out",
+          "znaczenia": [
+            {
+              "pl": "zaprosić kogoś na randkę",
+              "en": "to invite someone on a date"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "He finally asked her out after months of talking.",
+              "pl": "W końcu zaprosił ją na randkę po miesiącach rozmów."
+            },
+            {
+              "en": "Are you going to ask him out?",
+              "pl": "Zaprosisz go na randkę?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I was too shy to ask anyone out when I was at school.",
+            "pl": "W szkole byłam zbyt nieśmiała, żeby kogokolwiek zaprosić na randkę."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Ask = poprosić, zapytać. Out jak w go out: prosisz kogoś, żeby z tobą wyszedł (na kolację, do kina)."
+          },
+          "trik": "Ask out → go out. Najpierw pytasz, potem wychodzicie.",
+          "typowy_blad": "Osoba stoi w środku: ask HER out, nie ask out her.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I really like Paula. Should I ___ her ___?",
+              "opcje": [
+                "ask / out",
+                "count / on",
+                "get / over",
+                "look / up to"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "He's too nervous to ___ her ___.",
+              "odpowiedz": "ask / out"
+            }
+          }
+        },
+        {
+          "id": "z3-06",
+          "phrasal": "look up to",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "podziwiać kogoś, brać z kogoś przykład",
+              "en": "to admire and respect someone"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I've always looked up to my grandmother.",
+              "pl": "Zawsze podziwiałam babcię."
+            },
+            {
+              "en": "Kids look up to their older brothers and sisters.",
+              "pl": "Dzieci biorą przykład ze starszego rodzeństwa."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "As a teacher, I know that my students look up to me, so I try to set a good example.",
+            "pl": "Jako nauczycielka wiem, że uczniowie biorą ze mnie przykład, więc staram się dawać dobry przykład."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: patrzeć w górę na kogoś. Tak dziecko patrzy na dorosłego. Przeciwieństwo: look down on = patrzeć z góry, gardzić."
+          },
+          "trik": "UP to = w górę z podziwem. DOWN on = z góry z pogardą.",
+          "typowy_blad": "Nie mylić z look up (sprawdzić w słowniku).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Who did you ___ when you were a child?",
+              "opcje": [
+                "look up to",
+                "put up with",
+                "get along with",
+                "fall for"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Young players ___ ___ ___ him as a role model.",
+              "odpowiedz": "look / up / to"
+            }
+          }
+        },
+        {
+          "id": "z3-07",
+          "phrasal": "let down",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: let someone down",
+          "znaczenia": [
+            {
+              "pl": "zawieść kogoś, rozczarować",
+              "en": "to disappoint someone"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I'm counting on you. Don't let me down.",
+              "pl": "Liczę na ciebie. Nie zawiedź mnie."
+            },
+            {
+              "en": "I felt really let down when he didn't come.",
+              "pl": "Poczułam się naprawdę zawiedziona, kiedy nie przyszedł."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Many customers felt let down by the company's poor service.",
+            "pl": "Wielu klientów poczuło się zawiedzionych słabą obsługą firmy."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Let down = opuścić w dół, np. linę. Jeśli ktoś cię trzymał, a potem puścił, spadasz. Stąd rzeczownik a letdown = rozczarowanie."
+          },
+          "trik": "Ktoś trzymał linę i puścił: let down.",
+          "typowy_blad": "Osoba w środku: let me down, let her down.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The film was a big ___. The book was much better.",
+              "opcje": [
+                "letdown",
+                "make-up",
+                "break-up",
+                "show-off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "You promised to help. Please don't ___ us ___.",
+              "odpowiedz": "let / down"
+            }
+          }
+        },
+        {
+          "id": "z3-08",
+          "phrasal": "cheer up",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: cheer someone up",
+          "znaczenia": [
+            {
+              "pl": "rozweselić się / kogoś, poprawić humor",
+              "en": "to become or make someone happier"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Cheer up! It's not the end of the world.",
+              "pl": "Głowa do góry! To nie koniec świata."
+            },
+            {
+              "en": "I bought her flowers to cheer her up.",
+              "pl": "Kupiłam jej kwiaty, żeby poprawić jej humor."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I hope this little card cheers you up after a difficult week.",
+            "pl": "Mam nadzieję, że ta mała kartka poprawi ci humor po trudnym tygodniu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Cheer = radosny okrzyk, doping (cheerleaders). Up oznacza poprawę nastroju: humor idzie w górę. Odwrotność calm down z Zestawu 1."
+          },
+          "trik": "Humor w górę: cheer UP.",
+          "typowy_blad": "Mówienie 'Cheer up!' komuś w żałobie lub w poważnym smutku może zabrzmieć nietaktownie.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "You look sad. What can I do to ___ you ___?",
+              "opcje": [
+                "cheer / up",
+                "let / down",
+                "tell / off",
+                "ask / out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "A good walk in the sun always ___ me ___.",
+              "odpowiedz": "cheers / up"
+            }
+          }
+        },
+        {
+          "id": "z3-09",
+          "phrasal": "get over",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie: get over it",
+          "znaczenia": [
+            {
+              "pl": "dojść do siebie, przeboleć (rozstanie, chorobę, szok)",
+              "en": "to recover from something bad"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "It took me months to get over the break-up.",
+              "pl": "Długo dochodziłam do siebie po rozstaniu."
+            },
+            {
+              "en": "I still haven't got over this cold.",
+              "pl": "Wciąż nie wyleczyłam tego przeziębienia."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I'm sure she'll get over the disappointment soon.",
+            "pl": "Jestem pewna, że szybko przeboleje to rozczarowanie."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Over = ponad, na drugą stronę. Get over = przejść przez przeszkodę na drugą stronę, jak przez płot. Smutek zostaje za tobą."
+          },
+          "trik": "Przeskakujesz płot (smutek) i jesteś po drugiej stronie.",
+          "typowy_blad": "'Get over it!' powiedziane komuś brzmi niegrzecznie (= Przestań się nad tym rozczulać).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "She's still trying to ___ her divorce.",
+              "opcje": [
+                "get over",
+                "get along",
+                "look up to",
+                "fall for"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "He never really ___ ___ losing his job.",
+              "odpowiedz": "got / over"
+            }
+          }
+        },
+        {
+          "id": "z3-10",
+          "phrasal": "put up with",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "znosić, tolerować (coś nieprzyjemnego)",
+              "en": "to accept something unpleasant without complaining"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I can't put up with this noise any longer!",
+              "pl": "Nie mogę dłużej znieść tego hałasu!"
+            },
+            {
+              "en": "How do you put up with him?",
+              "pl": "Jak ty z nim wytrzymujesz?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Customers should not have to put up with such long waiting times.",
+            "pl": "Klienci nie powinni musieć znosić tak długiego czasu oczekiwania."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Put up = dać komuś nocleg (put someone up). Put up with = 'przenocować' coś nieprzyjemnego w swoim życiu: nie lubisz tego, ale pozwalasz zostać."
+          },
+          "trik": "Nieproszony gość, którego musisz przenocować: put up with.",
+          "typowy_blad": "Wszystkie trzy części są potrzebne: put up WITH something.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I don't know how she ___ her noisy neighbours.",
+              "opcje": [
+                "puts up with",
+                "looks up to",
+                "comes up with",
+                "gets over"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I won't ___ ___ ___ this behaviour any more.",
+              "odpowiedz": "put / up / with"
+            }
+          }
+        },
+        {
+          "id": "z3-11",
+          "phrasal": "show off",
+          "poziom": "B1–B2",
+          "rejestr": "potoczny",
+          "rozdzielny": "tak: show it off",
+          "znaczenia": [
+            {
+              "pl": "popisywać się, chwalić się",
+              "en": "to try to impress people"
+            },
+            {
+              "pl": "pochwalić się czymś, pokazać z dumą",
+              "en": "to show something you are proud of"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Stop showing off! Nobody cares about your new car.",
+              "pl": "Przestań się popisywać! Nikogo nie obchodzi twój nowy samochód."
+            },
+            {
+              "en": "She came to show off her engagement ring.",
+              "pl": "Przyszła pochwalić się pierścionkiem zaręczynowym."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The open day is a great chance to show off our new office.",
+            "pl": "Dzień otwarty to świetna okazja, żeby pokazać nasze nowe biuro."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Show = pokazać. Off wzmacnia: pokazać na zewnątrz, na pokaz, z efektem. Rzeczownik a show-off = pozer, ktoś, kto się popisuje."
+          },
+          "trik": "Show-off pokazuje się jak na wystawie.",
+          "typowy_blad": "Może być negatywne (popisywać się) albo neutralne (pokazać coś z dumą). Kontekst decyduje.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "He always ___ in front of girls.",
+              "opcje": [
+                "shows off",
+                "makes up",
+                "cheers up",
+                "falls out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "She loves to ___ ___ her cooking skills at parties.",
+              "odpowiedz": "show / off"
+            }
+          }
+        },
+        {
+          "id": "z3-12",
+          "phrasal": "count on",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie: count on me",
+          "znaczenia": [
+            {
+              "pl": "liczyć na kogoś, polegać na kimś",
+              "en": "to rely on someone"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "You can always count on me.",
+              "pl": "Zawsze możesz na mnie liczyć."
+            },
+            {
+              "en": "Don't count on the weather. Take an umbrella.",
+              "pl": "Nie licz na pogodę. Weź parasol."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "We are counting on your support during the project.",
+            "pl": "Liczymy na Twoje wsparcie podczas projektu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dokładnie jak po polsku: liczyć NA kogoś. Count = liczyć, on = na. Rzadki przypadek, gdy polski pomaga!"
+          },
+          "trik": "Polski odpowiednik jest identyczny: liczyć na = count on.",
+          "typowy_blad": "Nie: count for me. Poprawnie: count ON me.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I know I can ___ my parents when I need help.",
+              "opcje": [
+                "count on",
+                "look up to",
+                "let down",
+                "fall for"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Can I ___ ___ you to bring the cake?",
+              "odpowiedz": "count / on"
+            }
+          }
+        },
+        {
+          "id": "z3-13",
+          "phrasal": "fall for",
+          "poziom": "B2",
+          "rejestr": "potoczny/neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "zakochać się w kimś",
+              "en": "to fall in love with someone"
+            },
+            {
+              "pl": "dać się nabrać",
+              "en": "to be tricked by something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I fell for him the moment I saw him.",
+              "pl": "Zakochałam się w nim od pierwszego wejrzenia."
+            },
+            {
+              "en": "I can't believe you fell for that old trick!",
+              "pl": "Nie wierzę, że dałeś się nabrać na tę starą sztuczkę!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Thousands of people fell for the fake email from the 'bank'.",
+            "pl": "Tysiące ludzi dało się nabrać na fałszywego maila 'z banku'."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Fall = upaść. Jak w fall in love: tracisz grunt pod nogami. Tak samo, gdy dajesz się oszukać: wpadasz w pułapkę."
+          },
+          "trik": "W obu znaczeniach 'tracisz grunt pod nogami': z miłości albo przez oszusta.",
+          "typowy_blad": "Fall for someone = zakochać się. Fall for something (trick, lie, joke) = dać się nabrać.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Don't ___ his lies. He says that to everyone.",
+              "opcje": [
+                "fall for",
+                "count on",
+                "get over",
+                "put up with"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "They met on holiday and ___ ___ each other immediately.",
+              "odpowiedz": "fell / for"
+            }
+          }
+        },
+        {
+          "id": "z3-14",
+          "phrasal": "settle down",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (w znaczeniu 'ustatkować się')",
+          "znaczenia": [
+            {
+              "pl": "ustatkować się, zamieszkać na stałe",
+              "en": "to start living a quiet life in one place, often with a partner"
+            },
+            {
+              "pl": "uspokoić się, przyzwyczaić się",
+              "en": "to become calm or comfortable"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "After years of travelling, he wants to settle down and have kids.",
+              "pl": "Po latach podróży chce się ustatkować i mieć dzieci."
+            },
+            {
+              "en": "Settle down, kids, the film is starting!",
+              "pl": "Uspokójcie się, dzieci, film się zaczyna!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "It took the new employees a few weeks to settle down in the company.",
+            "pl": "Nowi pracownicy potrzebowali kilku tygodni, żeby się zaaklimatyzować w firmie."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Settle = osiąść, osiedlić się (stąd settler = osadnik). Down = w dół, jak kurz, który opada i zostaje w miejscu."
+          },
+          "trik": "Kurz opada (settles down) i już się nie rusza.",
+          "typowy_blad": "Settle down to nie to samo co calm down. Settle down mówi o zmianie stylu życia albo o przyzwyczajaniu się.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "My parents keep asking when I'm going to ___ and get married.",
+              "opcje": [
+                "settle down",
+                "break up",
+                "show off",
+                "fall out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "The kids finally ___ ___ and went to sleep.",
+              "odpowiedz": "settled / down"
+            }
+          }
+        },
+        {
+          "id": "z3-15",
+          "phrasal": "open up",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (w znaczeniu 'otworzyć się')",
+          "znaczenia": [
+            {
+              "pl": "otworzyć się, zwierzyć się",
+              "en": "to talk openly about feelings"
+            },
+            {
+              "pl": "otworzyć (sklep, możliwości)",
+              "en": "to open or create opportunities"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "It took him a long time to open up about his problems.",
+              "pl": "Długo trwało, zanim zaczął mówić o swoich problemach."
+            },
+            {
+              "en": "Learning English opened up a lot of opportunities for me.",
+              "pl": "Nauka angielskiego otworzyła przede mną wiele możliwości."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The workshop encourages participants to open up and share their experiences.",
+            "pl": "Warsztaty zachęcają uczestników do otwarcia się i dzielenia doświadczeniami."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Up wzmacnia czasownik: otworzyć całkowicie, na oścież. Jak po polsku: otworzyć się przed kimś."
+          },
+          "trik": "Zamknięte drzwi otwierają się na oścież: open up.",
+          "typowy_blad": "Open up TO someone = otworzyć się przed kimś. Open up ABOUT something = zwierzyć się z czegoś.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "He's quite shy, but he ___ once you get to know him.",
+              "opcje": [
+                "opens up",
+                "shows off",
+                "lets down",
+                "tells off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "It's hard for some men to ___ ___ about their feelings.",
+              "odpowiedz": "open / up"
+            }
+          }
+        },
+        {
+          "id": "z3-16",
+          "phrasal": "tell off",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny, brytyjski (amerykańskie: scold)",
+          "rozdzielny": "tak: tell someone off",
+          "znaczenia": [
+            {
+              "pl": "zbesztać, skrzyczeć, upomnieć",
+              "en": "to speak angrily to someone who did something wrong"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "My boss told me off for being late again.",
+              "pl": "Szef mnie zbeształ za kolejne spóźnienie."
+            },
+            {
+              "en": "The teacher told the boys off for talking.",
+              "pl": "Nauczycielka upomniała chłopców za gadanie."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I got told off by a neighbour for parking in front of his garage.",
+            "pl": "Sąsiad mnie zbeształ za parkowanie przed jego garażem."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Tell = powiedzieć. Off jak w 'odcięciu': mówisz komuś ostro, żeby przestał (żeby się 'odciął' od złego zachowania)."
+          },
+          "trik": "Tell off = wygarnąć komuś, aż mu się odechce.",
+          "typowy_blad": "Częsta forma bierna: get told off = oberwać, dostać burę.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Mum ___ me ___ for coming home so late.",
+              "opcje": [
+                "told / off",
+                "made / up",
+                "cheered / up",
+                "asked / out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "If you're late again, you'll get ___ ___.",
+              "odpowiedz": "told / off"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "zestaw": 4,
+      "nazwa": "Podróże i miasto",
+      "misja": "Zaplanuj i przeżyj podróż: od wyjścia z domu, przez lotnisko i hotel, po zwiedzanie obcego miasta.",
+      "poziom": "A2–B1",
+      "opis_pol_pochodzenie": "typ 'etymologia' = fakt historyczny o słowie, potwierdzony w słownikach etymologicznych; typ 'logika' = wyjaśnienie, jak znaczenie wynika z czasownika i partykuły (pomoc pamięciowa, nie fakt historyczny).",
+      "uwaga_dla_aplikacji": "W quizie poprawna odpowiedź ma indeks 'poprawna' (tu zawsze 0). Aplikacja powinna losować kolejność opcji przy wyświetlaniu.",
+      "phrasal_verbs": [
+        {
+          "id": "z4-01",
+          "phrasal": "set off",
+          "poziom": "B1",
+          "rejestr": "neutralny, brytyjski (amerykańskie: set out / head out)",
+          "rozdzielny": "nie (w znaczeniu 'wyruszyć')",
+          "znaczenia": [
+            {
+              "pl": "wyruszyć (w podróż)",
+              "en": "to start a journey"
+            },
+            {
+              "pl": "uruchomić (alarm), wywołać",
+              "en": "to make something start, e.g. an alarm"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We set off at 5 a.m. to avoid the traffic.",
+              "pl": "Wyruszyliśmy o piątej rano, żeby uniknąć korków."
+            },
+            {
+              "en": "Burnt toast set off the fire alarm.",
+              "pl": "Spalony tost uruchomił alarm przeciwpożarowy."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "We will set off from the hotel at 9:00. Please be on time.",
+            "pl": "Wyruszamy spod hotelu o 9:00. Prosimy o punktualność."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Set = ustawić, wprawić w ruch. Off = od, z dala. Set off = wprawić siebie w ruch, oddalając się od miejsca startu. Alarm też 'rusza'."
+          },
+          "trik": "Linia startu: ustawiasz się (set) i ruszasz (off).",
+          "typowy_blad": "Set off (wyruszyć) to nie to samo co take off (start samolotu).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "If we ___ early, we'll be there by lunch.",
+              "opcje": [
+                "set off",
+                "check in",
+                "see off",
+                "get on"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "What time do we need to ___ ___ tomorrow?",
+              "odpowiedz": "set / off"
+            }
+          }
+        },
+        {
+          "id": "z4-02",
+          "phrasal": "check in",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (check in at the hotel)",
+          "znaczenia": [
+            {
+              "pl": "zameldować się (w hotelu), odprawić się (na lotnisku)",
+              "en": "to arrive and register at a hotel or airport"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We can check in after 2 p.m.",
+              "pl": "Możemy się zameldować po 14:00."
+            },
+            {
+              "en": "Have you checked in online yet?",
+              "pl": "Odprawiłeś się już online?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Guests can check in from 3 p.m. and must check out by 11 a.m.",
+            "pl": "Goście mogą się zameldować od 15:00 i muszą się wymeldować do 11:00."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Check = sprawdzić. Check in = 'sprawdzić się do środka': ktoś sprawdza twoje dane i wpuszcza cię do hotelu lub samolotu. Rzeczownik: check-in."
+          },
+          "trik": "IN = wchodzisz do środka. OUT = wychodzisz.",
+          "typowy_blad": "Check in AT a hotel (przy recepcji), check in FOR a flight.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "You should ___ at least two hours before an international flight.",
+              "opcje": [
+                "check in",
+                "check out",
+                "set off",
+                "see off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "We arrived at the hotel late and ___ ___ at midnight.",
+              "odpowiedz": "checked / in"
+            }
+          }
+        },
+        {
+          "id": "z4-03",
+          "phrasal": "check out",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny/potoczny",
+          "rozdzielny": "tak, gdy znaczy 'sprawdzić': check it out",
+          "znaczenia": [
+            {
+              "pl": "wymeldować się (z hotelu)",
+              "en": "to pay and leave a hotel"
+            },
+            {
+              "pl": "sprawdzić, zobaczyć coś ciekawego (potocznie)",
+              "en": "to look at something interesting"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "What time do we have to check out?",
+              "pl": "O której musimy się wymeldować?"
+            },
+            {
+              "en": "Check out this video, it's hilarious!",
+              "pl": "Zobacz ten filmik, jest przezabawny!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "You should definitely check out the old town while you're in Kraków.",
+            "pl": "Będąc w Krakowie, koniecznie zobacz Stare Miasto."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Przeciwieństwo check in. W sklepie internetowym checkout to kasa: sprawdzają koszyk i wychodzisz z zakupami."
+          },
+          "trik": "Hotel: check in → check out. Sklep online: koszyk → checkout.",
+          "typowy_blad": "W znaczeniu 'zobacz' to bardzo potoczne i przyjazne. W formalnym mailu lepiej: Please see / Please have a look at.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "We have to ___ of the room by 11, but we can leave our bags at reception.",
+              "opcje": [
+                "check out",
+                "check in",
+                "get on",
+                "drop off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "You have to ___ ___ this new restaurant, the food is amazing.",
+              "odpowiedz": "check / out"
+            }
+          }
+        },
+        {
+          "id": "z4-04",
+          "phrasal": "get on / get off",
+          "poziom": "A2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "wsiąść / wysiąść (autobus, pociąg, samolot, rower)",
+              "en": "to enter / leave a bus, train, plane or bike"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Get on the number 12 bus and get off at the third stop.",
+              "pl": "Wsiądź w dwunastkę i wysiądź na trzecim przystanku."
+            },
+            {
+              "en": "Hurry up, get on, the train's leaving!",
+              "pl": "Szybko, wsiadaj, pociąg odjeżdża!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Passengers are reminded to take all their belongings when they get off the train.",
+            "pl": "Przypominamy pasażerom o zabraniu wszystkich rzeczy przy wysiadaniu z pociągu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Na autobus, pociąg czy rower wchodzisz NA (on) pokład, na powierzchnię, po której można chodzić. Do samochodu czy taksówki się wsiada DO ŚRODKA, dlatego tam mówi się get in / get out."
+          },
+          "trik": "Można po tym chodzić (bus, train, plane)? → get on/off. Trzeba się schylić (car, taxi)? → get in/out.",
+          "typowy_blad": "Nie: get in the bus, get on the car. Poprawnie: get ON the bus, get IN the car.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Excuse me, where should I ___ for the museum?",
+              "opcje": [
+                "get off",
+                "get in",
+                "set off",
+                "drop off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Quick, ___ ___ the train, the doors are closing!",
+              "odpowiedz": "get / on"
+            }
+          }
+        },
+        {
+          "id": "z4-05",
+          "phrasal": "drop off",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: drop someone off",
+          "znaczenia": [
+            {
+              "pl": "podrzucić, wysadzić kogoś (samochodem)",
+              "en": "to take someone somewhere and leave them there"
+            },
+            {
+              "pl": "zostawić coś (paczkę, klucze)",
+              "en": "to leave something somewhere"
+            },
+            {
+              "pl": "przysnąć (potocznie)",
+              "en": "to fall asleep"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Can you drop me off at the station?",
+              "pl": "Podrzucisz mnie na dworzec?"
+            },
+            {
+              "en": "I dropped off in front of the TV again.",
+              "pl": "Znowu przysnęłam przed telewizorem."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "You can drop off your keys at reception when you leave.",
+            "pl": "Klucze można zostawić w recepcji przy wyjściu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Drop = upuścić. Drop off = 'upuścić' kogoś z samochodu po drodze. Przeciwieństwo pick up z Zestawu 1: najpierw odbierasz (pick up), potem wysadzasz (drop off)."
+          },
+          "trik": "Taksówka: pick up (odbiór) → drop off (wysadzenie).",
+          "typowy_blad": "Drop out = zrezygnować (np. ze studiów). To coś innego!",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I'll ___ the kids at school on my way to work.",
+              "opcje": [
+                "drop off",
+                "check out",
+                "get on",
+                "set off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Where would you like me to ___ you ___?",
+              "odpowiedz": "drop / off"
+            }
+          }
+        },
+        {
+          "id": "z4-06",
+          "phrasal": "look around",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny (brytyjskie także: look round)",
+          "rozdzielny": "nie: look around the city",
+          "znaczenia": [
+            {
+              "pl": "rozejrzeć się, pozwiedzać",
+              "en": "to walk around a place to see what is there"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We've got two hours, let's look around the old town.",
+              "pl": "Mamy dwie godziny, chodźmy pozwiedzać Stare Miasto."
+            },
+            {
+              "en": "Can I help you? – No thanks, I'm just looking around.",
+              "pl": "W czym mogę pomóc? – Dziękuję, tylko się rozglądam."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Visitors are welcome to look around the castle gardens free of charge.",
+            "pl": "Zwiedzający mogą bezpłatnie obejrzeć ogrody zamkowe."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Around = dookoła. Look around = patrzeć dookoła siebie, chodząc po miejscu."
+          },
+          "trik": "W sklepie: I'm just looking (around), thanks. Najprzydatniejsze zdanie na zakupach!",
+          "typowy_blad": "Look around (rozglądać się) to nie to samo co look for (szukać czegoś konkretnego).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "We arrived early, so we had time to ___ the market.",
+              "opcje": [
+                "look around",
+                "look after",
+                "get off",
+                "see off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Do you mind if I ___ ___ before I decide?",
+              "odpowiedz": "look / around"
+            }
+          }
+        },
+        {
+          "id": "z4-07",
+          "phrasal": "get around",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "poruszać się (po mieście), przemieszczać się",
+              "en": "to travel from place to place"
+            },
+            {
+              "pl": "rozejść się (o plotce, wiadomości)",
+              "en": "to spread"
+            },
+            {
+              "pl": "obejść (problem, przepis)",
+              "en": "to avoid a problem"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "The easiest way to get around Amsterdam is by bike.",
+              "pl": "Najłatwiej poruszać się po Amsterdamie rowerem."
+            },
+            {
+              "en": "News gets around fast in a small town.",
+              "pl": "W małym mieście wieści szybko się rozchodzą."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Getting around the city is easy thanks to an excellent tram network.",
+            "pl": "Poruszanie się po mieście jest łatwe dzięki świetnej sieci tramwajowej."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Get = przemieszczać się, around = dookoła, tu i tam. Plotka też krąży 'dookoła'. A gdy obchodzisz problem dookoła, nie musisz przez niego przechodzić."
+          },
+          "trik": "Krążysz po mieście jak plotka: get around.",
+          "typowy_blad": "Get around (poruszać się) a look around (rozglądać się) to dwie różne rzeczy.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Is it easy to ___ Lisbon without a car?",
+              "opcje": [
+                "get around",
+                "get off",
+                "check in",
+                "set off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "How do you usually ___ ___ the city? By metro?",
+              "odpowiedz": "get / around"
+            }
+          }
+        },
+        {
+          "id": "z4-08",
+          "phrasal": "see off",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: see someone off",
+          "znaczenia": [
+            {
+              "pl": "odprowadzić kogoś (na dworzec, lotnisko)",
+              "en": "to go to the airport or station to say goodbye"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "My parents came to the airport to see me off.",
+              "pl": "Rodzice przyjechali na lotnisko mnie odprowadzić."
+            },
+            {
+              "en": "We saw them off at the station and then went home.",
+              "pl": "Odprowadziliśmy ich na dworzec i wróciliśmy do domu."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The whole team came to see off our colleague on her last day.",
+            "pl": "Cały zespół przyszedł pożegnać koleżankę w jej ostatni dzień."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "See = widzieć. See off = patrzeć, jak ktoś odjeżdża (off), aż zniknie z oczu. Machasz na peronie do odjeżdżającego pociągu."
+          },
+          "trik": "Stoisz na peronie i machasz: see off.",
+          "typowy_blad": "Osoba w środku: see HER off. Przeciwieństwo: meet / pick up (przywitać, odebrać).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Lots of fans came to the airport to ___ the team.",
+              "opcje": [
+                "see off",
+                "drop off",
+                "get off",
+                "set off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "I'll come to the station to ___ you ___.",
+              "odpowiedz": "see / off"
+            }
+          }
+        },
+        {
+          "id": "z4-09",
+          "phrasal": "run into",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie: run into someone",
+          "znaczenia": [
+            {
+              "pl": "wpaść na kogoś (przypadkiem spotkać)",
+              "en": "to meet someone by chance"
+            },
+            {
+              "pl": "napotkać (problemy)",
+              "en": "to start having problems"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Guess who I ran into at the supermarket? My old teacher!",
+              "pl": "Zgadnij, na kogo wpadłam w sklepie? Na moją dawną nauczycielkę!"
+            },
+            {
+              "en": "We ran into heavy traffic on the way.",
+              "pl": "Po drodze utknęliśmy w dużym korku."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The project ran into financial difficulties in its first year.",
+            "pl": "W pierwszym roku projekt napotkał trudności finansowe."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: wbiec na coś, zderzyć się. Spotkanie jest nieplanowane jak zderzenie, a problemy pojawiają się nagle, jak przeszkoda na drodze."
+          },
+          "trik": "Jak po polsku: WPAŚĆ na kogoś = run INTO someone.",
+          "typowy_blad": "Synonim: bump into (potocznie). Nie: meet with by chance.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I ___ an old friend in Rome. What a small world!",
+              "opcje": [
+                "ran into",
+                "saw off",
+                "got around",
+                "looked around"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "If you ___ ___ any problems, call this number.",
+              "odpowiedz": "run / into"
+            }
+          }
+        },
+        {
+          "id": "z4-10",
+          "phrasal": "slow down",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: slow it down",
+          "znaczenia": [
+            {
+              "pl": "zwolnić",
+              "en": "to reduce speed"
+            },
+            {
+              "pl": "zwolnić tempo życia",
+              "en": "to relax and be less active"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Slow down! You're driving too fast.",
+              "pl": "Zwolnij! Jedziesz za szybko."
+            },
+            {
+              "en": "Can you slow down a bit? I can't understand you.",
+              "pl": "Możesz mówić trochę wolniej? Nie rozumiem cię."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The doctor told him to slow down and take some time off work.",
+            "pl": "Lekarz kazał mu zwolnić tempo i wziąć wolne."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Down = w dół, zmniejszenie. Prędkość spada. Przeciwieństwo: speed up = przyspieszyć."
+          },
+          "trik": "SLOW DOWN ↓, SPEED UP ↑.",
+          "typowy_blad": "Prosząc kogoś, by mówił wolniej: Could you slow down, please? / Could you speak more slowly?",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "There's a school here, so ___.",
+              "opcje": [
+                "slow down",
+                "set off",
+                "get off",
+                "check out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "The economy has ___ ___ in recent months.",
+              "odpowiedz": "slowed / down"
+            }
+          }
+        },
+        {
+          "id": "z4-11",
+          "phrasal": "get away",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "wyjechać na odpoczynek, wyrwać się",
+              "en": "to go on holiday"
+            },
+            {
+              "pl": "uciec",
+              "en": "to escape"
+            },
+            {
+              "pl": "uniknąć kary (get away with)",
+              "en": "to not be punished"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We're trying to get away for a few days in May.",
+              "pl": "Próbujemy wyrwać się na kilka dni w maju."
+            },
+            {
+              "en": "The thief got away on a motorbike.",
+              "pl": "Złodziej uciekł na motocyklu."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Looking for the perfect weekend getaway? Discover our mountain cabins.",
+            "pl": "Szukasz idealnego weekendowego wypadu? Poznaj nasze domki w górach."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Away = daleko. Get away = dostać się daleko od codzienności, pracy albo pościgu. Rzeczownik getaway = krótki wyjazd albo ucieczka (a getaway car)."
+          },
+          "trik": "Get away = daleko od biura. Wypad na weekend.",
+          "typowy_blad": "Get away WITH something = uniknąć kary: He always gets away with being late.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I need a holiday. I just want to ___ from it all.",
+              "opcje": [
+                "get away",
+                "get on",
+                "get around",
+                "look around"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "We usually ___ ___ to the seaside in August.",
+              "odpowiedz": "get / away"
+            }
+          }
+        },
+        {
+          "id": "z4-12",
+          "phrasal": "turn back",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "zawrócić",
+              "en": "to return the way you came"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "The road was closed, so we had to turn back.",
+              "pl": "Droga była zamknięta, więc musieliśmy zawrócić."
+            },
+            {
+              "en": "It's getting dark. Shouldn't we turn back?",
+              "pl": "Robi się ciemno. Nie powinniśmy zawrócić?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Due to bad weather, the climbers were forced to turn back before reaching the summit.",
+            "pl": "Z powodu złej pogody wspinacze musieli zawrócić przed szczytem."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Turn = obrócić się, back = z powrotem. Dosłownie odwrócić się i iść tam, skąd przyszedłeś. W przenośni: there's no turning back = nie ma odwrotu."
+          },
+          "trik": "There's no turning back! = Klamka zapadła.",
+          "typowy_blad": "Turn back (zawrócić) a come back (wrócić do domu) to różne rzeczy.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "We'd gone too far, so we decided to ___.",
+              "opcje": [
+                "turn back",
+                "turn off",
+                "set off",
+                "see off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Once you sign the contract, there's no ___ ___.",
+              "odpowiedz": "turning / back"
+            }
+          }
+        },
+        {
+          "id": "z4-13",
+          "phrasal": "stop over",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "zatrzymać się po drodze (na krótko, np. na noc)",
+              "en": "to stay somewhere for a short time during a long journey"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We stopped over in Dubai on the way to Bali.",
+              "pl": "W drodze na Bali zatrzymaliśmy się w Dubaju."
+            },
+            {
+              "en": "Is it worth stopping over in Singapore for a day?",
+              "pl": "Czy warto zatrzymać się na dzień w Singapurze?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The ticket includes a free stopover of up to three nights in Lisbon.",
+            "pl": "Bilet obejmuje bezpłatny przystanek w Lizbonie na maksymalnie trzy noce."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Stop = zatrzymać się, over = 'przez', jak w stay over (zostać na noc). Zatrzymujesz się w połowie drogi i jedziesz dalej. Rzeczownik: stopover = przesiadka z dłuższym postojem."
+          },
+          "trik": "Stopover = przesiadka z bonusem (możesz pozwiedzać).",
+          "typowy_blad": "Layover (amerykańskie) = zwykle krótszy postój na przesiadkę, na lotnisku.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "On our way to Australia, we ___ in Hong Kong for two nights.",
+              "opcje": [
+                "stopped over",
+                "turned back",
+                "set off",
+                "dropped off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Many travellers ___ ___ in Iceland on their way to America.",
+              "odpowiedz": "stop / over"
+            }
+          }
+        },
+        {
+          "id": "z4-14",
+          "phrasal": "pull over",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: pull the car over",
+          "znaczenia": [
+            {
+              "pl": "zjechać na pobocze, zatrzymać się",
+              "en": "to move a car to the side of the road and stop"
+            },
+            {
+              "pl": "zatrzymać (o policji)",
+              "en": "to make a driver stop"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Can you pull over? I feel sick.",
+              "pl": "Możesz zjechać na bok? Niedobrze mi."
+            },
+            {
+              "en": "The police pulled me over for speeding.",
+              "pl": "Policja zatrzymała mnie za przekroczenie prędkości."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "If you feel tired while driving, pull over in a safe place and take a break.",
+            "pl": "Jeśli czujesz zmęczenie podczas jazdy, zatrzymaj się w bezpiecznym miejscu i zrób przerwę."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Pull = ciągnąć, over = na bok, na drugą stronę. Łatwo to sobie wyobrazić na przykładzie powozu: woźnica ciągnie lejce, żeby skierować konie na pobocze i się zatrzymać."
+          },
+          "trik": "Woźnica ciągnie lejce i powóz zjeżdża na bok.",
+          "typowy_blad": "Pull over (zjechać na bok) a pull up (zatrzymać się, np. przed domem) to podobne, ale nie identyczne wyrażenia.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I need to make a phone call. Let's ___ for a minute.",
+              "opcje": [
+                "pull over",
+                "slow down",
+                "turn back",
+                "get on"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "The police officer told the driver to ___ ___.",
+              "odpowiedz": "pull / over"
+            }
+          }
+        },
+        {
+          "id": "z4-15",
+          "phrasal": "book into",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny, brytyjski",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "zameldować się, zarezerwować pokój w hotelu",
+              "en": "to arrange to stay at a hotel"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We booked into a small hotel near the beach.",
+              "pl": "Zarezerwowaliśmy mały hotel przy plaży."
+            },
+            {
+              "en": "I've booked us into a B&B for the weekend.",
+              "pl": "Zarezerwowałam nam pensjonat na weekend."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Once you have booked into the hotel, you will receive a confirmation email.",
+            "pl": "Po dokonaniu rezerwacji w hotelu otrzymasz e-mail z potwierdzeniem."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Book = książka, a dawniej księga gości. Rezerwacja to wpis do księgi (book), który 'wprowadza' cię (into) do hotelu."
+          },
+          "trik": "Wpisujesz się do księgi gości (book) i wchodzisz do hotelu (into).",
+          "typowy_blad": "Book a room = zarezerwować pokój (częstsze). Book into a hotel = zameldować się / zarezerwować hotel (brytyjskie).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "We arrived in Paris and ___ a hotel near the station.",
+              "opcje": [
+                "booked into",
+                "turned back",
+                "stopped over",
+                "pulled over"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Have you ___ us ___ anywhere for Friday night?",
+              "odpowiedz": "booked / into"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "zestaw": 5,
+      "nazwa": "Rozmowy, telefon i internet",
+      "misja": "Przeprowadź ważną rozmowę telefoniczną, wideokonferencję i dyskusję, w której przekonasz innych do swojego zdania.",
+      "poziom": "B1–B2",
+      "opis_pol_pochodzenie": "typ 'etymologia' = fakt historyczny o słowie, potwierdzony w słownikach etymologicznych; typ 'logika' = wyjaśnienie, jak znaczenie wynika z czasownika i partykuły (pomoc pamięciowa, nie fakt historyczny).",
+      "uwaga_dla_aplikacji": "W quizie poprawna odpowiedź ma indeks 'poprawna' (tu zawsze 0). Aplikacja powinna losować kolejność opcji przy wyświetlaniu.",
+      "phrasal_verbs": [
+        {
+          "id": "z5-01",
+          "phrasal": "hang up",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak, gdy chodzi o ubranie: hang your coat up",
+          "znaczenia": [
+            {
+              "pl": "rozłączyć się, odłożyć słuchawkę",
+              "en": "to end a phone call"
+            },
+            {
+              "pl": "powiesić (ubranie)",
+              "en": "to put clothes on a hook or hanger"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Don't hang up! I haven't finished.",
+              "pl": "Nie rozłączaj się! Jeszcze nie skończyłam."
+            },
+            {
+              "en": "She hung up on me in the middle of the conversation.",
+              "pl": "Rzuciła słuchawką w środku rozmowy."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "If you hear a recorded message, please hang up and try again later.",
+            "pl": "Jeśli usłyszysz nagraną wiadomość, rozłącz się i spróbuj ponownie później."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "W pierwszych telefonach słuchawkę dosłownie wieszało się (hang) na haczyku z boku aparatu, co rozłączało rozmowę. Telefony się zmieniły, a wyrażenie zostało."
+          },
+          "trik": "Dawny telefon na ścianie: wieszasz słuchawkę na haczyku.",
+          "typowy_blad": "Hang up ON someone = rzucić komuś słuchawką (niegrzecznie, w trakcie rozmowy).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I said goodbye and ___.",
+              "opcje": [
+                "hung up",
+                "held on",
+                "called back",
+                "logged in"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "He was so angry that he ___ ___ on me.",
+              "odpowiedz": "hung / up"
+            }
+          }
+        },
+        {
+          "id": "z5-02",
+          "phrasal": "call back",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: call me back",
+          "znaczenia": [
+            {
+              "pl": "oddzwonić",
+              "en": "to phone someone who phoned you"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I'm driving. Can I call you back in ten minutes?",
+              "pl": "Prowadzę. Mogę oddzwonić za dziesięć minut?"
+            },
+            {
+              "en": "She still hasn't called me back.",
+              "pl": "Wciąż do mnie nie oddzwoniła."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Please leave your number and we will call you back within 24 hours.",
+            "pl": "Prosimy zostawić numer, oddzwonimy w ciągu 24 godzin."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Back = z powrotem. Call back = zadzwonić z powrotem do osoby, która dzwoniła. Rzeczownik callback w rekrutacji = zaproszenie na drugi etap."
+          },
+          "trik": "Piłka odbita z powrotem: call BACK.",
+          "typowy_blad": "Osoba w środku: call ME back, nie call back me.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I'm in a meeting right now. I'll ___ later.",
+              "opcje": [
+                "call you back",
+                "hang you up",
+                "hold you on",
+                "sum you up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Sorry I missed your call. I'll ___ you ___ tonight.",
+              "odpowiedz": "call / back"
+            }
+          }
+        },
+        {
+          "id": "z5-03",
+          "phrasal": "hold on",
+          "poziom": "A2–B1",
+          "rejestr": "potoczny/neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "poczekać chwilę (zwłaszcza przez telefon)",
+              "en": "to wait for a short time"
+            },
+            {
+              "pl": "trzymać się (mocno)",
+              "en": "to hold something tightly"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Hold on a second, I'll get a pen.",
+              "pl": "Chwileczkę, wezmę długopis."
+            },
+            {
+              "en": "Hold on tight, the road is bumpy!",
+              "pl": "Trzymaj się mocno, droga jest wyboista!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Please hold on while we connect your call.",
+            "pl": "Prosimy czekać, trwa łączenie."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Hold = trzymać. Hold on = trzymać się dalej, nie puszczać. Przez telefon: trzymaj słuchawkę, nie rozłączaj się."
+          },
+          "trik": "Hold on = 'nie puszczaj słuchawki!'",
+          "typowy_blad": "Hold on to też przerywnik: Hold on, that's not what you said yesterday! (Chwileczkę…)",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Can you ___? I'll check if she's in the office.",
+              "opcje": [
+                "hold on",
+                "hang up",
+                "speak up",
+                "cut off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "___ ___, I think I've left my keys in the car.",
+              "odpowiedz": "Hold / on"
+            }
+          }
+        },
+        {
+          "id": "z5-04",
+          "phrasal": "speak up",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "mówić głośniej",
+              "en": "to speak more loudly"
+            },
+            {
+              "pl": "zabrać głos, wypowiedzieć się (w czyjejś obronie)",
+              "en": "to say what you think, especially to support someone"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Could you speak up a bit? The line is bad.",
+              "pl": "Możesz mówić głośniej? Słabo słychać."
+            },
+            {
+              "en": "If you disagree, you should speak up.",
+              "pl": "Jeśli się nie zgadzasz, powinieneś zabrać głos."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "More employees should feel safe to speak up about problems at work.",
+            "pl": "Więcej pracowników powinno czuć się bezpiecznie, zgłaszając problemy w pracy."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Up = w górę: głośność idzie w górę. W przenośni: podnosisz głos w ważnej sprawie, zamiast milczeć."
+          },
+          "trik": "Głośność w górę: speak UP.",
+          "typowy_blad": "Speak up for someone = stanąć w czyjejś obronie słowami.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I can't hear you at the back. Could you ___, please?",
+              "opcje": [
+                "speak up",
+                "hold on",
+                "sum up",
+                "log in"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Nobody ___ ___ when the manager made the unfair decision.",
+              "odpowiedz": "spoke / up"
+            }
+          }
+        },
+        {
+          "id": "z5-05",
+          "phrasal": "bring up",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: bring it up",
+          "znaczenia": [
+            {
+              "pl": "poruszyć (temat), wspomnieć",
+              "en": "to start talking about a subject"
+            },
+            {
+              "pl": "wychować (dziecko)",
+              "en": "to raise a child"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Please don't bring up politics at dinner.",
+              "pl": "Proszę, nie poruszaj polityki przy kolacji."
+            },
+            {
+              "en": "I was brought up by my grandparents.",
+              "pl": "Wychowali mnie dziadkowie."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I'd like to bring up the issue of working hours at the next meeting.",
+            "pl": "Chciałabym poruszyć kwestię godzin pracy na następnym spotkaniu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Bring = przynieść, up = do góry, na powierzchnię. Temat 'wyciągasz na stół'. Dziecko 'podnosisz' od maleństwa do dorosłości (podobnie jak polskie 'odchować')."
+          },
+          "trik": "Wyciągasz temat na stół: bring UP.",
+          "typowy_blad": "Nie mylić z bring back (przynieść z powrotem) i grow up (dorastać, samemu).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I didn't want to ___ the subject of money, but I had to.",
+              "opcje": [
+                "bring up",
+                "hang up",
+                "hold on",
+                "cut off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "She was ___ ___ in a small village near Poznań.",
+              "odpowiedz": "brought / up"
+            }
+          }
+        },
+        {
+          "id": "z5-06",
+          "phrasal": "go on",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "kontynuować, mówić dalej",
+              "en": "to continue"
+            },
+            {
+              "pl": "dziać się",
+              "en": "to happen"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Sorry for interrupting. Go on.",
+              "pl": "Przepraszam, że przerwałam. Mów dalej."
+            },
+            {
+              "en": "What's going on here?",
+              "pl": "Co tu się dzieje?"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The meeting went on for three hours.",
+            "pl": "Spotkanie trwało trzy godziny."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "On oznacza ciągłość, dalszy ruch (jak w carry on, keep on). Go on = idź dalej, nie zatrzymuj się."
+          },
+          "trik": "ON = dalej, bez przerwy. Go on, carry on, keep on.",
+          "typowy_blad": "Po go on: + -ing = robić dalej to samo (He went on talking), + to = przejść do czegoś nowego (He went on to talk about prices).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "What's ___? Why is everyone shouting?",
+              "opcje": [
+                "going on",
+                "holding on",
+                "bringing up",
+                "speaking up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Please ___ ___, I'm listening.",
+              "odpowiedz": "go / on"
+            }
+          }
+        },
+        {
+          "id": "z5-07",
+          "phrasal": "cut off",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: cut someone off",
+          "znaczenia": [
+            {
+              "pl": "rozłączyć (o rozmowie, która się zerwała)",
+              "en": "to stop a phone connection"
+            },
+            {
+              "pl": "odciąć (dostęp, prąd, wodę)",
+              "en": "to stop supply"
+            },
+            {
+              "pl": "przerwać komuś w pół zdania",
+              "en": "to interrupt someone"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Sorry, we got cut off. Where were we?",
+              "pl": "Przepraszam, rozłączyło nas. Na czym skończyliśmy?"
+            },
+            {
+              "en": "The village was cut off by the snow.",
+              "pl": "Wieś została odcięta przez śnieg."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Your electricity will be cut off if the bill is not paid by 30 June.",
+            "pl": "Jeśli rachunek nie zostanie opłacony do 30 czerwca, dostawa prądu zostanie odcięta."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dokładnie jak po polsku: ODCIĄĆ. Cut = ciąć, off = od. Rozmowa, prąd czy droga zostają odcięte."
+          },
+          "trik": "Polski odpowiednik jest identyczny: odciąć = cut off.",
+          "typowy_blad": "Hang up = rozłączasz się celowo. Get cut off = połączenie przerwało się samo.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The call was ___ because of bad signal.",
+              "opcje": [
+                "cut off",
+                "hung up",
+                "held on",
+                "brought up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Please don't ___ me ___ when I'm talking.",
+              "odpowiedz": "cut / off"
+            }
+          }
+        },
+        {
+          "id": "z5-08",
+          "phrasal": "log in / log out",
+          "poziom": "A2–B1",
+          "rejestr": "neutralny (także: log on / log off)",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "zalogować się / wylogować się",
+              "en": "to start / end using a computer account"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I can't log in. I've forgotten my password again.",
+              "pl": "Nie mogę się zalogować. Znowu zapomniałam hasła."
+            },
+            {
+              "en": "Always log out when you use a public computer.",
+              "pl": "Zawsze się wylogowuj, gdy korzystasz z publicznego komputera."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Log in to your account to track your order.",
+            "pl": "Zaloguj się na swoje konto, aby śledzić zamówienie."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Log to kłoda drewna. Żeglarze wyrzucali za burtę kawałek drewna na lince, żeby zmierzyć prędkość statku, a wyniki zapisywali w dzienniku, nazwanym logbook. Od tego log = zapis. Logując się, 'zapisujesz' swoje wejście do systemu."
+          },
+          "trik": "Statek, kłoda drewna, dziennik pokładowy… i twój login do banku.",
+          "typowy_blad": "Jako czasownik pisze się osobno: log in. Jako rzeczownik razem: login (= nazwa użytkownika).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "You need to ___ to see your messages.",
+              "opcje": [
+                "log in",
+                "hang up",
+                "call back",
+                "go on"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Don't forget to ___ ___ of your email at the library.",
+              "odpowiedz": "log / out"
+            }
+          }
+        },
+        {
+          "id": "z5-09",
+          "phrasal": "look up",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: look it up",
+          "znaczenia": [
+            {
+              "pl": "sprawdzić, wyszukać (w słowniku, w internecie)",
+              "en": "to search for information"
+            },
+            {
+              "pl": "poprawiać się (things are looking up)",
+              "en": "to improve"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "If you don't know a word, look it up.",
+              "pl": "Jak nie znasz słowa, sprawdź je."
+            },
+            {
+              "en": "Things are finally looking up for us.",
+              "pl": "W końcu wszystko zaczyna się układać."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "For more details, you can look up our opening hours on our website.",
+            "pl": "Godziny otwarcia możesz sprawdzić na naszej stronie internetowej."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "W dawnych słownikach i spisach szukało się, przesuwając wzrok w górę i w dół kolumny. Up oznacza tu też 'wydobycie' informacji na wierzch."
+          },
+          "trik": "Look UP a word = podnosisz informację z kartki na wierzch.",
+          "typowy_blad": "Nie mylić z look up to (podziwiać, Zestaw 3) i look for (szukać rzeczy, Zestaw 1).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I didn't know the answer, so I ___ online.",
+              "opcje": [
+                "looked it up",
+                "hung it up",
+                "cut it off",
+                "logged it in"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Can you ___ ___ the train times for tomorrow?",
+              "odpowiedz": "look / up"
+            }
+          }
+        },
+        {
+          "id": "z5-10",
+          "phrasal": "carry on",
+          "poziom": "B1",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "kontynuować, robić dalej",
+              "en": "to continue doing something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Sorry to interrupt, please carry on.",
+              "pl": "Przepraszam, że przerywam, proszę kontynuować."
+            },
+            {
+              "en": "If you carry on like this, you'll get ill.",
+              "pl": "Jeśli dalej będziesz tak żyć, rozchorujesz się."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Despite the rain, the festival carried on as planned.",
+            "pl": "Mimo deszczu festiwal trwał zgodnie z planem."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Słynne hasło 'Keep Calm and Carry On' (Zachowaj spokój i rób swoje) to plakat przygotowany przez brytyjski rząd w 1939 roku, na wypadek wojny. Prawie nie trafił na ulice. Odnaleziono go dopiero około 2000 roku w antykwariacie i wtedy stał się światowym hitem."
+          },
+          "trik": "Keep Calm and Carry On!",
+          "typowy_blad": "Carry on = kontynuować. Carry out (Zestaw 2) = przeprowadzić, wykonać.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Don't stop. ___ working, I'll wait.",
+              "opcje": [
+                "Carry on",
+                "Carry out",
+                "Cut off",
+                "Hold up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "We ___ ___ talking until midnight.",
+              "odpowiedz": "carried / on"
+            }
+          }
+        },
+        {
+          "id": "z5-11",
+          "phrasal": "get through",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "dodzwonić się",
+              "en": "to manage to talk to someone by phone"
+            },
+            {
+              "pl": "przetrwać, przebrnąć (przez trudny okres)",
+              "en": "to survive a difficult time"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I tried calling the bank, but I couldn't get through.",
+              "pl": "Próbowałam zadzwonić do banku, ale nie mogłam się dodzwonić."
+            },
+            {
+              "en": "We'll get through this together.",
+              "pl": "Razem przez to przejdziemy."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Thank you for your support. I couldn't have got through this year without you.",
+            "pl": "Dziękuję za wsparcie. Bez Ciebie nie przetrwałabym tego roku."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Through = przez, na wylot. Get through = przedostać się na drugą stronę: przez linię telefoniczną do rozmówcy albo przez trudny czas."
+          },
+          "trik": "Tunel: wchodzisz z jednej strony, wychodzisz drugą = get through.",
+          "typowy_blad": "Get through TO someone = dodzwonić się do kogoś, ale też 'dotrzeć' do kogoś, żeby zrozumiał.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I called five times before I ___ to the doctor's office.",
+              "opcje": [
+                "got through",
+                "got across",
+                "carried on",
+                "hung up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Coffee is the only thing that helps me ___ ___ Monday mornings.",
+              "odpowiedz": "get / through"
+            }
+          }
+        },
+        {
+          "id": "z5-12",
+          "phrasal": "sum up",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny, częsty w prezentacjach",
+          "rozdzielny": "tak: sum it up",
+          "znaczenia": [
+            {
+              "pl": "podsumować",
+              "en": "to give a short summary"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "So, to sum up, we need more time and more money.",
+              "pl": "Podsumowując: potrzebujemy więcej czasu i pieniędzy."
+            },
+            {
+              "en": "That just about sums it up.",
+              "pl": "To w zasadzie wszystko podsumowuje."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "To sum up, the results show a clear improvement in customer satisfaction.",
+            "pl": "Podsumowując, wyniki pokazują wyraźną poprawę zadowolenia klientów."
+          },
+          "pochodzenie": {
+            "typ": "etymologia",
+            "tekst": "Sum pochodzi z łacińskiego summa, czyli 'najwyższa część, całość, suma'. Sum up to dosłownie 'zliczyć w całość', a w przenośni zebrać najważniejsze myśli."
+          },
+          "trik": "Zliczasz wszystko w jedną SUMĘ myśli.",
+          "typowy_blad": "W eseju i prezentacji: To sum up… / In summary… Nie: In sum up.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "To ___, I'd like to thank everyone for their hard work.",
+              "opcje": [
+                "sum up",
+                "speak up",
+                "bring up",
+                "hang up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Could you ___ ___ the main points of the article in two sentences?",
+              "odpowiedz": "sum / up"
+            }
+          }
+        },
+        {
+          "id": "z5-13",
+          "phrasal": "point out",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak, ale zwykle point out + that / something",
+          "znaczenia": [
+            {
+              "pl": "zwrócić uwagę na coś, wskazać",
+              "en": "to tell someone about a fact or problem"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Thanks for pointing out my mistake.",
+              "pl": "Dzięki, że zwróciłeś uwagę na mój błąd."
+            },
+            {
+              "en": "She pointed out that we were already late.",
+              "pl": "Zauważyła, że już jesteśmy spóźnieni."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I would like to point out that the deadline cannot be changed.",
+            "pl": "Chciałabym zwrócić uwagę, że termin nie może zostać zmieniony."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Point = wskazać palcem. Point out = wskazać coś palcem tak, żeby wszyscy to zauważyli, wyróżnić z tłumu."
+          },
+          "trik": "Palec wskazujący: 'O, tutaj!' = point out.",
+          "typowy_blad": "Point out THAT… (zwrócić uwagę, że…). Nie: point out about.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The teacher ___ three mistakes in my essay.",
+              "opcje": [
+                "pointed out",
+                "summed up",
+                "held on",
+                "cut off"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "As she ___ ___, we don't have enough time.",
+              "odpowiedz": "pointed / out"
+            }
+          }
+        },
+        {
+          "id": "z5-14",
+          "phrasal": "get across",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: get your message across",
+          "znaczenia": [
+            {
+              "pl": "przekazać (myśl, wiadomość), zostać zrozumianym",
+              "en": "to make people understand an idea"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I'm not sure I got my point across.",
+              "pl": "Nie wiem, czy udało mi się przekazać, o co mi chodzi."
+            },
+            {
+              "en": "It's hard to get a joke across in another language.",
+              "pl": "Trudno przekazać żart w innym języku."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The campaign gets its message across in a simple and memorable way.",
+            "pl": "Kampania przekazuje swoje przesłanie w prosty i zapadający w pamięć sposób."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Across = na drugą stronę. Twoja myśl musi przejść 'przez rzekę' z twojej głowy do głowy słuchacza."
+          },
+          "trik": "Myśl przechodzi przez most do drugiej osoby: get across.",
+          "typowy_blad": "Get across (przekazać myśl) a get through (dodzwonić się, przetrwać) to różne wyrażenia.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Good teachers know how to ___ complex ideas simply.",
+              "opcje": [
+                "get across",
+                "get through",
+                "go on",
+                "look up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Pictures can help you ___ your message ___.",
+              "odpowiedz": "get / across"
+            }
+          }
+        },
+        {
+          "id": "z5-15",
+          "phrasal": "get back to",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny, typowy w mailach",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "odezwać się do kogoś (z odpowiedzią), odpisać",
+              "en": "to reply to someone later"
+            },
+            {
+              "pl": "wrócić do (tematu, zajęcia)",
+              "en": "to return to something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Let me check and get back to you.",
+              "pl": "Sprawdzę i dam ci znać."
+            },
+            {
+              "en": "Anyway, let's get back to the point.",
+              "pl": "W każdym razie wróćmy do tematu."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Thank you for your enquiry. We will get back to you within two working days.",
+            "pl": "Dziękujemy za zapytanie. Odpowiemy w ciągu dwóch dni roboczych."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Get back = wrócić. Get back to someone = wrócić do rozmowy z kimś, gdy już masz odpowiedź."
+          },
+          "trik": "I'll get back to you = najprzydatniejsze zdanie w każdym mailu służbowym.",
+          "typowy_blad": "Get back to you to nie 'oddzwonię' (call back). Odpowiedź może być mailem, telefonem lub osobiście.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I don't know the price yet, but I'll ___ you tomorrow.",
+              "opcje": [
+                "get back to",
+                "get across",
+                "point out",
+                "hold on"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Sorry for the delay in ___ ___ ___ you.",
+              "odpowiedz": "getting / back / to"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "zestaw": 6,
+      "nazwa": "Problemy i decyzje",
+      "misja": "Rozwiąż kryzys: coś się psuje, plany się sypią, a ty musisz podjąć dobrą decyzję i wyjść z tego silniejsza.",
+      "poziom": "B2–C1",
+      "opis_pol_pochodzenie": "typ 'etymologia' = fakt historyczny o słowie, potwierdzony w słownikach etymologicznych; typ 'logika' = wyjaśnienie, jak znaczenie wynika z czasownika i partykuły (pomoc pamięciowa, nie fakt historyczny).",
+      "uwaga_dla_aplikacji": "W quizie poprawna odpowiedź ma indeks 'poprawna' (tu zawsze 0). Aplikacja powinna losować kolejność opcji przy wyświetlaniu.",
+      "phrasal_verbs": [
+        {
+          "id": "z6-01",
+          "phrasal": "sort out",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny, typowo brytyjski",
+          "rozdzielny": "tak: sort it out",
+          "znaczenia": [
+            {
+              "pl": "załatwić, rozwiązać (problem)",
+              "en": "to solve a problem"
+            },
+            {
+              "pl": "uporządkować",
+              "en": "to organise"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Don't worry, I'll sort it out.",
+              "pl": "Spokojnie, załatwię to."
+            },
+            {
+              "en": "I need to sort out my wardrobe.",
+              "pl": "Muszę ogarnąć szafę."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "We apologise for the error and will sort it out as soon as possible.",
+            "pl": "Przepraszamy za błąd i rozwiążemy problem najszybciej, jak to możliwe."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Sort = sortować, rozdzielać na grupy. Sort out = posortować bałagan tak, aż wyjdzie (out) porządek."
+          },
+          "trik": "Pudełko pomieszanych klocków: sortujesz, aż wszystko jest na miejscu.",
+          "typowy_blad": "Bardzo uniwersalne w brytyjskim: sort out a problem, sort out a date, get sorted (= ogarnąć się).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "There's a mistake on my bill. Can you ___ it ___?",
+              "opcje": [
+                "sort / out",
+                "give / in",
+                "end / up",
+                "back / out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "They finally ___ ___ their differences.",
+              "odpowiedz": "sorted / out"
+            }
+          }
+        },
+        {
+          "id": "z6-02",
+          "phrasal": "work out",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: work it out",
+          "znaczenia": [
+            {
+              "pl": "rozwiązać, wymyślić, obliczyć",
+              "en": "to find a solution or calculate"
+            },
+            {
+              "pl": "udać się, ułożyć się",
+              "en": "to happen in a good way"
+            },
+            {
+              "pl": "ćwiczyć (na siłowni)",
+              "en": "to do physical exercise"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Don't worry, everything will work out in the end.",
+              "pl": "Nie martw się, w końcu wszystko się ułoży."
+            },
+            {
+              "en": "I work out three times a week.",
+              "pl": "Ćwiczę trzy razy w tygodniu."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "We need to work out how much the project will cost.",
+            "pl": "Musimy obliczyć, ile będzie kosztował projekt."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Work = pracować. Work out = pracować nad czymś, aż wyjdzie (out) wynik: rozwiązanie, sukces albo mięśnie. Rzeczownik workout = trening."
+          },
+          "trik": "Wszystkie znaczenia: wysiłek, a na końcu wynik.",
+          "typowy_blad": "It didn't work out = nie wyszło (np. związek, plan). Bardzo częste i naturalne!",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I tried living abroad, but it didn't ___.",
+              "opcje": [
+                "work out",
+                "turn down",
+                "give in",
+                "rule out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Can you help me ___ ___ this maths problem?",
+              "odpowiedz": "work / out"
+            }
+          }
+        },
+        {
+          "id": "z6-03",
+          "phrasal": "turn down",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: turn it down",
+          "znaczenia": [
+            {
+              "pl": "odrzucić (ofertę, propozycję, zaproszenie)",
+              "en": "to refuse an offer"
+            },
+            {
+              "pl": "przyciszyć, zmniejszyć",
+              "en": "to reduce volume or heat"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "She turned down the job because the salary was too low.",
+              "pl": "Odrzuciła ofertę pracy, bo pensja była za niska."
+            },
+            {
+              "en": "Turn the music down, please!",
+              "pl": "Przycisz muzykę, proszę!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Unfortunately, I have to turn down your kind invitation due to a prior commitment.",
+            "pl": "Niestety muszę odrzucić Państwa miłe zaproszenie z powodu wcześniejszych zobowiązań."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Down = w dół. Przyciszając, kręcisz gałką w dół. Odrzucając ofertę, 'przykręcasz' ją do zera."
+          },
+          "trik": "Gałka głośności w dół: turn DOWN. Oferta w dół: odrzucona.",
+          "typowy_blad": "Turn down = odrzucić. Turn up = podgłośnić / pojawić się. Turn off = wyłączyć.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "He asked her to marry him, but she ___ him ___.",
+              "opcje": [
+                "turned / down",
+                "sorted / out",
+                "backed / out",
+                "ruled / out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Can you ___ ___ the heating? It's too hot.",
+              "odpowiedz": "turn / down"
+            }
+          }
+        },
+        {
+          "id": "z6-04",
+          "phrasal": "come across",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "natknąć się na coś, przypadkiem znaleźć",
+              "en": "to find something by chance"
+            },
+            {
+              "pl": "sprawiać wrażenie (come across as)",
+              "en": "to seem to be"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I came across some old photos while cleaning.",
+              "pl": "Przy sprzątaniu natknęłam się na stare zdjęcia."
+            },
+            {
+              "en": "He comes across as a bit arrogant, but he's really nice.",
+              "pl": "Sprawia wrażenie aroganta, ale jest naprawdę miły."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "I came across your article online and found it really useful.",
+            "pl": "Natknęłam się na Pana artykuł w internecie i uznałam go za bardzo przydatny."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Across = w poprzek. Idziesz swoją drogą, a coś przecina ci ścieżkę, więc to znajdujesz. Come across as = jak twój obraz 'dociera' do innych."
+          },
+          "trik": "Rzecz przecina ci drogę: come across.",
+          "typowy_blad": "Come across (natknąć się na rzecz) vs run into (wpaść na osobę, Zestaw 4).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "While researching, I ___ a very interesting fact.",
+              "opcje": [
+                "came across",
+                "came up",
+                "gave in",
+                "backed out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "She ___ ___ as very confident in the interview.",
+              "odpowiedz": "came / across"
+            }
+          }
+        },
+        {
+          "id": "z6-05",
+          "phrasal": "rule out",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "tak: rule it out",
+          "znaczenia": [
+            {
+              "pl": "wykluczyć (możliwość)",
+              "en": "to decide something is not possible"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "The police haven't ruled out murder.",
+              "pl": "Policja nie wyklucza morderstwa."
+            },
+            {
+              "en": "I wouldn't rule it out completely.",
+              "pl": "Nie wykluczałabym tego całkowicie."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "At this stage, we cannot rule out further price increases.",
+            "pl": "Na tym etapie nie możemy wykluczyć kolejnych podwyżek cen."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Rule to też linijka (ruler), a dawniej czasownik 'liniować'. Łatwo zapamiętać: linijką przekreślasz opcję na liście i wykluczasz ją."
+          },
+          "trik": "Lista opcji, linijka, kreska przez tę złą: rule out.",
+          "typowy_blad": "Częste z przeczeniem: can't rule out, haven't ruled out.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The doctor did some tests to ___ anything serious.",
+              "opcje": [
+                "rule out",
+                "work out",
+                "bounce back",
+                "end up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "We can't ___ the possibility of rain ___.",
+              "odpowiedz": "rule / out"
+            }
+          }
+        },
+        {
+          "id": "z6-06",
+          "phrasal": "weigh up",
+          "poziom": "B2–C1",
+          "rejestr": "neutralny, brytyjski",
+          "rozdzielny": "tak: weigh it up",
+          "znaczenia": [
+            {
+              "pl": "rozważyć (za i przeciw)",
+              "en": "to think carefully about the advantages and disadvantages"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I'm still weighing up my options.",
+              "pl": "Wciąż rozważam różne opcje."
+            },
+            {
+              "en": "You need to weigh up the pros and cons.",
+              "pl": "Musisz rozważyć za i przeciw."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Before investing, it is important to weigh up the risks and potential benefits.",
+            "pl": "Przed inwestycją warto rozważyć ryzyko i potencjalne korzyści."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Weigh = ważyć. Kładziesz plusy na jednej szali wagi, minusy na drugiej i patrzysz, która przeważa. Po polsku też mówimy 'rozważyć' (od 'ważyć')!"
+          },
+          "trik": "Waga z dwiema szalami: plusy vs minusy.",
+          "typowy_blad": "Weigh up the options / the pros and cons. Nie: weigh up about.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "She ___ both job offers before making a decision.",
+              "opcje": [
+                "weighed up",
+                "ruled out",
+                "turned down",
+                "messed up"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Take your time and ___ ___ the situation.",
+              "odpowiedz": "weigh / up"
+            }
+          }
+        },
+        {
+          "id": "z6-07",
+          "phrasal": "back out (of)",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "wycofać się (z umowy, obietnicy)",
+              "en": "to decide not to do something you agreed to do"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "He agreed to help, but backed out at the last minute.",
+              "pl": "Zgodził się pomóc, ale w ostatniej chwili się wycofał."
+            },
+            {
+              "en": "You can't back out now, we've already paid!",
+              "pl": "Nie możesz się teraz wycofać, już zapłaciliśmy!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The investor backed out of the deal just before signing.",
+            "pl": "Inwestor wycofał się z umowy tuż przed podpisaniem."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Back = do tyłu. Back out = wyjść tyłem, jak samochód cofający z garażu. Wychodzisz, nie odwracając się, czyli trochę nieelegancko."
+          },
+          "trik": "Cofasz się z garażu: back out.",
+          "typowy_blad": "Z czego? Back out OF the deal / of the trip.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Two people ___ of the trip, so we have spare tickets.",
+              "opcje": [
+                "backed out",
+                "came across",
+                "worked out",
+                "sorted out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "You promised! Don't ___ ___ now.",
+              "odpowiedz": "back / out"
+            }
+          }
+        },
+        {
+          "id": "z6-08",
+          "phrasal": "iron out",
+          "poziom": "C1",
+          "rejestr": "neutralny, typowy w biznesie",
+          "rozdzielny": "tak: iron it out",
+          "znaczenia": [
+            {
+              "pl": "rozwiązać drobne problemy, dopracować szczegóły",
+              "en": "to solve small problems"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "There are a few issues we still need to iron out.",
+              "pl": "Jest kilka kwestii, które musimy jeszcze dopracować."
+            },
+            {
+              "en": "They ironed out their differences over coffee.",
+              "pl": "Wyjaśnili sobie nieporozumienia przy kawie."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The final details of the contract will be ironed out next week.",
+            "pl": "Ostateczne szczegóły umowy zostaną dopracowane w przyszłym tygodniu."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Iron = żelazko, prasować. Iron out = wyprasować zagniecenia, czyli usunąć drobne problemy, żeby wszystko było gładkie."
+          },
+          "trik": "Problemy jak zagniecenia na koszuli: prasujesz je.",
+          "typowy_blad": "Iron out to drobne problemy (kinks, details). Duży kryzys raczej resolve / sort out.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "We still need to ___ a few technical problems before the launch.",
+              "opcje": [
+                "iron out",
+                "back out",
+                "give in",
+                "fall through"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Let's meet tomorrow to ___ ___ the details.",
+              "odpowiedz": "iron / out"
+            }
+          }
+        },
+        {
+          "id": "z6-09",
+          "phrasal": "stand up for",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "stanąć w czyjejś obronie, bronić (praw, zasad)",
+              "en": "to defend someone or something"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Thanks for standing up for me.",
+              "pl": "Dzięki, że stanęłaś w mojej obronie."
+            },
+            {
+              "en": "You have to stand up for yourself.",
+              "pl": "Musisz umieć o siebie zawalczyć."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The organisation stands up for the rights of workers.",
+            "pl": "Organizacja broni praw pracowników."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: wstać za kimś (for = na rzecz). Na sali, gdy wszyscy milczą, ty wstajesz i mówisz w czyjejś obronie."
+          },
+          "trik": "Wstajesz z krzesła, żeby kogoś bronić.",
+          "typowy_blad": "Stand up for (bronić) vs stand up to (przeciwstawić się komuś silniejszemu).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "It's important to ___ what you believe in.",
+              "opcje": [
+                "stand up for",
+                "put up with",
+                "come up with",
+                "back out of"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Nobody ___ ___ ___ her when she was criticised.",
+              "odpowiedz": "stood / up / for"
+            }
+          }
+        },
+        {
+          "id": "z6-10",
+          "phrasal": "give in",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (w znaczeniu 'ustąpić')",
+          "znaczenia": [
+            {
+              "pl": "ustąpić, ulec",
+              "en": "to finally agree after resisting"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "My son kept asking for a dog, and in the end I gave in.",
+              "pl": "Syn ciągle prosił o psa i w końcu uległam."
+            },
+            {
+              "en": "Don't give in to pressure.",
+              "pl": "Nie ulegaj presji."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "After weeks of strikes, the government finally gave in to the workers' demands.",
+            "pl": "Po tygodniach strajków rząd w końcu ustąpił żądaniom pracowników."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Give in = oddać się, 'wejść' w czyjąś wolę. Opór się kończy, a ty wchodzisz (in) na teren przeciwnika."
+          },
+          "trik": "Give up = rezygnujesz ze swojego celu. Give in = ulegasz komuś innemu.",
+          "typowy_blad": "Give in TO someone / to pressure / to temptation (pokusie).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I tried to resist the chocolate, but eventually I ___.",
+              "opcje": [
+                "gave in",
+                "backed out",
+                "ruled out",
+                "came across"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Never ___ ___ to bullies.",
+              "odpowiedz": "give / in"
+            }
+          }
+        },
+        {
+          "id": "z6-11",
+          "phrasal": "fall through",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "nie dojść do skutku, upaść (o planach, umowach)",
+              "en": "to fail to happen"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Our holiday plans fell through at the last minute.",
+              "pl": "Nasze plany wakacyjne upadły w ostatniej chwili."
+            },
+            {
+              "en": "The house sale fell through.",
+              "pl": "Sprzedaż domu nie doszła do skutku."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Unfortunately, the agreement fell through due to financial problems.",
+            "pl": "Niestety umowa nie doszła do skutku z powodu problemów finansowych."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: przelecieć przez dziurę. Plan wisiał na siatce, a siatka okazała się dziurawa."
+          },
+          "trik": "Plan wpada przez dziurę w moście: fall through.",
+          "typowy_blad": "Podmiotem jest plan lub umowa, nie osoba. Nie: I fell through.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "We were going to buy the flat, but the deal ___.",
+              "opcje": [
+                "fell through",
+                "worked out",
+                "gave in",
+                "turned down"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "If the funding ___ ___, we'll have to cancel the project.",
+              "odpowiedz": "falls / through"
+            }
+          }
+        },
+        {
+          "id": "z6-12",
+          "phrasal": "bounce back",
+          "poziom": "B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "odbić się od dna, szybko dojść do siebie",
+              "en": "to recover quickly after a problem"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "She bounced back after the illness faster than expected.",
+              "pl": "Doszła do siebie po chorobie szybciej, niż się spodziewano."
+            },
+            {
+              "en": "The team bounced back and won the next match.",
+              "pl": "Drużyna się pozbierała i wygrała kolejny mecz."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "After a difficult year, the company bounced back with record profits.",
+            "pl": "Po trudnym roku firma odbiła się od dna, osiągając rekordowe zyski."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Bounce = odbijać się (jak piłka). Piłka uderza o ziemię i wraca w górę. Tak samo człowiek po porażce."
+          },
+          "trik": "Piłka: spada, uderza, wraca: bounce back.",
+          "typowy_blad": "Słowo kluczowe w rozmowach o odporności psychicznej: resilience = the ability to bounce back.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "Everyone fails sometimes. What matters is how you ___.",
+              "opcje": [
+                "bounce back",
+                "fall through",
+                "back out",
+                "iron out"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Prices fell sharply but ___ ___ quickly.",
+              "odpowiedz": "bounced / back"
+            }
+          }
+        },
+        {
+          "id": "z6-13",
+          "phrasal": "break down",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie (w znaczeniu 'zepsuć się')",
+          "znaczenia": [
+            {
+              "pl": "zepsuć się (o maszynie, samochodzie)",
+              "en": "to stop working"
+            },
+            {
+              "pl": "załamać się (emocjonalnie), rozpłakać się",
+              "en": "to lose control of your emotions"
+            },
+            {
+              "pl": "załamać się, zerwać (rozmowy)",
+              "en": "to fail"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "Our car broke down on the motorway.",
+              "pl": "Samochód zepsuł nam się na autostradzie."
+            },
+            {
+              "en": "She broke down in tears when she heard the news.",
+              "pl": "Rozpłakała się, kiedy usłyszała wiadomość."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Negotiations broke down after the two sides failed to agree on salaries.",
+            "pl": "Negocjacje zostały zerwane, gdy strony nie porozumiały się w sprawie wynagrodzeń."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Break = łamać, down = w dół. Coś, co stało i działało, łamie się i upada: silnik, rozmowy, a czasem człowiek. Stąd rzeczownik breakdown (awaria, załamanie nerwowe)."
+          },
+          "trik": "Maszyna, rozmowy, człowiek: wszystko może się break down.",
+          "typowy_blad": "Break down (zepsuć się) vs break up (rozstać się, Zestaw 3).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The washing machine has ___ again. We need a new one.",
+              "opcje": [
+                "broken down",
+                "broken up",
+                "backed out",
+                "bounced back"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "He ___ ___ and cried at the funeral.",
+              "odpowiedz": "broke / down"
+            }
+          }
+        },
+        {
+          "id": "z6-14",
+          "phrasal": "mess up",
+          "poziom": "B1–B2",
+          "rejestr": "potoczny",
+          "rozdzielny": "tak: mess it up",
+          "znaczenia": [
+            {
+              "pl": "zepsuć, schrzanić, nabałaganić",
+              "en": "to spoil something or make a mistake"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I really messed up the presentation.",
+              "pl": "Naprawdę schrzaniłam prezentację."
+            },
+            {
+              "en": "Sorry, I messed up. It won't happen again.",
+              "pl": "Sorry, nawaliłem. To się nie powtórzy."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "The delay messed up our whole schedule.",
+            "pl": "Opóźnienie rozwaliło nam cały harmonogram."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Mess = bałagan. Mess up = zrobić bałagan w czymś, co było uporządkowane: w pokoju, planie, a nawet we włosach."
+          },
+          "trik": "Mess = bałagan. Mess up = zrobić bałagan z planu.",
+          "typowy_blad": "Potoczne. W formalnym mailu lepiej: I made a mistake / There was an error.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "I ___ my exam because I didn't sleep.",
+              "opcje": [
+                "messed up",
+                "weighed up",
+                "sorted out",
+                "stood up for"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "Don't ___ ___ this chance!",
+              "odpowiedz": "mess / up"
+            }
+          }
+        },
+        {
+          "id": "z6-15",
+          "phrasal": "look into",
+          "poziom": "B2",
+          "rejestr": "neutralny, częsty w obsłudze klienta",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "zbadać, przyjrzeć się sprawie",
+              "en": "to investigate or examine"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "I'll look into it and let you know.",
+              "pl": "Przyjrzę się temu i dam znać."
+            },
+            {
+              "en": "The police are looking into the accident.",
+              "pl": "Policja bada przyczyny wypadku."
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "Thank you for reporting the problem. Our team is looking into it.",
+            "pl": "Dziękujemy za zgłoszenie problemu. Nasz zespół się nim zajmuje."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "Dosłownie: zajrzeć do środka. Nie patrzysz tylko z zewnątrz, ale zaglądasz w szczegóły."
+          },
+          "trik": "Zaglądasz do środka pudełka z problemem.",
+          "typowy_blad": "Look into (zbadać) vs look up (sprawdzić w słowniku) vs look for (szukać).",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "The manager promised to ___ my complaint.",
+              "opcje": [
+                "look into",
+                "look up to",
+                "come across",
+                "fall through"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "We are ___ ___ ways to reduce costs.",
+              "odpowiedz": "looking / into"
+            }
+          }
+        },
+        {
+          "id": "z6-16",
+          "phrasal": "end up",
+          "poziom": "B1–B2",
+          "rejestr": "neutralny",
+          "rozdzielny": "nie",
+          "znaczenia": [
+            {
+              "pl": "skończyć (gdzieś / robiąc coś), wylądować",
+              "en": "to finally be in a place or situation, often unplanned"
+            }
+          ],
+          "przyklady_mowa": [
+            {
+              "en": "We got lost and ended up in a tiny village.",
+              "pl": "Zgubiliśmy się i wylądowaliśmy w malutkiej wiosce."
+            },
+            {
+              "en": "I didn't want dessert, but I ended up eating two!",
+              "pl": "Nie chciałam deseru, a skończyło się na tym, że zjadłam dwa!"
+            }
+          ],
+          "przyklad_pismo": {
+            "en": "She studied law but ended up working as a photographer.",
+            "pl": "Studiowała prawo, ale ostatecznie została fotografką."
+          },
+          "pochodzenie": {
+            "typ": "logika",
+            "tekst": "End = koniec. End up = dojść do końca drogi i zobaczyć, gdzie się jest. Zwykle w miejscu, którego się nie planowało."
+          },
+          "trik": "Plan A → życie → end up w punkcie Z.",
+          "typowy_blad": "Po end up czasownik z -ing: ended up staying, nie ended up to stay.",
+          "cwiczenia": {
+            "quiz": {
+              "pytanie": "If you don't save money, you'll ___ in debt.",
+              "opcje": [
+                "end up",
+                "bounce back",
+                "back out",
+                "give in"
+              ],
+              "poprawna": 0
+            },
+            "luka": {
+              "zdanie": "We ___ ___ ordering pizza because nobody wanted to cook.",
+              "odpowiedz": "ended / up"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

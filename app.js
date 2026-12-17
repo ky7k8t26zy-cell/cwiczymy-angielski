@@ -1,5 +1,6 @@
 import { firebaseConfig } from './config.js';
 import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js';
+import { mountPhrasal } from './phrasal.js?v=20261217f';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
@@ -30,7 +31,7 @@ let me = null, isGoogle = false, ownerUid = null, owner = false, pendingName = '
 let sets = [], setsReady = false, results = [], lvlFilter = '', loadErr = '';
 let prog = { name: '', sets: {}, days: [] }, progReady = false;
 let tab = 'home', cur = null, act = null, st = null, edit = null, delAsk = null, busy = false;
-let unsubs = [], speakOff = null, learners = [], speakTopics = [];
+let unsubs = [], speakOff = null, pvOff = null, learners = [], speakTopics = [];
 const isFuture = d => /^\d{4}-\d\d-\d\d$/.test(d || '') && d > today();
 const shown = s => s.visible !== false && !isFuture(s.from);
 const plDate = d => { const [y, m, dd] = String(d).split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); };
@@ -101,7 +102,7 @@ function renderStats() {
   const n = streakOf(prog.days);
   statsEl.innerHTML = `<span>Cześć, <b>${esc(prog.name || 'kursancie')}</b>!</span><span>Seria: <b>${n}</b> ${n === 1 ? 'dzień' : 'dni'}</span><span>Ukończone ćwiczenia: <b>${doneOf(prog)}</b></span>`;
 }
-function renderNav() { nav.innerHTML = me ? `<button data-tab="home" class="${tab !== 'teacher' && tab !== 'speak' ? 'on' : ''}">Materiały</button><button data-tab="speak" class="${tab === 'speak' ? 'on' : ''}">Mów śmiało</button>` + (owner ? `<button data-tab="teacher" class="${tab === 'teacher' ? 'on' : ''}">Panel nauczyciela</button>` : '') : ''; }
+function renderNav() { nav.innerHTML = me ? `<button data-tab="home" class="${tab !== 'teacher' && tab !== 'speak' && tab !== 'pv' ? 'on' : ''}">Materiały</button><button data-tab="speak" class="${tab === 'speak' ? 'on' : ''}">Mów śmiało</button><button data-tab="pv" class="${tab === 'pv' ? 'on' : ''}">Mission Phrasal Verbs</button>` + (owner ? `<button data-tab="teacher" class="${tab === 'teacher' ? 'on' : ''}">Panel nauczyciela</button>` : '') : ''; }
 function renderFoot() {
   if (!me) { foot.innerHTML = ''; return; }
   const parts = [];
@@ -111,11 +112,14 @@ function renderFoot() {
   if (!owner) parts.push(`<button data-a="teach">Panel nauczyciela</button>`);
   foot.innerHTML = parts.join(' · ');
 }
-function leaveSpeak() { if (speakOff) { speakOff(); speakOff = null; } }
+function leaveSpeak() { if (speakOff) { speakOff(); speakOff = null; } leavePv(); }
+function leavePv() { if (pvOff) { pvOff(); pvOff = null; } }
 function render() {
   renderNav(); renderStats(); renderFoot();
-  if (tab !== 'speak' || !me) leaveSpeak();
+  if (tab !== 'speak' || !me) { if (speakOff) { speakOff(); speakOff = null; } }
+  if (tab !== 'pv' || !me) leavePv();
   if (!me) return renderLogin();
+  if (tab === 'pv') { if (!pvOff) pvOff = mountPhrasal(app, { record, prog: () => prog, toast, say: canSay ? speak : null }); return; }
   if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast, topics: () => speakTopics.filter(t => !isFuture(t.from) && t.topic) }); return; }
   if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
 function safeRender() { if (!me || tab === 'home' || (tab === 'teacher' && !edit) || (tab === 'set' && !act)) render(); }
