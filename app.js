@@ -119,7 +119,7 @@ function render() {
   if (tab !== 'speak' || !me) { if (speakOff) { speakOff(); speakOff = null; } }
   if (tab !== 'pv' || !me) leavePv();
   if (!me) return renderLogin();
-  if (tab === 'pv') { if (!pvOff) pvOff = mountPhrasal(app, { record, prog: () => prog, toast, say: canSay ? speak : null, ch: () => myCh, saveCh: (k, entry) => setDoc(doc(db, 'challenges', me.uid), { name: prog.name || '', m: { [k]: entry }, updated: Date.now() }, { merge: true }) }); return; }
+  if (tab === 'pv') { if (!pvOff) pvOff = mountPhrasal(app, { record, prog: () => prog, toast, say: canSay ? speak : null, ch: () => myCh, saveCh: saveMyCh }); return; }
   if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast, topics: () => speakTopics.filter(t => !isFuture(t.from) && t.topic) }); return; }
   if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
 function safeRender() { if (!me || tab === 'home' || (tab === 'teacher' && !edit) || (tab === 'set' && !act)) render(); }
@@ -155,8 +155,26 @@ function renderSet() {
   if (act) return renderAct(s);
   const p = prog.sets[s.id] || { best: {} };
   app.innerHTML = `<button class="back" data-a="home">← Wszystkie zestawy</button><div class="top"><div>${s.level ? `<span class="lvl">${esc(s.level)}</span> ` : ''}<h2>${esc(s.title || 'Bez tytułu')}</h2>${s.topic ? `<p class="mute" style="margin:6px 0 0">${esc(s.topic)}</p>` : ''}</div>${owner ? `<button class="ghost small" data-a="edit" data-v="${esc(s.id)}">Edytuj zestaw</button>` : ''}</div>` +
-    (avail(s).length ? `<div class="acts">${avail(s).map(a => `<button class="act" data-a="act" data-v="${a}"><strong>${ACTS[a][0]}</strong><span class="mute small">${ACTS[a][1]}</span>${p.best[a] != null ? `<span class="score">Najlepszy wynik: ${p.best[a]}%</span>` : '<span class="small mute">Jeszcze nie ćwiczone</span>'}</button>`).join('')}</div>` : '<div class="empty"><p>Ten zestaw jest jeszcze pusty.</p></div>');
+    (avail(s).length ? `<div class="acts">${avail(s).map(a => `<button class="act" data-a="act" data-v="${a}"><strong>${ACTS[a][0]}</strong><span class="mute small">${ACTS[a][1]}</span>${p.best[a] != null ? `<span class="score">Najlepszy wynik: ${p.best[a]}%</span>` : '<span class="small mute">Jeszcze nie ćwiczone</span>'}</button>`).join('')}</div>` : '<div class="empty"><p>Ten zestaw jest jeszcze pusty.</p></div>') + setLive(s);
 }
+/* ---------- wyzwanie „Użyj na żywo” w zestawach ---------- */
+const LIVE_N = 3, setKey = id => 'set:' + id;
+const saveMyCh = (k, entry) => setDoc(doc(db, 'challenges', me.uid), { name: prog.name || '', m: { [k]: entry }, updated: Date.now() }, { merge: true });
+function setLive(s) {
+  const words = info(s).words; if (!words.length) return '';
+  const e = (myCh?.m || {})[setKey(s.id)], b = (prog.sets[s.id] || {}).best || {}, find = en => words.find(w => w.en === en);
+  let body;
+  if (!Object.keys(b).length) body = `<p>Odblokujesz je po zrobieniu co najmniej jednego ćwiczenia z tego zestawu.</p>`;
+  else if (!e?.drawn?.length) body = `<p>Aplikacja wylosuje ${Math.min(LIVE_N, words.length)} słówka z tego zestawu. Twoje zadanie: użyć ich w prawdziwej rozmowie na najbliższych zajęciach. Po zajęciach odhacz je tutaj (może to zrobić też lektorka).</p><div class="row"><button data-a="sChDraw">Przyjmij wyzwanie</button></div>`;
+  else {
+    const all = liveDone(e), left = words.filter(w => !(e.live || []).includes(w.en)).length;
+    body = `${all ? '' : '<p>Użyj tych słówek na najbliższych zajęciach. <b>Secret mission:</b> wpleć je tak naturalnie, żeby grupa nie zgadła, które to były!</p>'}
+      <div class="pv-live-list">${e.drawn.map(en => { const u = e.used?.find(x => x.p === en); return `<div class="pv-live-item ${u ? 'on' : ''}"><div><strong>${esc(en)}</strong><span class="mute small">${esc(find(en)?.pl || '')}</span>${u ? `<span class="small pv-by">Użyte na żywo${u.by === 'teacher' ? ' · odhaczyła lektorka' : ''}</span>` : ''}</div><button class="${u ? 'ghost ' : ''}small" data-a="sChUse" data-v="${esc(en)}">${u ? 'Cofnij' : 'Użyłam/em ✓'}</button></div>`; }).join('')}</div>
+      ${all ? `<div class="fb ok">Wyzwanie zaliczone! Te słówka są już naprawdę Twoje.</div><div class="row"><button data-a="sChDraw">${left ? 'Nowe wyzwanie' : 'Wszystkie użyte! Losuj od nowa'}</button></div>` : ''}`;
+  }
+  return `<section class="pv-live"><div class="pv-live-head"><h3>Wyzwanie: użyj na żywo</h3>${e?.done ? `<span class="lvl">Zaliczone: ${e.done}</span>` : ''}</div>${body}</section>`;
+}
+async function setChSave(entry) { try { await saveMyCh(setKey(cur), entry); } catch (er) { console.warn(er); toast('Nie udało się zapisać wyzwania. Sprawdź internet albo poproś lektorkę o aktualizację zasad w Firebase.'); } }
 function start(a) {
   const s = sets.find(x => x.id === cur), i = info(s); act = a;
   if (a === 'flash') st = { q: shuffle(i.words), total: i.words.length, first: new Set(), miss: new Set(), flip: false };
@@ -251,8 +269,8 @@ function topicsSection() {
 let tEdit = null;
 function challengeSection() {
   const rows = challenges.flatMap(c => Object.entries(c.m || {}).filter(([, e]) => e?.drawn?.length).map(([k, e]) => ({ c, k, e }))).sort((a, b) => (b.e.ts || 0) - (a.e.ts || 0));
-  return `<section><h2 class="h">Mission Phrasal Verbs: wyzwania na żywo</h2><p class="mute" style="margin-top:-8px">Kursant losuje 3 phrasale z misji i ma ich użyć na zajęciach. Kliknij phrasal, gdy usłyszysz go w rozmowie (kliknij jeszcze raz, żeby cofnąć). Kursant też może odhaczać sam.</p>
-  ${rows.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Misja</th><th>Phrasale do użycia</th><th>Zaliczone</th></tr></thead><tbody>${rows.map(({ c, k, e }) => `<tr><td><strong>${esc(c.name || 'Bez imienia')}</strong></td><td>${esc(k.replace('pv-', 'Misja '))}</td><td><div class="pv-chips">${e.drawn.map(p => { const u = (e.used || []).find(x => x.p === p); return `<button class="small ${u ? 'pv-used' : ''}" data-a="chT" data-v="${esc(c.id + '|' + k + '|' + p)}" title="${u ? (u.by === 'teacher' ? 'Odhaczone przez Ciebie' : 'Odhaczone przez kursanta') : 'Kliknij, gdy kursant użyje'}">${u ? '✓ ' : ''}${esc(p)}${u ? (u.by === 'teacher' ? ' (L)' : ' (K)') : ''}</button>`; }).join('')}</div>${liveDone(e) ? '<span class="small score">Wyzwanie zaliczone</span>' : ''}</td><td>${e.done || 0}</td></tr>`).join('')}</tbody></table><p class="small mute">K = odhaczył kursant, L = odhaczyła lektorka.</p>` : '<p class="mute">Gdy kursanci przyjmą wyzwanie w Mission Phrasal Verbs, zobaczysz je tutaj.</p>'}</section>`;
+  return `<section><h2 class="h">Wyzwania na żywo</h2><p class="mute" style="margin-top:-8px">Kursant losuje 3 słówka z zestawu albo 3 phrasale z misji Mission Phrasal Verbs i ma ich użyć na zajęciach. Kliknij słowo, gdy usłyszysz je w rozmowie. Kliknij jeszcze raz, żeby cofnąć. Kursant też może odhaczać sam.</p>
+  ${rows.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Zestaw / misja</th><th>Do użycia</th><th>Zaliczone</th></tr></thead><tbody>${rows.map(({ c, k, e }) => `<tr><td><strong>${esc(c.name || 'Bez imienia')}</strong></td><td>${esc(k.startsWith('set:') ? (sets.find(x => x.id === k.slice(4))?.title || 'Usunięty zestaw') : 'Phrasal Verbs, ' + k.replace('pv-', 'misja '))}</td><td><div class="pv-chips">${e.drawn.map(p => { const u = (e.used || []).find(x => x.p === p); return `<button class="small ${u ? 'pv-used' : ''}" data-a="chT" data-v="${esc(c.id + '|' + k + '|' + p)}" title="${u ? (u.by === 'teacher' ? 'Odhaczone przez Ciebie' : 'Odhaczone przez kursanta') : 'Kliknij, gdy kursant użyje'}">${u ? '✓ ' : ''}${esc(p)}${u ? (u.by === 'teacher' ? ' (L)' : ' (K)') : ''}</button>`; }).join('')}</div>${liveDone(e) ? '<span class="small score">Wyzwanie zaliczone</span>' : ''}</td><td>${e.done || 0}</td></tr>`).join('')}</tbody></table><p class="small mute">K = odhaczył kursant, L = odhaczyła lektorka.</p>` : '<p class="mute">Gdy kursanci przyjmą wyzwanie w zestawie albo w Mission Phrasal Verbs, zobaczysz je tutaj.</p>'}</section>`;
 }
 function speakSection() {
   const ls = learners.filter(l => l.stats?.n).sort((a, b) => (b.stats.last || 0) - (a.stats.last || 0));
@@ -458,7 +476,7 @@ onAuthStateChanged(auth, async u => {
   const timer = setTimeout(() => { if (!setsReady) { loadErr = 'Nie udało się wczytać materiałów. Odśwież stronę.'; safeRender(); } }, 12000);
   unsubs.push(onSnapshot(collection(db, 'speakTopics'), snap => { speakTopics = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit && !document.activeElement?.closest?.('#tp')) render(); }, e => console.warn(e)));
   unsubs.push(onSnapshot(collection(db, 'sets'), snap => { clearTimeout(timer); sets = snap.docs.map(d => ({ ...d.data(), id: d.id })); setsReady = true; loadErr = ''; if (tab === 'set' && act && !sets.some(x => x.id === cur)) act = null; safeRender(); }, e => { clearTimeout(timer); console.warn(e); loadErr = 'Nie udało się wczytać materiałów. Odśwież stronę.'; safeRender(); }));
-  myCh = null; unsubs.push(onSnapshot(doc(db, 'challenges', u.uid), snap => { myCh = snap.exists() ? snap.data() : null; pvOff?.refresh?.(); }, e => console.warn(e)));
+  myCh = null; unsubs.push(onSnapshot(doc(db, 'challenges', u.uid), snap => { myCh = snap.exists() ? snap.data() : null; pvOff?.refresh?.(); if (tab === 'set' && !act) render(); }, e => console.warn(e)));
   try { await loadProg(); } catch (e) { console.warn(e); }
   if (!prog.name) { prog.name = pendingName || (isGoogle ? (u.displayName || '').split(' ')[0] : '') || ''; if (prog.name) saveProg(); }
   pendingName = '';
@@ -524,6 +542,12 @@ app.addEventListener('click', async e => {
     document.getElementById('lr').innerHTML = `<div class="fb ${pct >= 70 ? 'ok' : 'bad'}">Wynik: ${ok} z ${st.qs.length} (${pct}%)</div><div class="row"><button data-a="act" data-v="listen">Posłuchaj jeszcze raz</button><button class="ghost" data-a="leave">Inne ćwiczenie</button></div>`;
   }
   else if (a === 'readDone') finish(100);
+  else if (a === 'sChDraw') {
+    const s = sets.find(x => x.id === cur); if (!s) return; const words = info(s).words.map(w => w.en), e = (myCh?.m || {})[setKey(cur)] || {}, live = e.live || [];
+    let pool = words.filter(w => !live.includes(w)); const reset = !pool.length; if (reset) pool = words;
+    setChSave({ drawn: shuffle([...new Set(pool)]).slice(0, LIVE_N), used: [], live: reset ? [] : live, done: e.done || 0, ts: Date.now() });
+  }
+  else if (a === 'sChUse') setChSave(toggleUse((myCh?.m || {})[setKey(cur)], v, 'self'));
   else if (a === 'chT') {
     const [uid, k, ...rest] = v.split('|'), p = rest.join('|'), c = challenges.find(x => x.id === uid), e = c?.m?.[k]; if (!e) return;
     try { await setDoc(doc(db, 'challenges', uid), { m: { [k]: toggleUse(e, p, 'teacher') }, updated: Date.now() }, { merge: true }); } catch (er) { console.warn(er); toast('Nie udało się zapisać. Sprawdź, czy wkleiłaś nowe zasady w Firebase.'); }
