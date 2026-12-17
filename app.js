@@ -316,17 +316,19 @@ function fillForm(r) {
   if (r.text && !f.elements.text.value.trim()) f.elements.text.value = String(r.text).trim();
   preview();
 }
+let pdfBusy = false;
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 async function pdfToSet(file) {
-  const el = document.getElementById('pdfs'), inp = document.getElementById('pdf'); if (!file || busy) return;
+  const el = document.getElementById('pdfs'), inp = document.getElementById('pdf'); if (!file || pdfBusy) return;
   if (file.size > 15 * 1024 * 1024) { el.textContent = 'Ten plik jest większy niż 15 MB. Spróbuj mniejszego albo podziel go na części.'; return; }
-  busy = true; inp.disabled = true; el.textContent = 'Czytam PDF i przygotowuję ćwiczenia… to zwykle trwa do minuty.';
+  pdfBusy = true; inp.disabled = true; el.textContent = 'Czytam PDF i przygotowuję ćwiczenia… to zwykle trwa do minuty.';
   try {
     const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = no; fr.readAsDataURL(file); });
     aiInst = aiInst || getAI(fb, { backend: new GoogleAIBackend() });
     let res = null, lastErr = null;
     for (const m of AI_MODELS) {
-      try { const model = getGenerativeModel(aiInst, { model: m, generationConfig: { responseMimeType: 'application/json' } }); res = await model.generateContent([CLAUDE_PROMPT.replace('Zwróć WYŁĄCZNIE', 'Materiał jest w załączonym pliku PDF. Zwróć WYŁĄCZNIE'), { inlineData: { data, mimeType: 'application/pdf' } }]); break; }
-      catch (e) { lastErr = e; console.warn(m, e); if (!/not found|404|not supported/i.test(String(e?.message))) break; }
+      try { const model = getGenerativeModel(aiInst, { model: m, generationConfig: { responseMimeType: 'application/json' } }); res = await withTimeout(model.generateContent([CLAUDE_PROMPT.replace('Zwróć WYŁĄCZNIE', 'Materiał jest w załączonym pliku PDF. Zwróć WYŁĄCZNIE'), { inlineData: { data, mimeType: 'application/pdf' } }]), 120000); break; }
+      catch (e) { lastErr = e; console.warn(m, e); if (!/not found|404|not supported/i.test(String(e?.message)) || /config not found/i.test(String(e?.message))) break; }
     }
     if (!res) throw lastErr;
     const txt = res.response.text(), a = txt.indexOf('{'), b = txt.lastIndexOf('}');
@@ -336,9 +338,10 @@ async function pdfToSet(file) {
   } catch (e) {
     console.warn(e); const m = String(e?.message || e);
     el.textContent = /api-not-enabled|not been used|disabled|SERVICE_DISABLED|PERMISSION_DENIED|403|config not found|FAILED_PRECONDITION/i.test(m) ? 'Automatyczne czytanie PDF nie jest jeszcze włączone w Firebase (AI Logic). Na razie możesz użyć sposobu „Przygotuj zestaw w Claude” poniżej.'
+      : m === 'timeout' ? 'Przygotowanie trwa za długo, więc przerwałam. Spróbuj ponownie za chwilę albo użyj sposobu z Claude poniżej.'
       : /quota|429|RESOURCE_EXHAUSTED/i.test(m) ? 'Na dziś wykorzystano darmowy limit. Spróbuj za kilka minut albo użyj sposobu z Claude poniżej.'
       : 'Nie udało się przygotować ćwiczeń z tego pliku. Spróbuj ponownie albo użyj sposobu z Claude poniżej.';
-  } finally { busy = false; inp.disabled = false; inp.value = ''; }
+  } finally { pdfBusy = false; if (inp) { inp.disabled = false; inp.value = ''; } }
 }
 function fillFromPaste() {
   const st2 = document.getElementById('ais'), raw = document.getElementById('aijson').value, a = raw.indexOf('{'), b = raw.lastIndexOf('}');
