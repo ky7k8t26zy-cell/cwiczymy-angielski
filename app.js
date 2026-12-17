@@ -2,6 +2,7 @@ import { firebaseConfig } from './config.js';
 import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
 import { getFirestore, collection, doc, onSnapshot, setDoc, getDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const fb = initializeApp(firebaseConfig);
@@ -20,6 +21,7 @@ const ACTS = {
   translate: ['Tłumaczenie', 'Przetłumacz zdania na angielski'],
   quiz: ['Quiz', 'Pytania przygotowane na zajęcia'],
   listen: ['Słuchanie', 'Nagranie, podcast lub wideo z pytaniami'],
+  pdf: ['Materiał PDF', 'Plik przygotowany przez nauczycielkę'],
   read: ['Czytanie', 'Tekst, notatka lub link']
 };
 
@@ -61,8 +63,8 @@ function parseQuiz(raw) { return lines(raw).filter(l => l.includes('|')).map(l =
 function parseTr(raw) { return lines(raw).filter(l => l.includes('=')).map(l => { const k = l.indexOf('='); return { pl: l.slice(0, k).trim(), en: l.slice(k + 1).trim() }; }).filter(x => x.pl && x.en); }
 const https = u => /^https:\/\//.test(u || '') ? u : '';
 function info(s) { return { words: parseWords(s.words), gaps: parseGaps(s.gaps), tr: parseTr(s.translate), quiz: parseQuiz(s.quiz), lq: parseQuiz(s.listenQs), script: String(s.listenScript || '').trim(), llink: https(s.listenLink), text: String(s.text || '').trim(), link: https(s.link) }; }
-function avail(s) { const i = info(s), a = []; if (i.words.length) { a.push('flash'); if (i.words.length >= 2) a.push('choose'); a.push('write'); } if (i.gaps.length) a.push('gaps'); if (i.tr.length) a.push('translate'); if (i.quiz.length) a.push('quiz'); if (i.llink) a.push('listen'); if (i.text || i.link) a.push('read'); return a; }
-function metaText(s) { const i = info(s), m = []; if (i.words.length) m.push(i.words.length + ' słówek'); if (i.gaps.length) m.push(i.gaps.length + ' zdań'); if (i.tr.length) m.push(i.tr.length + ' do tłumaczenia'); if (i.quiz.length) m.push(i.quiz.length + ' pytań'); if (i.llink) m.push('słuchanie'); if (i.text) m.push('tekst'); if (i.link) m.push('link'); return m.join(' · ') || 'pusty zestaw'; }
+function avail(s) { const i = info(s), a = s.pdf && s.pdf.id ? ['pdf'] : []; if (i.words.length) { a.push('flash'); if (i.words.length >= 2) a.push('choose'); a.push('write'); } if (i.gaps.length) a.push('gaps'); if (i.tr.length) a.push('translate'); if (i.quiz.length) a.push('quiz'); if (i.llink) a.push('listen'); if (i.text || i.link) a.push('read'); return a; }
+function metaText(s) { const i = info(s), m = s.pdf && s.pdf.id ? ['PDF'] : []; if (i.words.length) m.push(i.words.length + ' słówek'); if (i.gaps.length) m.push(i.gaps.length + ' zdań'); if (i.tr.length) m.push(i.tr.length + ' do tłumaczenia'); if (i.quiz.length) m.push(i.quiz.length + ' pytań'); if (i.llink) m.push('słuchanie'); if (i.text) m.push('tekst'); if (i.link) m.push('link'); return m.join(' · ') || 'pusty zestaw'; }
 
 function embed(url) {
   try {
@@ -160,6 +162,7 @@ function start(a) {
   if (a === 'quiz') st = { qs: i.quiz, i: 0, ok: 0, pick: null };
   if (a === 'listen') st = { link: i.llink, qs: i.lq, script: i.script, picks: {}, checked: false };
   if (a === 'read') st = { text: i.text, link: i.link };
+  if (a === 'pdf') { st = { pdf: s.pdf, url: '' }; loadPdf(s.pdf).then(u => { if (act === 'pdf' && st && st.pdf === s.pdf) { st.url = u; render(); } }).catch(e => { console.warn(e); if (act === 'pdf' && st) { st.err = true; render(); } }); }
   render();
 }
 function finish(pct) { record(cur, act, pct); st = { done: true, pct }; render(); }
@@ -194,6 +197,8 @@ function renderAct(s) {
     h = head(null, null) + em + `<div class="row"><a href="${esc(st.link)}" target="_blank" rel="noopener" style="font-weight:700">${em ? 'Otwórz nagranie w nowej karcie ↗' : 'Otwórz nagranie (podcast / wideo) ↗'}</a></div>` +
       (st.qs.length ? `<h3 style="margin:24px 0 12px">Odpowiedz na pytania</h3><div id="lq">${st.qs.map((q, qi) => `<div class="gap" style="line-height:1.5"><strong>${qi + 1}. ${esc(q.q)}</strong><div class="opts" style="margin-top:10px">${q.opts.map((o, k) => `<button data-a="lpick" data-v="${qi}:${k}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div><div class="row"><button data-a="lcheck">Sprawdź odpowiedzi</button></div><div id="lr"></div>` : `<div class="row"><button data-a="readDone">Gotowe, wysłuchane</button></div>`) +
       (st.script ? `<details style="margin-top:20px"><summary style="cursor:pointer;font-weight:700">Pokaż transkrypcję</summary><div class="reading" style="margin-top:10px">${esc(st.script)}</div></details>` : '');
+  } else if (act === 'pdf') {
+    h = head(null, null) + `<h3 style="margin:0 0 12px">${esc(st.pdf.name || 'Materiał PDF')}</h3>` + (st.err ? '<p class="note">Nie udało się wczytać pliku. Odśwież stronę i spróbuj ponownie.</p>' : !st.url ? '<p class="note">Wczytuję plik…</p>' : `<div class="row" style="margin:0 0 12px"><a href="${st.url}" target="_blank" rel="noopener" style="font-weight:700">Otwórz PDF w nowej karcie ↗</a><a href="${st.url}" download="${esc(st.pdf.name || 'material.pdf')}" style="font-weight:700">Pobierz plik</a></div><iframe src="${st.url}" title="Materiał PDF" style="width:100%;height:75vh;border:2px solid var(--line);border-radius:14px;background:#fff"></iframe><div class="row"><button data-a="readDone">Gotowe, przeczytane</button></div>`);
   } else if (act === 'read') {
     const em = st.link ? embed(st.link) : '';
     h = head(null, null) + em + `${st.text ? `<div class="reading">${esc(st.text)}</div>` : ''}<div class="row">${st.text && canSay ? `<button class="ghost" data-a="sayText">▶ Przeczytaj na głos</button>` : ''}${st.link ? `<a href="${esc(st.link)}" target="_blank" rel="noopener" style="align-self:center;font-weight:700">Otwórz link ↗</a>` : ''}<button data-a="readDone">Gotowe, przeczytane</button></div>`;
@@ -260,11 +265,16 @@ Przygotuj 8–20 słówek, 5–10 zdań z lukami, 5–8 zdań do tłumaczenia i 
 function renderEditor() {
   const s = edit;
   app.innerHTML = `<button class="back" data-a="cancel">← Wróć do panelu</button><h2 class="h">${s.id ? 'Edytuj zestaw' : 'Nowy zestaw'}</h2>
-  <div class="help" style="margin-bottom:22px;border:2px solid var(--brand)"><strong style="font-size:18px">Przygotuj zestaw z PDF-a w Claude</strong>
+  <div class="help" style="margin-bottom:16px;border:2px solid var(--brand)"><strong style="font-size:18px">Dodaj plik PDF</strong>
+  <p style="margin:4px 0 10px">Twój plik (do 10 MB) zostanie dodany do zestawu dokładnie taki, jaki jest. Kursanci otworzą go w ćwiczeniu „Materiał PDF”.</p>
+  <label style="font-weight:700">Plik PDF<input type="file" id="pdf" accept="application/pdf,.pdf"></label>
+  <label class="check" style="margin:10px 0 0;font-weight:400"><input type="checkbox" id="pdfai" checked> Spróbuj też zrobić z niego ćwiczenia (fiszki, quiz, luki)</label>
+  <p id="pdfs" style="margin:10px 0 0;font-weight:700">${s.pdf && s.pdf.id ? 'Dodany plik: ' + esc(s.pdf.name || 'PDF') + ' <button type="button" class="small ghost" data-a="rmpdf">Usuń plik</button>' : ''}</p></div>
+  <details class="help" style="margin-bottom:22px"><summary style="cursor:pointer;font-weight:700">Inny sposób: przygotuj zestaw w Claude</summary>
   <ol style="margin:8px 0 12px;padding-left:22px"><li>Kliknij „Kopiuj polecenie”.</li><li>Otwórz <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a>, załącz swój PDF, wklej polecenie i wyślij.</li><li>Skopiuj odpowiedź Claude, wklej ją w pole poniżej i kliknij „Wypełnij pola”.</li></ol>
   <div class="row" style="margin:0 0 10px"><button type="button" class="ghost" data-a="copyPrompt">Kopiuj polecenie</button></div>
   <textarea id="aijson" rows="3" placeholder="Tu wklej odpowiedź od Claude (zaczyna się od { )"></textarea>
-  <div class="row" style="margin-top:10px"><button type="button" data-a="fill">Wypełnij pola</button></div><p id="ais" style="margin:10px 0 0;font-weight:700"></p></div>
+  <div class="row" style="margin-top:10px"><button type="button" data-a="fill">Wypełnij pola</button></div><p id="ais" style="margin:10px 0 0;font-weight:700"></p></details>
   <form id="ed"><label>Tytuł<input name="title" required value="${esc(s.title || '')}" placeholder="np. Present Perfect – lekcja 5"></label>
   <div class="two"><label>Poziom<select name="level"><option value="">–</option>${LEVELS.map(l => `<option ${s.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label>Temat lub krótki opis<input name="topic" value="${esc(s.topic || '')}" placeholder="np. Słownictwo: podróże"></label></div>
   <label>Słówka i zwroty<small>Jedna linia = jedno słówko: <b>angielski - polski - przykładowe zdanie</b> (zdanie opcjonalne). Kilka poprawnych wersji oddziel ukośnikiem /.</small><textarea name="words" rows="8" placeholder="suitcase - walizka - I packed my suitcase last night.&#10;to get on - wsiadać - We got on the train at 7.">${esc(s.words || '')}</textarea></label>
@@ -283,7 +293,7 @@ function renderEditor() {
   preview();
 }
 const FIELDS = ['title', 'level', 'topic', 'words', 'gaps', 'translate', 'quiz', 'listenLink', 'listenQs', 'listenScript', 'text', 'link', 'from'];
-function formObj() { const f = document.getElementById('ed'), o = {}; for (const n of FIELDS) o[n] = f.elements[n].value.trim(); o.visible = f.elements.visible.checked; return o; }
+function formObj() { const f = document.getElementById('ed'), o = {}; for (const n of FIELDS) o[n] = f.elements[n].value.trim(); o.visible = f.elements.visible.checked; o.pdf = edit && edit.pdf || null; return o; }
 function preview() { const el = document.getElementById('pv'); if (el) el.textContent = 'Ćwiczenia z tego zestawu: ' + (avail(formObj()).map(a => ACTS[a][0]).join(', ') || 'jeszcze żadne (dodaj materiały)'); }
 const newId = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 async function saveSet() {
@@ -309,6 +319,46 @@ function fillForm(r) {
   put('quiz', arr(r.quiz).filter(q => q && q.q && Array.isArray(q.options) && q.options.length > 1).map(q => [cl(q.q).replace(/\|/g, '/'), ...q.options.map((o, i) => (i === +q.correct ? '*' : '') + cl(o).replace(/\|/g, '/'))].join(' | ')).join('\n'));
   if (r.text && !f.elements.text.value.trim()) f.elements.text.value = String(r.text).trim();
   preview();
+}
+const CHUNK = 900000, pdfCache = {};
+let pdfBusy = false, aiInst = null;
+const AI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash'];
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+async function loadPdf(meta) {
+  if (pdfCache[meta.id]) return pdfCache[meta.id];
+  const parts = [];
+  for (let i = 0; i < meta.parts; i++) { const sn = await getDoc(doc(db, 'files', meta.id + '_' + i)); if (!sn.exists()) throw new Error('missing part'); parts.push(sn.data().d); }
+  const bin = atob(parts.join('')), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return pdfCache[meta.id] = URL.createObjectURL(new Blob([u8], { type: 'application/pdf' }));
+}
+async function addPdf(file) {
+  const el = document.getElementById('pdfs'), inp = document.getElementById('pdf'); if (!file || pdfBusy) return;
+  if (file.size > 10 * 1024 * 1024) { el.textContent = 'Ten plik jest większy niż 10 MB. Zmniejsz go albo podziel na części.'; inp.value = ''; return; }
+  pdfBusy = true; inp.disabled = true; el.textContent = 'Dodaję plik…';
+  try {
+    const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = no; fr.readAsDataURL(file); });
+    const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n = Math.ceil(data.length / CHUNK);
+    for (let i = 0; i < n; i++) { el.textContent = `Dodaję plik… ${Math.round(i / n * 100)}%`; await setDoc(doc(db, 'files', id + '_' + i), { d: data.slice(i * CHUNK, (i + 1) * CHUNK) }); }
+    if (edit) edit.pdf = { id, name: file.name, size: file.size, parts: n };
+    const f = document.getElementById('ed'); if (f && !f.elements.title.value.trim()) f.elements.title.value = file.name.replace(/\.pdf$/i, '');
+    preview();
+    el.innerHTML = 'Dodany plik: ' + esc(file.name) + ' <button type="button" class="small ghost" data-a="rmpdf">Usuń plik</button><br><span style="font-weight:400">Kliknij „Zapisz zestaw” na dole, żeby kursanci go zobaczyli.</span>';
+    if (document.getElementById('pdfai')?.checked) aiFromPdf(data, el);
+  } catch (e) {
+    console.warn(e);
+    el.textContent = /permission|PERMISSION_DENIED/i.test(String(e?.message || e)) ? 'Nie udało się dodać pliku: w Firebase brakuje jednej zasady (patrz wiadomość w czacie).' : 'Nie udało się dodać pliku. Sprawdź internet i spróbuj ponownie.';
+  } finally { pdfBusy = false; inp.disabled = false; inp.value = ''; }
+}
+async function aiFromPdf(data, el) {
+  const note = document.createElement('div'); note.style.fontWeight = '400'; note.textContent = 'Przygotowuję też ćwiczenia z pliku…'; el.appendChild(note);
+  try {
+    aiInst = aiInst || getAI(fb, { backend: new GoogleAIBackend() });
+    let res = null, last = null;
+    for (const m of AI_MODELS) { try { res = await withTimeout(getGenerativeModel(aiInst, { model: m, generationConfig: { responseMimeType: 'application/json' } }).generateContent([CLAUDE_PROMPT.replace('Zwróć WYŁĄCZNIE', 'Materiał jest w załączonym pliku PDF. Zwróć WYŁĄCZNIE'), { inlineData: { data, mimeType: 'application/pdf' } }]), 90000); break; } catch (e) { last = e; if (!/model.*not found|404/i.test(String(e?.message))) break; } }
+    if (!res) throw last;
+    const t = res.response.text(); fillForm(JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)));
+    note.textContent = 'Ćwiczenia z pliku są w polach poniżej. Sprawdź je i kliknij „Zapisz zestaw”.';
+  } catch (e) { console.warn(e); note.textContent = 'Plik jest dodany. Ćwiczeń nie udało się zrobić automatycznie, więc możesz je wpisać poniżej albo zapisać zestaw tylko z plikiem.'; }
 }
 function fillFromPaste() {
   const st2 = document.getElementById('ais'), raw = document.getElementById('aijson').value, a = raw.indexOf('{'), b = raw.lastIndexOf('}');
@@ -394,7 +444,7 @@ foot.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if
   if (a === 'teach') becomeTeacher();
 });
 app.addEventListener('input', e => { if (e.target.closest('#ed')) preview(); });
-app.addEventListener('change', e => { if (e.target.id === 'imp' && e.target.files[0]) importSets(e.target.files[0]); });
+app.addEventListener('change', e => { if (e.target.id === 'pdf') addPdf(e.target.files[0]); if (e.target.id === 'imp' && e.target.files[0]) importSets(e.target.files[0]); });
 app.addEventListener('submit', async e => {
   e.preventDefault();
   const id = e.target.id;
@@ -454,6 +504,7 @@ app.addEventListener('click', async e => {
   else if (a === 'tCancel') { tEdit = null; render(); }
   else if (a === 'tDel') { const k = 't:' + v; if (delAsk !== k) { delAsk = k; render(); setTimeout(() => { if (delAsk === k) { delAsk = null; safeRender(); } }, 5000); } else { delAsk = null; try { await deleteDoc(doc(db, 'speakTopics', v)); toast('Usunięto temat.'); } catch { toast('Nie udało się usunąć.'); } } }
   else if (a === 'rmres') { const k = 'r:' + v; if (delAsk !== k) { delAsk = k; render(); setTimeout(() => { if (delAsk === k) { delAsk = null; safeRender(); } }, 5000); } else { delAsk = null; try { await deleteDoc(doc(db, 'results', v)); toast('Usunięto kursanta z listy.'); } catch { toast('Nie udało się usunąć.'); } } }
+  else if (a === 'rmpdf') { if (edit) { edit.pdf = null; document.getElementById('pdfs').textContent = 'Plik usunięty z zestawu. Kliknij „Zapisz zestaw”, żeby zapisać zmianę.'; preview(); } }
   else if (a === 'del') { if (delAsk !== v) { delAsk = v; render(); setTimeout(() => { if (delAsk === v) { delAsk = null; safeRender(); } }, 5000); } else { delAsk = null; try { await deleteDoc(doc(db, 'sets', v)); toast('Usunięto zestaw.'); } catch { toast('Nie udało się usunąć.'); } } }
 });
 if (canSay) speechSynthesis.getVoices();
