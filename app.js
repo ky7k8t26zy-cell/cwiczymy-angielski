@@ -335,7 +335,7 @@ async function pdfToSet(file) {
     document.querySelector('#ed [name=words]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (e) {
     console.warn(e); const m = String(e?.message || e);
-    el.textContent = /api-not-enabled|not been used|disabled|SERVICE_DISABLED|PERMISSION_DENIED|403/i.test(m) ? 'Automatyczne czytanie PDF nie jest jeszcze włączone w Firebase (AI Logic). Na razie możesz użyć sposobu „Przygotuj zestaw w Claude” poniżej.'
+    el.textContent = /api-not-enabled|not been used|disabled|SERVICE_DISABLED|PERMISSION_DENIED|403|config not found|FAILED_PRECONDITION/i.test(m) ? 'Automatyczne czytanie PDF nie jest jeszcze włączone w Firebase (AI Logic). Na razie możesz użyć sposobu „Przygotuj zestaw w Claude” poniżej.'
       : /quota|429|RESOURCE_EXHAUSTED/i.test(m) ? 'Na dziś wykorzystano darmowy limit. Spróbuj za kilka minut albo użyj sposobu z Claude poniżej.'
       : 'Nie udało się przygotować ćwiczeń z tego pliku. Spróbuj ponownie albo użyj sposobu z Claude poniżej.';
   } finally { busy = false; inp.disabled = false; inp.value = ''; }
