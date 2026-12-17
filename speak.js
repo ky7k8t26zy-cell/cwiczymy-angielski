@@ -10,7 +10,7 @@ const day = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + 
 const dur = ms => { const s = Math.round(ms / 1000); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min' + (s % 60 ? ' ' + (s % 60) + ' s' : ''); };
 const pick = (a, n) => [...a].sort(() => Math.random() - .5).slice(0, n);
 const countWords = t => (String(t).match(/[A-Za-z']+/g) || []).length;
-const toks = t => String(t).toLowerCase().match(/[a-z']+/g) || [];
+const toks = t => String(t).toLowerCase().replace(/’/g, "'").match(/[a-z']+/g) || [];
 
 export const CEFR = [['A1', 'A1 – dopiero zaczynam'], ['A2', 'A2 – znam podstawy'], ['B1', 'B1 – rozumiem sporo, gorzej z mówieniem'], ['B2', 'B2 – mówię, ale się stresuję'], ['C1', 'C1 – zaawansowany']];
 const GOALS = [['work', 'Praca'], ['travel', 'Podróże'], ['an English exam', 'Egzamin'], ['everyday life', 'Dla siebie']];
@@ -20,13 +20,27 @@ export const STEPS = [
   { n: 2, name: 'Jedno zdanie', desc: 'Dostajesz 5 prostych pytań, a Ty odpowiadasz jednym zdaniem. Wystarczy krótko.' },
   { n: 3, name: '30 sekund', desc: 'Dostajesz łatwy temat i kilka podpowiedzi. Mówisz przez pół minuty, bez przerywania.' },
   { n: 4, name: 'Życzliwy rozmówca', desc: 'Spokojna rozmowa, w której rozmówca czeka, pomaga i nie poprawia błędów.' },
-  { n: 5, name: 'Normalne tempo', desc: 'Rozmówca mówi szybciej i dopytuje.', soon: 1 },
+  { n: 5, name: 'Mów dłużej', desc: 'Dla zaawansowanych: pytanie o opinię i 60–90 sekund mówienia, ze zwrotami, które brzmią naturalnie.' },
   { n: 6, name: 'Sytuacje stresowe', desc: 'Telefon do hotelu, rozmowa o pracę, reklamacja.', soon: 1 },
   { n: 7, name: 'Na żywo', desc: 'Krótka rozmowa z innym kursantem albo z lektorem.', soon: 1 }];
 const SENT = ['I live in a small town.', 'I like coffee in the morning.', 'Can I have a glass of water, please?', 'Excuse me, where is the train station?', 'I usually get up at seven.', 'My favorite season is summer.', 'Could you say that again, please?', "Sorry, I don't understand.", "It's nice to meet you.", "I'd like a table for two, please.", "I think it's a great idea.", 'What do you do in your free time?'];
 const QS = ['Where do you live?', 'Do you prefer coffee or tea?', 'What did you have for breakfast?', "What's your favorite food?", 'Do you have any pets?', 'What do you like to do on the weekend?', "What's the weather like today?", 'What time do you usually get up?', 'What kind of music do you like?', 'Do you prefer the beach or the mountains?'];
 const REACT = ['Nice!', 'Great answer!', 'Oh, interesting!', 'Thanks for sharing!', 'Cool!'];
 const TOPICS = [{ topic: 'Your perfect breakfast', pl: 'Twoje idealne śniadanie', hints: ['usually', 'coffee', 'delicious'] }, { topic: 'Your last weekend', pl: 'Twój ostatni weekend', hints: ['I went', 'I met', 'relaxing'] }, { topic: 'Your favorite place in your town', pl: 'Twoje ulubione miejsce w mieście', hints: ['quiet', 'I often go', 'because'] }, { topic: 'Your dream vacation', pl: 'Wakacje marzeń', hints: ['I would like to', 'beach', 'road trip'] }, { topic: 'What you do to relax', pl: 'Jak odpoczywasz', hints: ['music', 'walk', 'after work'] }, { topic: 'Your favorite food', pl: 'Twoje ulubione jedzenie', hints: ['taste', 'I cook', 'spicy'] }];
+const OPINIONS = [
+  { topic: 'Should people work from home?', pl: 'Czy ludzie powinni pracować z domu?', hints: ['commute', 'flexible', 'focus', 'coworkers'] },
+  { topic: 'Is social media good for us?', pl: 'Czy media społecznościowe są dla nas dobre?', hints: ['stay in touch', 'waste time', 'mental health', 'fake news'] },
+  { topic: 'Is it better to live in a big city or in the country?', pl: 'Lepiej mieszkać w dużym mieście czy na wsi?', hints: ['opportunities', 'nature', 'noise', 'quiet'] },
+  { topic: 'Should kids have smartphones?', pl: 'Czy dzieci powinny mieć smartfony?', hints: ['safety', 'screen time', 'parents', 'at what age'] },
+  { topic: 'Can AI replace teachers?', pl: 'Czy AI może zastąpić nauczycieli?', hints: ['personalized', 'human contact', 'motivate', 'a useful tool'] },
+  { topic: 'Is it still worth learning languages when we have translation apps?', pl: 'Czy warto uczyć się języków, skoro są aplikacje do tłumaczenia?', hints: ['culture', 'connection', 'brain', 'travel'] },
+  { topic: 'Should we work four days a week?', pl: 'Czy powinniśmy pracować cztery dni w tygodniu?', hints: ['productive', 'burnout', 'salary', 'work-life balance'] },
+  { topic: 'Have the holidays become too commercial?', pl: 'Czy święta stały się zbyt komercyjne?', hints: ['shopping', 'gifts', 'tradition', 'family time'] },
+  { topic: 'Is it better to rent or to buy an apartment?', pl: 'Lepiej wynajmować czy kupić mieszkanie?', hints: ['mortgage', 'flexibility', 'investment', 'rent'] },
+  { topic: 'What makes a good boss?', pl: 'Co sprawia, że szef jest dobry?', hints: ['listens', 'trust', 'feedback', 'fair'] }];
+// Zwroty dla zaawansowanych na poziomie 5. Aplikacja chwali za każdy użyty zwrot, niczego nie poprawia.
+const PHRASES = ['The way I see it', 'On the other hand', 'What I mean is', 'To be honest', 'Having said that', "I'd argue that", 'It depends on', 'As far as I know', 'Another thing is', 'That being said', 'For instance', 'All in all', 'In my opinion', "That's why"];
+const phrasesIn = text => { const t = ' ' + toks(text).join(' ') + ' '; return PHRASES.filter(p => t.includes(' ' + toks(p).join(' ') + ' ')); };
 const LOCAL_KEY = 'mowsmialo-v1';
 // Pakiety tematów (np. grudniowy) są w pliku data/mow-smialo-pakiety.json. Kursant widzi pakiet od dnia „from” do dnia „to”.
 const PACKS_URL = 'data/mow-smialo-pakiety.json?v=20261217';
@@ -143,15 +157,16 @@ export function mountSpeak(root, ctx) {
     <div class="ms-btns"><button data-s="send">Wyślij</button><button class="ghost" data-s="finish">Zakończ ćwiczenie</button></div>
     <p class="small mute" style="margin:0">${SR ? 'Mowa jest zamieniana na tekst przez przeglądarkę (w Chrome przez Google). Nagrania nie są nigdzie zapisywane.' : 'Mikrofon działa w przeglądarce Chrome lub Edge i w Safari na iPhonie. Tutaj możesz pisać po angielsku.'}</p></div></div>`
         : `<div class="ms-pre"><h2>Zanim zaczniesz</h2><p>Jak bardzo stresujesz się w tej chwili? Szczera odpowiedź pomoże Ci zobaczyć postęp.</p>${range('ms-before', 6)}<p class="small mute">${esc(L.desc)}</p><div class="row"><button data-s="begin">Start</button></div></div>`}</div>`;
-    if (ex.started) { ({ 1: showL1, 2: showChat, 3: showL3, 4: showChat })[ex.level](); }
+    if (ex.started) { ({ 1: showL1, 2: showChat, 3: showL3, 4: showChat, 5: showL3 })[ex.level](); }
   }
 
   function drawSum() {
-    const ms = ex.speakMs, L = P.level, canUp = ex.level === L && L < 4;
+    const ms = ex.speakMs, L = P.level, canUp = ex.level === L && L < 5;
+    const used = ex.level === 5 ? phrasesIn(ex.said.join(' ')) : [];
     const praise = ex.said.length ? 'Odważyłaś/eś się mówić. To jest dokładnie ten krok, którego potrzebujesz.' : 'Dobrze, że jesteś. Samo otwarcie ćwiczenia to już krok naprzód.';
     root.innerHTML = `<div class="ms"><div class="ms-hero"><p class="ms-kick">Poziom ${ex.level}: ${esc(ex.name)} – ukończone</p><h2>${ms >= 1000 ? 'Mówiono po angielsku ' + dur(ms) + '!' : 'Zrobione! ' + ex.words + ' słów po angielsku.'}</h2>
     <p>${ms >= 1000 ? ex.words + ' słów po angielsku. Każda minuta mówienia to trening odwagi.' : 'Następnym razem spróbuj powiedzieć to na głos do mikrofonu.'}</p></div>
-    <div class="ms-fb"><div><h3>Co poszło dobrze</h3><p>${praise}</p></div><div><h3>Jedna wskazówka</h3><p>Następnym razem spróbuj powiedzieć choć jedno zdanie więcej niż dziś.</p></div></div>
+    <div class="ms-fb"><div><h3>Co poszło dobrze</h3><p>${praise}</p></div>${ex.level === 5 && used.length ? `<div><h3>Zwroty, których użyto</h3><p>${used.map(esc).join(', ')}. Tak brzmi naturalny angielski!</p></div>` : ''}<div><h3>Jedna wskazówka</h3><p>${ex.level === 5 && !used.length ? `Następnym razem wpleć choć jeden zwrot, np. „${esc(pick(PHRASES, 1)[0])}…”.` : 'Następnym razem spróbuj powiedzieć choć jedno zdanie więcej niż dziś.'}</p></div></div>
     <div class="ms-pre"><h2>A teraz: jak bardzo się stresujesz?</h2>${range('ms-after', Math.max(1, ex.before - 1))}
     <div class="row"><button data-s="save">Zapisz i wróć</button>${canUp ? `<button class="ghost" data-s="up">Czuję się gotowa/y na poziom ${L + 1}</button>` : ''}</div></div></div>`;
   }
@@ -174,7 +189,7 @@ export function mountSpeak(root, ctx) {
       draw(); if (ex.log.length) speakIfOn(ex.log[0][1]); return;
     }
     if (ex.level === 1) ex.items = ['Hi, my name is ' + (P.name || 'Alex') + '.', ...pick(SENT, 4)];
-    if (ex.level === 3) { const own = (ctx.topics?.() || []).map(t => ({ topic: String(t.topic), pl: String(t.pl || ''), hints: Array.isArray(t.hints) ? t.hints.map(String) : [] })); ex.t = pick(own.length ? own : TOPICS, 1)[0]; ex.topic = ex.t.topic; }
+    if (ex.level === 3 || ex.level === 5) { const five = ex.level === 5, own = (ctx.topics?.() || []).filter(t => (+t.level === 5) === five).map(t => ({ topic: String(t.topic), pl: String(t.pl || ''), hints: Array.isArray(t.hints) ? t.hints.map(String) : [] })); ex.t = pick(own.length ? own : five ? OPINIONS : TOPICS, 1)[0]; ex.topic = ex.t.topic; }
     if (ex.level === 2 || ex.level === 4) { ex.qs = pick(QS, QS.length); const first = `Hi ${P.name || 'there'}! ` + (ex.level === 2 ? ex.qs[0] : 'How are you today?'); ex.log.push(['ai', first]); }
     draw();
     if (ex.log.length) speakIfOn(ex.log[0][1]);
@@ -190,7 +205,8 @@ export function mountSpeak(root, ctx) {
   }
   function showL3() {
     const t = ex.t;
-    $('#ms-stage').innerHTML = `<p class="small mute">Mów przez około 30 sekund. Możesz zacząć od: „I'd like to talk about…”</p><p class="ms-big">${esc(t.topic)}</p><p class="mute">${esc(t.pl)}</p><div class="ms-btns">${t.hints.map(h => `<span class="ms-hint">${esc(h)}</span>`).join('')}</div><div class="ms-timer"><span id="ms-secs">0 s</span><div class="track"><div class="fill" id="ms-fill"></div></div></div>${ex.pack ? `<p class="small" style="margin:12px 0 0">Wskazówka: ${esc(ex.pack.hint)}</p>` : ''}`;
+    const five = ex.level === 5;
+    $('#ms-stage').innerHTML = `<p class="small mute">${five ? 'Powiedz, co myślisz, przez 60–90 sekund. Możesz zacząć od: „The way I see it…”' : 'Mów przez około 30 sekund. Możesz zacząć od: „I\'d like to talk about…”'}</p><p class="ms-big">${esc(t.topic)}</p><p class="mute">${esc(t.pl)}</p><div class="ms-btns">${t.hints.map(h => `<span class="ms-hint">${esc(h)}</span>`).join('')}</div>${five ? `<p class="small mute" style="margin:14px 0 6px">Zwroty, które brzmią naturalnie (za każdy użyty dostaniesz pochwałę):</p><div class="ms-btns">${PHRASES.slice(0, 8).map(h => `<span class="ms-hint">${esc(h)}…</span>`).join('')}</div>` : ''}<div class="ms-timer"><span id="ms-secs">0 s</span><div class="track"><div class="fill" id="ms-fill"></div></div></div>${ex.pack ? `<p class="small" style="margin:12px 0 0">Wskazówka: ${esc(ex.pack.hint)}</p>` : ''}`;
   }
   function showChat() {
     const pk = ex.pack;
@@ -207,7 +223,7 @@ export function mountSpeak(root, ctx) {
     box.value = ''; $('#ms-live').textContent = '';
     ex.said.push(text); ex.words += countWords(text);
     if (ex.level === 1) return handleL1(text);
-    if (ex.level === 3) return finish();
+    if (ex.level === 3 || ex.level === 5) return finish();
     ex.log.push(['me', text]); addMsg('me', text); ex.answers++;
     if (ex.level === 2) {
       setProg(`Odpowiedzi: ${ex.answers} z 5`);
@@ -226,7 +242,7 @@ export function mountSpeak(root, ctx) {
     const t = P.stats || emptyStats();
     t.n++; t.ms += s.speakMs; t.words += s.words; t.before += s.before; t.after += s.after; t.rated++; t.last = ts;
     if (!t.days.includes(s.date)) t.days = [...t.days, s.date].sort().slice(-120);
-    P.stats = t; if (levelUp) P.level = Math.min(4, P.level + 1);
+    P.stats = t; if (levelUp) P.level = Math.min(5, P.level + 1);
     recent = [...recent, s].slice(-8);
     try { await addDoc(sessRef, s); await save(); }
     catch (e) { console.warn(e); toast('Ćwiczenie widzisz tutaj, ale nie udało się go zapisać.'); }
@@ -239,7 +255,7 @@ export function mountSpeak(root, ctx) {
     if (!SR || listening) return;
     if (canTalk) speechSynthesis.cancel();
     rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true;
-    rec.onstart = () => { listening = true; t0 = Date.now(); if (ex?.level === 3) startTick(); micUI(); };
+    rec.onstart = () => { listening = true; t0 = Date.now(); if (ex?.level === 3 || ex?.level === 5) startTick(); micUI(); };
     rec.onresult = e => {
       let interim = '';
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -253,7 +269,7 @@ export function mountSpeak(root, ctx) {
     try { rec.start(); } catch (e) { console.warn(e); }
   }
   function stopMic() { if (rec) try { rec.stop(); } catch { } }
-  function startTick() { clearInterval(tick); const base = ex.speakMs; tick = setInterval(() => { const s = Math.floor((base + Date.now() - t0) / 1000), el = $('#ms-secs'); if (!el) return; el.textContent = s < 30 ? s + ' s' : s + ' s, możesz kończyć'; $('#ms-fill').style.width = Math.min(100, s / 30 * 100) + '%'; }, 250); }
+  function startTick() { clearInterval(tick); const base = ex.speakMs; tick = setInterval(() => { const s = Math.floor((base + Date.now() - t0) / 1000), el = $('#ms-secs'); if (!el) return; const goal = ex.level === 5 ? 60 : 30; el.textContent = s < goal ? s + ' s' : s + ' s, możesz kończyć'; $('#ms-fill').style.width = Math.min(100, s / goal * 100) + '%'; }, 250); }
 
   /* ---------- zdarzenia ---------- */
   const onClick = async e => {

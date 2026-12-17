@@ -1,5 +1,5 @@
 import { firebaseConfig } from './config.js';
-import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js?v=20261217g';
+import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js?v=20261217h';
 import { mountPhrasal } from './phrasal.js?v=20261217f';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -239,9 +239,10 @@ function renderTeacher() {
 
 function topicsSection() {
   const list = speakTopics.slice().sort((a, b) => String(a.from || '').localeCompare(String(b.from || '')) || (a.created || 0) - (b.created || 0));
-  return `<section><h2 class="h">Mów śmiało: Twoje tematy</h2><p class="mute" style="margin-top:-8px">Tematy do mówienia przez 30 sekund (poziom 3). Gdy dodasz własne, kursanci dostają je zamiast tematów wbudowanych. Każdy temat pojawi się od wybranego dnia.</p>
-  ${list.length ? `<div class="list" style="margin-bottom:16px">${list.map(t => `<div class="item"><div><strong>${esc(t.topic)}</strong> ${fromBadge(t.from)}<div class="small mute">${esc(t.pl || '')}${t.hints?.length ? ' · podpowiedzi: ' + esc(t.hints.join(', ')) : ''}${t.from && !isFuture(t.from) ? ' · widoczny od ' + esc(plDate(t.from)) : ''}</div></div><div class="btns"><button class="ghost small" data-a="tEdit" data-v="${esc(t.id)}">Edytuj</button><button class="small" style="background:${delAsk === 't:' + t.id ? 'var(--bad)' : 'transparent'};color:${delAsk === 't:' + t.id ? '#fff' : 'var(--bad)'};border:2px solid var(--line)" data-a="tDel" data-v="${esc(t.id)}">${delAsk === 't:' + t.id ? 'Na pewno?' : 'Usuń'}</button></div></div>`).join('')}</div>` : ''}
+  return `<section><h2 class="h">Mów śmiało: Twoje tematy</h2><p class="mute" style="margin-top:-8px">Tematy do mówienia przez 30 sekund (poziom 3) i pytania o opinię dla zaawansowanych (poziom 5, 60–90 sekund). Gdy dodasz własne tematy do danego poziomu, kursanci dostają je zamiast tematów wbudowanych. Każdy temat pojawi się od wybranego dnia.</p>
+  ${list.length ? `<div class="list" style="margin-bottom:16px">${list.map(t => `<div class="item"><div><strong>${esc(t.topic)}</strong> <span class="lvl">Poziom ${+t.level === 5 ? 5 : 3}</span> ${fromBadge(t.from)}<div class="small mute">${esc(t.pl || '')}${t.hints?.length ? ' · podpowiedzi: ' + esc(t.hints.join(', ')) : ''}${t.from && !isFuture(t.from) ? ' · widoczny od ' + esc(plDate(t.from)) : ''}</div></div><div class="btns"><button class="ghost small" data-a="tEdit" data-v="${esc(t.id)}">Edytuj</button><button class="small" style="background:${delAsk === 't:' + t.id ? 'var(--bad)' : 'transparent'};color:${delAsk === 't:' + t.id ? '#fff' : 'var(--bad)'};border:2px solid var(--line)" data-a="tDel" data-v="${esc(t.id)}">${delAsk === 't:' + t.id ? 'Na pewno?' : 'Usuń'}</button></div></div>`).join('')}</div>` : ''}
   <form id="tp" class="help" autocomplete="off"><strong>${tEdit ? 'Edytuj temat' : 'Dodaj temat'}</strong>
+  <label style="margin-top:10px">Poziom<select name="lvl"><option value="3" ${+tEdit?.level === 5 ? '' : 'selected'}>Poziom 3: 30 sekund</option><option value="5" ${+tEdit?.level === 5 ? 'selected' : ''}>Poziom 5: Mów dłużej (zaawansowani)</option></select></label>
   <div class="two" style="margin-top:10px"><label>Temat po angielsku<input name="topic" required maxlength="100" value="${esc(tEdit?.topic || '')}" placeholder="np. My favourite holiday"></label><label>Po polsku<input name="pl" maxlength="100" value="${esc(tEdit?.pl || '')}" placeholder="np. Moje ulubione święto"></label></div>
   <div class="two"><label>Pokaż od dnia<input type="date" name="from" value="${esc(tEdit?.from || '')}"></label><label>Podpowiedzi (oddziel przecinkami)<input name="hints" maxlength="200" value="${esc((tEdit?.hints || []).join(', '))}" placeholder="np. Christmas, family, presents"></label></div>
   <div class="row" style="margin:0"><button>${tEdit ? 'Zapisz zmiany' : 'Dodaj temat'}</button>${tEdit ? '<button type="button" class="ghost" data-a="tCancel">Anuluj</button>' : ''}</div></form></section>`;
@@ -476,7 +477,7 @@ app.addEventListener('submit', async e => {
   if (id === 'ed') saveSet();
   if (id === 'tp') {
     const f = e.target, g = n => f.elements[n].value.trim(), topic = g('topic'); if (!topic || busy) return; busy = true;
-    const tid = tEdit?.id || newId(), o = { topic, pl: g('pl'), hints: g('hints').split(',').map(x => x.trim()).filter(Boolean).slice(0, 8), from: g('from'), created: tEdit?.created || Date.now(), updated: Date.now() };
+    const tid = tEdit?.id || newId(), o = { topic, level: +g('lvl') === 5 ? 5 : 3, pl: g('pl'), hints: g('hints').split(',').map(x => x.trim()).filter(Boolean).slice(0, 8), from: g('from'), created: tEdit?.created || Date.now(), updated: Date.now() };
     try { await setDoc(doc(db, 'speakTopics', tid), o); tEdit = null; toast(o.from && isFuture(o.from) ? `Temat pojawi się kursantom ${plDate(o.from)}.` : 'Dodano temat.'); render(); } catch (er) { console.warn(er); toast('Nie udało się zapisać tematu. Sprawdź, czy wkleiłaś nowe zasady w Firebase.'); }
     busy = false;
   }
