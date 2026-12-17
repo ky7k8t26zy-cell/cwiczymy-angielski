@@ -28,6 +28,14 @@ const QS = ['Where do you live?', 'Do you prefer coffee or tea?', 'What did you 
 const REACT = ['Nice!', 'Great answer!', 'Oh, interesting!', 'Thanks for sharing!', 'Cool!'];
 const TOPICS = [{ topic: 'Your perfect breakfast', pl: 'Twoje idealne śniadanie', hints: ['usually', 'coffee', 'delicious'] }, { topic: 'Your last weekend', pl: 'Twój ostatni weekend', hints: ['I went', 'I met', 'relaxing'] }, { topic: 'Your favorite place in your town', pl: 'Twoje ulubione miejsce w mieście', hints: ['quiet', 'I often go', 'because'] }, { topic: 'Your dream vacation', pl: 'Wakacje marzeń', hints: ['I would like to', 'beach', 'road trip'] }, { topic: 'What you do to relax', pl: 'Jak odpoczywasz', hints: ['music', 'walk', 'after work'] }, { topic: 'Your favorite food', pl: 'Twoje ulubione jedzenie', hints: ['taste', 'I cook', 'spicy'] }];
 const LOCAL_KEY = 'mowsmialo-v1';
+// Pakiety tematów (np. grudniowy) są w pliku data/mow-smialo-pakiety.json. Kursant widzi pakiet od dnia „from” do dnia „to”.
+const PACKS_URL = 'data/mow-smialo-pakiety.json?v=20261217';
+let packsCache = null;
+async function loadPacks() {
+  if (!packsCache) { try { const r = await fetch(PACKS_URL); if (!r.ok) throw new Error(r.status); packsCache = (await r.json()).packs || []; } catch (e) { console.warn(e); return []; } }
+  const d = day();
+  return packsCache.filter(p => Array.isArray(p.items) && p.items.length && (!p.from || p.from <= d) && (!p.to || d <= p.to));
+}
 
 /* ---------- mowa w przeglądarce (en-US) ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -57,7 +65,7 @@ const cleanSession = s => ({ ts: +s.ts || Date.now(), date: /^\d{4}-\d\d-\d\d$/.
 export function mountSpeak(root, ctx) {
   const { db, uid, toast } = ctx;
   const userRef = doc(db, 'users', uid), sessRef = collection(db, 'users', uid, 'sessions');
-  let P = null, recent = [], view = 'load', ex = null, rec = null, listening = false, t0 = 0, tick = null, alive = true;
+  let P = null, packs = [], recent = [], view = 'load', ex = null, rec = null, listening = false, t0 = 0, tick = null, alive = true;
 
   const $ = s => root.querySelector(s);
   const save = async () => { P.updated = Date.now(); P.name = String(P.name || '').slice(0, 40); await setDoc(userRef, P); };
@@ -67,6 +75,7 @@ export function mountSpeak(root, ctx) {
       const snap = await getDoc(userRef);
       if (snap.exists()) P = snap.data();
       else await migrateLocal();
+      packs = await loadPacks();
       if (P) { const q = await getDocs(query(sessRef, orderBy('ts', 'desc'), limit(8))); recent = q.docs.map(d => d.data()).reverse(); }
     } catch (e) { console.warn(e); if (alive) { root.innerHTML = '<p class="note">Nie udało się wczytać Twoich postępów. Sprawdź internet i odśwież stronę.</p>'; } return; }
     if (!alive) return;
@@ -115,6 +124,7 @@ export function mountSpeak(root, ctx) {
     root.innerHTML = `<div class="ms">
     <div class="ms-hero"><p class="ms-kick">Dzisiejsze wyzwanie</p><div class="ms-today"><span class="ms-lvl">Poziom ${L.n} z 7</span><h2>${esc(L.name)}</h2><p class="mute">${esc(L.desc)}</p><button data-s="open" data-v="${L.n}">Zaczynam (ok. 3 minuty)</button></div>
     <div class="ms-stats"><div><b>${t.ms ? dur(t.ms) : '0 min'}</b><span>mówienia po angielsku</span></div><div><b>${t.words}</b><span>wypowiedzianych słów</span></div><div><b>${streakOf(t.days)} ${streakOf(t.days) === 1 ? 'dzień' : 'dni'}</b><span>z rzędu</span></div></div></div>
+    ${packs.map((pk, pi) => `<section class="ms-pack"><h2 class="h">${esc(pk.title)}</h2>${pk.sub ? `<p class="mute">${esc(pk.sub)}</p>` : ''}<div class="ms-tiles">${pk.items.filter(it => STEPS[it.level - 1] && !STEPS[it.level - 1].soon).map(it => `<button class="ms-tile" data-s="pack" data-v="${pi}:${pk.items.indexOf(it)}"><span class="ms-lvl">Poziom ${it.level} · ${esc(STEPS[it.level - 1].name)}</span><strong>${esc(it.pl)}</strong><span class="small mute">${esc(it.title)}</span></button>`).join('')}</div></section>`).join('')}
     <h2 class="h">Twoja drabina odwagi</h2><p class="mute">Każdy poziom to trochę więcej mówienia. Idziesz dalej, kiedy czujesz, że to dobry moment. Nie ma egzaminu.</p>
     <ol class="ms-ladder">${STEPS.map(l => `<li class="${l.n === P.level ? 'cur' : ''} ${l.soon ? 'soon' : ''}"><span class="n">${l.n}</span><div><h3>${esc(l.name)}${l.n === P.level ? ' · Twój poziom' : ''}</h3><p>${esc(l.desc)}</p></div>${l.soon ? '<span class="small">wkrótce</span>' : `<button class="small" data-s="open" data-v="${l.n}">Ćwicz</button>`}</li>`).join('')}</ol>
     <section class="ms-soft"><h2 class="h">${t.rated ? `Po ćwiczeniu stres spada średnio z ${avg('before')} do ${avg('after')}` : 'Tu zobaczysz, jak spada Twój stres'}</h2>
@@ -126,7 +136,7 @@ export function mountSpeak(root, ctx) {
 
   function drawEx() {
     const L = STEPS[ex.level - 1];
-    root.innerHTML = `<div class="ms"><button class="back" data-s="quit">← Wróć do drabiny</button><div class="prog"><span>Poziom ${L.n}: ${esc(L.name)}</span><span id="ms-prog"></span></div>
+    root.innerHTML = `<div class="ms"><button class="back" data-s="quit">← Wróć do drabiny</button><div class="prog"><span>Poziom ${L.n}: ${esc(ex.pack ? ex.pack.pl : L.name)}</span><span id="ms-prog"></span></div>
     ${ex.started ? `<div class="ms-stage" id="ms-stage"></div><div class="ms-log" id="ms-log" aria-live="polite"></div>
     <div class="ms-ctrl">${SR ? `<div><button class="ms-mic" id="ms-mic" data-s="mic" aria-label="Mów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="ms-miclbl" id="ms-miclbl">Dotknij i mów</div></div>` : ''}
     <div class="ms-inp"><p class="ms-live" id="ms-live"></p><label class="small mute" for="ms-txt">Twoja odpowiedź (${SR ? 'mów do mikrofonu albo pisz' : 'napisz po angielsku'})</label><textarea id="ms-txt" rows="2" spellcheck="false"></textarea>
@@ -151,9 +161,18 @@ export function mountSpeak(root, ctx) {
   const speakIfOn = t => { if (P.voice !== false && !listening) say(t); };
   const setProg = t => { const e = $('#ms-prog'); if (e) e.textContent = t; };
 
-  function openEx(n) { stopMic(); ex = { level: n, name: STEPS[n - 1].name, speakMs: 0, words: 0, said: [], step: 0, answers: 0, items: [], log: [] }; view = 'ex'; draw(); }
+  function openEx(n, pack) { stopMic(); ex = { level: n, name: STEPS[n - 1].name + (pack ? ' – ' + pack.pl : ''), pack: pack || null, speakMs: 0, words: 0, said: [], step: 0, answers: 0, items: [], log: [] }; view = 'ex'; draw(); }
   function begin() {
     ex.before = +$('#ms-before').value; ex.started = true;
+    const pk = ex.pack;
+    if (pk) {
+      ex.topic = pk.title;
+      if (ex.level === 1) ex.items = pk.sentences;
+      if (ex.level === 3) ex.t = { topic: pk.topic, pl: pk.pl, hints: pk.words || [] };
+      if (ex.level === 2) { ex.qs = pk.questions; ex.log.push(['ai', `Hi ${P.name || 'there'}! ` + pk.questions[0]]); }
+      if (ex.level === 4) { ex.qs = pk.follow; ex.log.push(['ai', pk.first]); }
+      draw(); if (ex.log.length) speakIfOn(ex.log[0][1]); return;
+    }
     if (ex.level === 1) ex.items = ['Hi, my name is ' + (P.name || 'Alex') + '.', ...pick(SENT, 4)];
     if (ex.level === 3) { const own = (ctx.topics?.() || []).map(t => ({ topic: String(t.topic), pl: String(t.pl || ''), hints: Array.isArray(t.hints) ? t.hints.map(String) : [] })); ex.t = pick(own.length ? own : TOPICS, 1)[0]; ex.topic = ex.t.topic; }
     if (ex.level === 2 || ex.level === 4) { ex.qs = pick(QS, QS.length); const first = `Hi ${P.name || 'there'}! ` + (ex.level === 2 ? ex.qs[0] : 'How are you today?'); ex.log.push(['ai', first]); }
@@ -162,7 +181,7 @@ export function mountSpeak(root, ctx) {
   }
   function showL1() {
     const s = ex.items[ex.step]; setProg('Zdanie ' + (ex.step + 1) + ' z ' + ex.items.length);
-    $('#ms-stage').innerHTML = `<p class="small mute">Posłuchaj, a potem powiedz to samo na głos.</p><p class="ms-big">${esc(s)}</p><div class="ms-btns">${canTalk ? `<button data-s="say" data-v="${esc(s)}">Posłuchaj</button><button class="ghost" data-s="slow" data-v="${esc(s)}">Wolniej</button>` : ''}</div><div id="ms-res"></div>`;
+    $('#ms-stage').innerHTML = `<p class="small mute">Posłuchaj, a potem powiedz to samo na głos.</p><p class="ms-big">${esc(s)}</p><div class="ms-btns">${canTalk ? `<button data-s="say" data-v="${esc(s)}">Posłuchaj</button><button class="ghost" data-s="slow" data-v="${esc(s)}">Wolniej</button>` : ''}</div><div id="ms-res"></div>${packBox()}`;
   }
   function handleL1(text) {
     const target = toks(ex.items[ex.step]), got = new Set(toks(text)), hit = target.filter(w => got.has(w)).length / Math.max(1, target.length);
@@ -171,13 +190,15 @@ export function mountSpeak(root, ctx) {
   }
   function showL3() {
     const t = ex.t;
-    $('#ms-stage').innerHTML = `<p class="small mute">Mów przez około 30 sekund. Możesz zacząć od: „I'd like to talk about…”</p><p class="ms-big">${esc(t.topic)}</p><p class="mute">${esc(t.pl)}</p><div class="ms-btns">${t.hints.map(h => `<span class="ms-hint">${esc(h)}</span>`).join('')}</div><div class="ms-timer"><span id="ms-secs">0 s</span><div class="track"><div class="fill" id="ms-fill"></div></div></div>`;
+    $('#ms-stage').innerHTML = `<p class="small mute">Mów przez około 30 sekund. Możesz zacząć od: „I'd like to talk about…”</p><p class="ms-big">${esc(t.topic)}</p><p class="mute">${esc(t.pl)}</p><div class="ms-btns">${t.hints.map(h => `<span class="ms-hint">${esc(h)}</span>`).join('')}</div><div class="ms-timer"><span id="ms-secs">0 s</span><div class="track"><div class="fill" id="ms-fill"></div></div></div>${ex.pack ? `<p class="small" style="margin:12px 0 0">Wskazówka: ${esc(ex.pack.hint)}</p>` : ''}`;
   }
   function showChat() {
-    $('#ms-stage').innerHTML = ex.level === 2 ? '<p class="small mute">Odpowiadaj krótko, jednym zdaniem. Nie ma złych odpowiedzi.</p><p class="ms-big">5 pytań, 5 zdań</p>' : '<p class="small mute">Rozmawiaj spokojnie. Zakończ, kiedy chcesz.</p><p class="ms-big">Rozmowa z życzliwym rozmówcą</p>';
+    const pk = ex.pack;
+    $('#ms-stage').innerHTML = pk ? `<p class="small mute">${ex.level === 2 ? 'Odpowiadaj krótko, jednym zdaniem. Nie ma złych odpowiedzi.' : 'Rozmawiaj spokojnie. Zakończ, kiedy chcesz.'}</p><p class="ms-big">${esc(pk.pl)}</p>${pk.role ? `<p class="mute">Rozmówca gra: ${esc(pk.role)}</p>` : ''}${packBox()}` : ex.level === 2 ? '<p class="small mute">Odpowiadaj krótko, jednym zdaniem. Nie ma złych odpowiedzi.</p><p class="ms-big">5 pytań, 5 zdań</p>' : '<p class="small mute">Rozmawiaj spokojnie. Zakończ, kiedy chcesz.</p><p class="ms-big">Rozmowa z życzliwym rozmówcą</p>';
     for (const [who, t] of ex.log) addMsg(who, t, who === 'ai');
     setProg(ex.level === 2 ? `Odpowiedzi: ${ex.answers} z 5` : ex.answers ? 'Twoje wypowiedzi: ' + ex.answers : '');
   }
+  function packBox() { const pk = ex.pack; if (!pk) return ''; return `<div class="ms-btns" style="margin-top:12px">${(pk.words || []).map(w => `<span class="ms-hint">${esc(w)}</span>`).join('')}</div><p class="small" style="margin:10px 0 0">Wskazówka: ${esc(pk.hint)}</p>`; }
   function aiSay(t) { ex.log.push(['ai', t]); addMsg('ai', t, true); speakIfOn(t); }
 
   function send() {
@@ -194,7 +215,7 @@ export function mountSpeak(root, ctx) {
       return aiSay(pick(REACT, 1)[0] + ' ' + ex.qs[ex.answers % ex.qs.length]);
     }
     setProg('Twoje wypowiedzi: ' + ex.answers);
-    aiSay(pick(REACT, 1)[0] + ' ' + ex.qs[(ex.answers - 1) % ex.qs.length]);
+    aiSay(ex.pack ? ex.qs[(ex.answers - 1) % ex.qs.length] : pick(REACT, 1)[0] + ' ' + ex.qs[(ex.answers - 1) % ex.qs.length]);
     if (ex.answers === 6) addMsg('sys', 'Świetnie Ci idzie! Możesz rozmawiać dalej albo zakończyć ćwiczenie.');
   }
   function finish() { stopMic(); clearInterval(tick); if (canTalk) speechSynthesis.cancel(); view = 'sum'; draw(); }
@@ -238,6 +259,7 @@ export function mountSpeak(root, ctx) {
   const onClick = async e => {
     const b = e.target.closest('[data-s]'); if (!b || !root.contains(b)) return; const a = b.dataset.s, v = b.dataset.v;
     if (a === 'open') openEx(+v);
+    else if (a === 'pack') { const [pi, ii] = v.split(':').map(Number), it = packs[pi]?.items[ii]; if (it) openEx(it.level, it); }
     else if (a === 'edit') { view = 'onb'; draw(); }
     else if (a === 'home' || a === 'quit') { stopMic(); clearInterval(tick); if (canTalk) speechSynthesis.cancel(); ex = null; view = 'home'; draw(); }
     else if (a === 'begin') begin();

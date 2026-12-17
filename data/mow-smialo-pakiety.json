@@ -1,0 +1,25 @@
+{
+  "packs": [
+    {
+      "id": "2026-12",
+      "title": "Pakiet grudniowy: zima i święta",
+      "sub": "12 tematów na zimę, święta i koniec roku. Wybierz dowolny, na każdym poziomie.",
+      "from": "2026-12-01",
+      "to": "2027-01-31",
+      "items": [
+        {"level": 1, "pl": "Zimowy poranek", "title": "Winter morning", "sentences": ["It's really cold today.", "I need a hot coffee.", "Don't forget your scarf and gloves.", "It's snowing outside.", "I'm going to stay in tonight."], "words": ["cold", "scarf", "gloves", "snow"], "hint": "Mów spokojnie, liczy się rytm, a nie idealna wymowa."},
+        {"level": 1, "pl": "Świąteczne życzenia", "title": "Holiday wishes", "sentences": ["Merry Christmas!", "Happy holidays!", "Happy New Year!", "Thanks, you too!", "Have a great holiday season!"], "words": ["wish", "holidays", "celebrate"], "hint": "W USA „Happy holidays” to bezpieczne życzenia, gdy nie wiesz, co ktoś świętuje."},
+        {"level": 1, "pl": "Kupujemy prezent", "title": "Buying a gift", "sentences": ["I'm looking for a gift for my sister.", "How much is this?", "Is it on sale?", "Can you gift wrap it, please?", "Can I get a gift receipt, please?"], "words": ["gift", "gift receipt", "gift wrap", "on sale"], "hint": "„Please” na końcu zdania od razu brzmi uprzejmie."},
+        {"level": 2, "pl": "Moje święta", "title": "My holidays", "questions": ["What do you eat on Christmas Eve?", "Do you decorate a Christmas tree?", "Who do you spend the holidays with?", "What's your favorite holiday song?", "Do you like winter?"], "words": ["Christmas Eve", "dumplings", "carp", "decorate the tree"], "hint": "Wystarczy jedno proste zdanie, np. „We eat pierogi and fish.”"},
+        {"level": 2, "pl": "Postanowienie noworoczne", "title": "New Year's resolutions", "questions": ["Do you make New Year's resolutions?", "What's one thing you want to do in 2027?", "Do you want to learn something new?", "What do you want to do more often?", "What do you want to do less often?"], "words": ["resolution", "goal", "try", "start"], "hint": "Zacznij od „I want to…” albo „I'm going to…”."},
+        {"level": 2, "pl": "Zima na wesoło", "title": "Winter fun", "questions": ["Do you like snow?", "Do you like skiing or ice skating?", "What do you do on a snowy day?", "What do you drink when it's cold?", "Do you prefer winter or summer?"], "words": ["skiing", "ice skating", "sledding", "stay in"], "hint": "„I like to stay in” to też świetna odpowiedź."},
+        {"level": 3, "pl": "Wigilia po polsku", "title": "Christmas Eve in Poland", "topic": "Tell a friend from the US about Christmas Eve in Poland", "words": ["tradition", "Christmas wafer", "twelve dishes", "extra seat"], "hint": "Trzymaj się planu: kiedy, co jecie, co robicie."},
+        {"level": 3, "pl": "Najlepszy prezent", "title": "The best gift", "topic": "The best gift you ever got", "words": ["The best gift I ever got was…", "surprise", "special", "remember"], "hint": "Zacznij od „The best gift I ever got was…”."},
+        {"level": 3, "pl": "Mój rok 2026", "title": "My 2026", "topic": "One good thing that happened to you this year", "words": ["highlight", "proud", "learn", "moment"], "hint": "Jedna dobra rzecz wystarczy, nie musisz podsumowywać całego roku."},
+        {"level": 4, "pl": "Small talk na firmowej imprezie", "title": "Office holiday party", "role": "koleżankę z pracy", "first": "Hey! Having fun? Any plans for the holidays?", "follow": ["Oh, nice! Are you going anywhere?", "That sounds great. Do you like the holidays?", "What's your favorite thing to eat this time of year?", "Do you have any plans for New Year's?", "It was so nice talking to you! Happy holidays!"], "words": ["How's it going?", "take some time off", "visit family"], "hint": "„And you?” ratuje każdą rozmowę."},
+        {"level": 4, "pl": "Zwrot prezentu w sklepie", "title": "Returning a gift", "role": "kasjera w amerykańskim sklepie", "first": "Hi there! How can I help you today?", "follow": ["Sure! What's the problem with it?", "No problem. Do you have the receipt?", "Would you like a refund or an exchange?", "Great. What size do you need?", "All set! Anything else I can help you with?"], "words": ["return", "exchange", "refund", "wrong size"], "hint": "Zacznij od „I'd like to return this, please.”"},
+        {"level": 4, "pl": "Plany na Sylwestra", "title": "New Year's Eve plans", "role": "znajomego z USA na wideorozmowie", "first": "So, what are you doing for New Year's Eve?", "follow": ["Oh, cool! Who are you spending it with?", "Nice! Do you usually stay up until midnight?", "Do you like fireworks?", "Do you have a New Year's resolution?", "Sounds great! Happy New Year!"], "words": ["New Year's Eve", "countdown", "fireworks", "midnight"], "hint": "„Nothing special, just staying home” to w pełni dobra odpowiedź."}
+      ]
+    }
+  ]
+}

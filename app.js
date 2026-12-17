@@ -1,5 +1,5 @@
 import { firebaseConfig } from './config.js';
-import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js';
+import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js?v=20261217g';
 import { mountPhrasal } from './phrasal.js?v=20261217f';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
