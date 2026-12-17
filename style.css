@@ -207,3 +207,8 @@ nav{overflow-x:auto;scrollbar-width:none}nav button{white-space:nowrap;flex:0 0 
 .pv-match button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 @media(max-width:600px){.pv-ex{flex-direction:column;align-items:flex-start}.pv-match button{font-size:15px;padding:8px 10px}}
 .pv-gap input{width:6.5em}
+.ms-pack{margin-bottom:28px}
+.ms-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.ms-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);color:var(--ink);padding:16px 18px;border-radius:16px;font-weight:400}
+.ms-tile strong{font-family:Sora,sans-serif;font-size:18px;line-height:1.2}
+.ms-tile:hover{outline:2px solid var(--brand)}
