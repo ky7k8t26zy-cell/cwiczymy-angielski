@@ -321,27 +321,63 @@ const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeou
 async function pdfToSet(file) {
   const el = document.getElementById('pdfs'), inp = document.getElementById('pdf'); if (!file || pdfBusy) return;
   if (file.size > 15 * 1024 * 1024) { el.textContent = 'Ten plik jest większy niż 15 MB. Spróbuj mniejszego albo podziel go na części.'; return; }
-  pdfBusy = true; inp.disabled = true; el.textContent = 'Czytam PDF i przygotowuję ćwiczenia… to zwykle trwa do minuty.';
+  pdfBusy = true; inp.disabled = true; el.textContent = 'Czytam PDF…';
   try {
     const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = no; fr.readAsDataURL(file); });
     aiInst = aiInst || getAI(fb, { backend: new GoogleAIBackend() });
     let res = null, lastErr = null;
     for (const m of AI_MODELS) {
-      try { const model = getGenerativeModel(aiInst, { model: m, generationConfig: { responseMimeType: 'application/json' } }); res = await withTimeout(model.generateContent([CLAUDE_PROMPT.replace('Zwróć WYŁĄCZNIE', 'Materiał jest w załączonym pliku PDF. Zwróć WYŁĄCZNIE'), { inlineData: { data, mimeType: 'application/pdf' } }]), 120000); break; }
+      try { const model = getGenerativeModel(aiInst, { model: m, generationConfig: { responseMimeType: 'application/json' } }); res = await withTimeout(model.generateContent([CLAUDE_PROMPT.replace('Zwróć WYŁĄCZNIE', 'Materiał jest w załączonym pliku PDF. Zwróć WYŁĄCZNIE'), { inlineData: { data, mimeType: 'application/pdf' } }]), 45000); break; }
       catch (e) { lastErr = e; console.warn(m, e); if (!/not found|404|not supported/i.test(String(e?.message)) || /config not found/i.test(String(e?.message))) break; }
     }
-    if (!res) throw lastErr;
+    if (!res) { console.warn('AI niedostępne, czytam PDF lokalnie', lastErr); await localPdf(file, el); return; }
     const txt = res.response.text(), a = txt.indexOf('{'), b = txt.lastIndexOf('}');
     fillForm(JSON.parse(txt.slice(a, b + 1)));
     el.textContent = 'Gotowe! Sprawdź pola poniżej, popraw, co trzeba, i kliknij „Zapisz zestaw”.';
     document.querySelector('#ed [name=words]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (e) {
-    console.warn(e); const m = String(e?.message || e);
+    console.warn(e);
+    try { await localPdf(file, el); return; } catch (e2) { console.warn(e2); }
+    const m = String(e?.message || e);
     el.textContent = /api-not-enabled|not been used|disabled|SERVICE_DISABLED|PERMISSION_DENIED|403|config not found|FAILED_PRECONDITION/i.test(m) ? 'Automatyczne czytanie PDF nie jest jeszcze włączone w Firebase (AI Logic). Na razie możesz użyć sposobu „Przygotuj zestaw w Claude” poniżej.'
       : m === 'timeout' ? 'Przygotowanie trwa za długo, więc przerwałam. Spróbuj ponownie za chwilę albo użyj sposobu z Claude poniżej.'
       : /quota|429|RESOURCE_EXHAUSTED/i.test(m) ? 'Na dziś wykorzystano darmowy limit. Spróbuj za kilka minut albo użyj sposobu z Claude poniżej.'
       : 'Nie udało się przygotować ćwiczeń z tego pliku. Spróbuj ponownie albo użyj sposobu z Claude poniżej.';
   } finally { pdfBusy = false; if (inp) { inp.disabled = false; inp.value = ''; } }
+}
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+async function pdfLib() { if (window.pdfjsLib) return window.pdfjsLib; const b = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/'; await loadScript(b + 'pdf.min.js'); window.pdfjsLib.GlobalWorkerOptions.workerSrc = b + 'pdf.worker.min.js'; return window.pdfjsLib; }
+async function localPdf(file, el) {
+  el.textContent = 'Czytam PDF…';
+  const lib = await pdfLib(), pdf = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+  const lines = [];
+  for (let p = 1; p <= Math.min(pdf.numPages, 60); p++) {
+    el.textContent = `Czytam stronę ${p} z ${pdf.numPages}…`;
+    const items = (await (await pdf.getPage(p)).getTextContent()).items; let cur = '', y = null;
+    for (const it of items) { const iy = Math.round(it.transform[5]); if (y !== null && Math.abs(iy - y) > 3) { lines.push(cur); cur = ''; } cur += (cur && !cur.endsWith(' ') && !it.str.startsWith(' ') ? ' ' : '') + it.str; y = iy; if (it.hasEOL) { lines.push(cur); cur = ''; y = null; } }
+    if (cur) lines.push(cur); lines.push('');
+  }
+  const W = [], G = [], T = [], Q = [], X = [];
+  for (let l of lines) {
+    l = l.replace(/\s+/g, ' ').trim(); if (!l) { if (X.length && X[X.length - 1] !== '') X.push(''); continue; }
+    const s = l.replace(/^(\d+[.)]|[-•●▪*])\s*/, '');
+    let m;
+    if (/\[[^\]]+\]/.test(s)) G.push(s);
+    else if (s.split('|').length >= 3) Q.push(s);
+    else if ((m = s.match(/^(.{2,120}?)\s*=\s*(.{2,})$/))) T.push(m[1].trim() + ' = ' + m[2].trim());
+    else if ((m = s.match(/^(.{1,60}?)\s+[-–—:]\s+(.{1,80})$/)) && m[1].split(' ').length <= 6) W.push(m[1].trim() + ' - ' + m[2].trim().replace(/\s+[-–—]\s+/, ' - '));
+    else X.push(l);
+  }
+  const f = document.getElementById('ed'); if (!f) return;
+  const put = (n, v) => { if (!v) return; const e = f.elements[n]; e.value = e.value.trim() ? e.value.trim() + '\n' + v : v; };
+  if (!f.elements.title.value.trim()) f.elements.title.value = file.name.replace(/\.pdf$/i, '');
+  put('words', W.join('\n')); put('gaps', G.join('\n')); put('translate', T.join('\n')); put('quiz', Q.join('\n'));
+  const txt = X.join('\n').replace(/\n{3,}/g, '\n\n').trim(); if (txt) put('text', txt);
+  preview();
+  if (!W.length && !G.length && !T.length && !Q.length && !txt) { el.textContent = 'Nie znalazłam tekstu w tym PDF-ie (to może być skan). Wpisz materiał ręcznie poniżej.'; return; }
+  const parts = []; if (W.length) parts.push(W.length + ' słówek'); if (G.length) parts.push(G.length + ' zdań z lukami'); if (T.length) parts.push(T.length + ' zdań do tłumaczenia'); if (Q.length) parts.push(Q.length + ' pytań'); if (txt) parts.push('tekst do czytania');
+  el.textContent = 'Wczytano z PDF-a: ' + parts.join(', ') + '. Sprawdź pola poniżej i kliknij „Zapisz zestaw”.';
+  document.querySelector('#ed [name=words]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function fillFromPaste() {
   const st2 = document.getElementById('ais'), raw = document.getElementById('aijson').value, a = raw.indexOf('{'), b = raw.lastIndexOf('}');
