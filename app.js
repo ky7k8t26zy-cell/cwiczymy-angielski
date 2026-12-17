@@ -2,15 +2,12 @@ import { firebaseConfig } from './config.js';
 import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
 import { getFirestore, collection, doc, onSnapshot, setDoc, getDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const fb = initializeApp(firebaseConfig);
 const auth = getAuth(fb);
 const db = getFirestore(fb);
 const google = new GoogleAuthProvider();
-let aiInst = null;
-const AI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-hydrogen'];
 
 const app = document.getElementById('app'), nav = document.getElementById('nav'), statsEl = document.getElementById('stats'), foot = document.getElementById('foot'), toastEl = document.getElementById('toast');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -263,14 +260,11 @@ Przygotuj 8–20 słówek, 5–10 zdań z lukami, 5–8 zdań do tłumaczenia i 
 function renderEditor() {
   const s = edit;
   app.innerHTML = `<button class="back" data-a="cancel">← Wróć do panelu</button><h2 class="h">${s.id ? 'Edytuj zestaw' : 'Nowy zestaw'}</h2>
-  <div class="help" style="margin-bottom:16px;border:2px solid var(--brand)"><strong style="font-size:18px">Wgraj PDF, a ćwiczenia przygotują się same</strong>
-  <p style="margin:4px 0 10px">Wybierz plik PDF z lekcji (do 15 MB). Słówka, luki, tłumaczenia, quiz i tekst trafią do pól poniżej. Przed zapisaniem możesz je sprawdzić i poprawić.</p>
-  <label style="font-weight:700">Plik PDF<input type="file" id="pdf" accept="application/pdf,.pdf"></label><p id="pdfs" style="margin:10px 0 0;font-weight:700"></p></div>
-  <details class="help" style="margin-bottom:22px"><summary style="cursor:pointer;font-weight:700">Inny sposób: przygotuj zestaw w Claude</summary>
+  <div class="help" style="margin-bottom:22px;border:2px solid var(--brand)"><strong style="font-size:18px">Przygotuj zestaw z PDF-a w Claude</strong>
   <ol style="margin:8px 0 12px;padding-left:22px"><li>Kliknij „Kopiuj polecenie”.</li><li>Otwórz <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a>, załącz swój PDF, wklej polecenie i wyślij.</li><li>Skopiuj odpowiedź Claude, wklej ją w pole poniżej i kliknij „Wypełnij pola”.</li></ol>
   <div class="row" style="margin:0 0 10px"><button type="button" class="ghost" data-a="copyPrompt">Kopiuj polecenie</button></div>
   <textarea id="aijson" rows="3" placeholder="Tu wklej odpowiedź od Claude (zaczyna się od { )"></textarea>
-  <div class="row" style="margin-top:10px"><button type="button" data-a="fill">Wypełnij pola</button></div><p id="ais" style="margin:10px 0 0;font-weight:700"></p></details>
+  <div class="row" style="margin-top:10px"><button type="button" data-a="fill">Wypełnij pola</button></div><p id="ais" style="margin:10px 0 0;font-weight:700"></p></div>
   <form id="ed"><label>Tytuł<input name="title" required value="${esc(s.title || '')}" placeholder="np. Present Perfect – lekcja 5"></label>
   <div class="two"><label>Poziom<select name="level"><option value="">–</option>${LEVELS.map(l => `<option ${s.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label>Temat lub krótki opis<input name="topic" value="${esc(s.topic || '')}" placeholder="np. Słownictwo: podróże"></label></div>
   <label>Słówka i zwroty<small>Jedna linia = jedno słówko: <b>angielski - polski - przykładowe zdanie</b> (zdanie opcjonalne). Kilka poprawnych wersji oddziel ukośnikiem /.</small><textarea name="words" rows="8" placeholder="suitcase - walizka - I packed my suitcase last night.&#10;to get on - wsiadać - We got on the train at 7.">${esc(s.words || '')}</textarea></label>
@@ -315,33 +309,6 @@ function fillForm(r) {
   put('quiz', arr(r.quiz).filter(q => q && q.q && Array.isArray(q.options) && q.options.length > 1).map(q => [cl(q.q).replace(/\|/g, '/'), ...q.options.map((o, i) => (i === +q.correct ? '*' : '') + cl(o).replace(/\|/g, '/'))].join(' | ')).join('\n'));
   if (r.text && !f.elements.text.value.trim()) f.elements.text.value = String(r.text).trim();
   preview();
-}
-let pdfBusy = false;
-const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
-async function pdfToSet(file) {
-  const el = document.getElementById('pdfs'), inp = document.getElementById('pdf'); if (!file || pdfBusy) return;
-  if (file.size > 15 * 1024 * 1024) { el.textContent = 'Ten plik jest większy niż 15 MB. Spróbuj mniejszego albo podziel go na części.'; return; }
-  pdfBusy = true; inp.disabled = true; el.textContent = 'Czytam PDF i przygotowuję ćwiczenia… to zwykle trwa do minuty.';
-  try {
-    const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = no; fr.readAsDataURL(file); });
-    aiInst = aiInst || getAI(fb, { backend: new GoogleAIBackend() });
-    let res = null, lastErr = null;
-    for (const m of AI_MODELS) {
-      try { const model = getGenerativeModel(aiInst, { model: m, generationConfig: { responseMimeType: 'application/json' } }); res = await withTimeout(model.generateContent([CLAUDE_PROMPT.replace('Zwróć WYŁĄCZNIE', 'Materiał jest w załączonym pliku PDF. Zwróć WYŁĄCZNIE'), { inlineData: { data, mimeType: 'application/pdf' } }]), 120000); break; }
-      catch (e) { lastErr = e; console.warn(m, e); if (!/not found|404|not supported/i.test(String(e?.message)) || /config not found/i.test(String(e?.message))) break; }
-    }
-    if (!res) throw lastErr;
-    const txt = res.response.text(), a = txt.indexOf('{'), b = txt.lastIndexOf('}');
-    fillForm(JSON.parse(txt.slice(a, b + 1)));
-    el.textContent = 'Gotowe! Sprawdź pola poniżej, popraw, co trzeba, i kliknij „Zapisz zestaw”.';
-    document.querySelector('#ed [name=words]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } catch (e) {
-    console.warn(e); const m = String(e?.message || e);
-    el.textContent = /api-not-enabled|not been used|disabled|SERVICE_DISABLED|PERMISSION_DENIED|403|config not found|FAILED_PRECONDITION/i.test(m) ? 'Automatyczne czytanie PDF nie jest jeszcze włączone w Firebase (AI Logic). Na razie możesz użyć sposobu „Przygotuj zestaw w Claude” poniżej.'
-      : m === 'timeout' ? 'Przygotowanie trwa za długo, więc przerwałam. Spróbuj ponownie za chwilę albo użyj sposobu z Claude poniżej.'
-      : /quota|429|RESOURCE_EXHAUSTED/i.test(m) ? 'Na dziś wykorzystano darmowy limit. Spróbuj za kilka minut albo użyj sposobu z Claude poniżej.'
-      : 'Nie udało się przygotować ćwiczeń z tego pliku. Spróbuj ponownie albo użyj sposobu z Claude poniżej.';
-  } finally { pdfBusy = false; if (inp) { inp.disabled = false; inp.value = ''; } }
 }
 function fillFromPaste() {
   const st2 = document.getElementById('ais'), raw = document.getElementById('aijson').value, a = raw.indexOf('{'), b = raw.lastIndexOf('}');
@@ -427,7 +394,7 @@ foot.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if
   if (a === 'teach') becomeTeacher();
 });
 app.addEventListener('input', e => { if (e.target.closest('#ed')) preview(); });
-app.addEventListener('change', e => { if (e.target.id === 'pdf') pdfToSet(e.target.files[0]); if (e.target.id === 'imp' && e.target.files[0]) importSets(e.target.files[0]); });
+app.addEventListener('change', e => { if (e.target.id === 'imp' && e.target.files[0]) importSets(e.target.files[0]); });
 app.addEventListener('submit', async e => {
   e.preventDefault();
   const id = e.target.id;
