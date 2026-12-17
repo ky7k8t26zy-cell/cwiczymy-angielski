@@ -212,3 +212,14 @@ nav{overflow-x:auto;scrollbar-width:none}nav button{white-space:nowrap;flex:0 0 
 .ms-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);color:var(--ink);padding:16px 18px;border-radius:16px;font-weight:400}
 .ms-tile strong{font-family:Sora,sans-serif;font-size:18px;line-height:1.2}
 .ms-tile:hover{outline:2px solid var(--brand)}
+
+.pv-live{background:var(--card);border:2px dashed var(--brand);border-radius:20px;padding:clamp(16px,3vw,24px);margin-top:24px}
+.pv-live-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pv-live-head h3{font-size:20px}
+.pv-live p{margin:8px 0 0}
+.pv-live-list{display:grid;gap:10px;margin-top:14px}
+.pv-live-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.pv-live-item>div{display:grid;gap:2px}
+.pv-live-item.on{border-color:var(--ok);background:var(--okbg)}
+.pv-by{color:var(--ok);font-weight:800}
+.pv-chips button.pv-used{background:var(--okbg);color:var(--ok);outline:2px solid var(--ok)}

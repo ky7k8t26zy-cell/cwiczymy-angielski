@@ -1,6 +1,6 @@
 import { firebaseConfig } from './config.js';
 import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js?v=20261217h';
-import { mountPhrasal } from './phrasal.js?v=20261217f';
+import { mountPhrasal, toggleUse, liveDone } from './phrasal.js?v=20261218a';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
@@ -31,7 +31,7 @@ let me = null, isGoogle = false, ownerUid = null, owner = false, pendingName = '
 let sets = [], setsReady = false, results = [], lvlFilter = '', loadErr = '';
 let prog = { name: '', sets: {}, days: [] }, progReady = false;
 let tab = 'home', cur = null, act = null, st = null, edit = null, delAsk = null, busy = false;
-let unsubs = [], speakOff = null, pvOff = null, learners = [], speakTopics = [];
+let unsubs = [], speakOff = null, pvOff = null, myCh = null, challenges = [], learners = [], speakTopics = [];
 const isFuture = d => /^\d{4}-\d\d-\d\d$/.test(d || '') && d > today();
 const shown = s => s.visible !== false && !isFuture(s.from);
 const plDate = d => { const [y, m, dd] = String(d).split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); };
@@ -119,7 +119,7 @@ function render() {
   if (tab !== 'speak' || !me) { if (speakOff) { speakOff(); speakOff = null; } }
   if (tab !== 'pv' || !me) leavePv();
   if (!me) return renderLogin();
-  if (tab === 'pv') { if (!pvOff) pvOff = mountPhrasal(app, { record, prog: () => prog, toast, say: canSay ? speak : null }); return; }
+  if (tab === 'pv') { if (!pvOff) pvOff = mountPhrasal(app, { record, prog: () => prog, toast, say: canSay ? speak : null, ch: () => myCh, saveCh: (k, entry) => setDoc(doc(db, 'challenges', me.uid), { name: prog.name || '', m: { [k]: entry }, updated: Date.now() }, { merge: true }) }); return; }
   if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast, topics: () => speakTopics.filter(t => !isFuture(t.from) && t.topic) }); return; }
   if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
 function safeRender() { if (!me || tab === 'home' || (tab === 'teacher' && !edit) || (tab === 'set' && !act)) render(); }
@@ -233,6 +233,7 @@ function renderTeacher() {
   <section><h2 class="h">Postępy kursantów</h2>${rs.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Ostatnio</th><th>Seria</th><th>Ukończone</th><th>Średni wynik</th><th></th></tr></thead><tbody>${rs.map(r => { const a = avgOf(r), l = lastOf(r); return `<tr><td><strong>${esc(r.name || 'Bez imienia')}</strong>${r.id === me.uid ? ' <span class="small mute">(Ty)</span>' : ''}</td><td>${l ? esc(new Date(l).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })) : '–'}</td><td>${streakOf(r.days)} dni</td><td>${doneOf(r)}</td><td>${a == null ? '–' : a + '%'}</td><td>${r.id === me.uid ? '' : `<button class="small ghost" data-a="rmres" data-v="${esc(r.id)}">${delAsk === 'r:' + r.id ? 'Na pewno?' : 'Usuń'}</button>`}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Gdy kursanci zaczną ćwiczyć, zobaczysz tu ich wyniki.</p>'}</section>
   ${topicsSection()}
   ${speakSection()}
+  ${challengeSection()}
   <section class="help"><strong>Jak dać dostęp kursantom?</strong> Wyślij im po prostu adres tej strony: <code>${esc(location.origin + location.pathname)}</code>. Na telefonie mogą wybrać w przeglądarce „Dodaj do ekranu głównego”, a wtedy będą mieć ikonkę jak w aplikacji.</section>
   <section class="help"><strong>Kopia zapasowa</strong><p style="margin:4px 0 10px">Pobierz wszystkie zestawy do pliku albo wczytaj je z wcześniej pobranej kopii.</p><div class="row" style="margin:0"><button class="ghost small" data-a="export">Pobierz kopię materiałów</button><label class="small" style="align-self:center;font-weight:700;cursor:pointer;color:var(--link)">Wczytaj kopię<input type="file" id="imp" accept="application/json,.json" style="display:none"></label></div></section></div>`;
 }
@@ -248,6 +249,11 @@ function topicsSection() {
   <div class="row" style="margin:0"><button>${tEdit ? 'Zapisz zmiany' : 'Dodaj temat'}</button>${tEdit ? '<button type="button" class="ghost" data-a="tCancel">Anuluj</button>' : ''}</div></form></section>`;
 }
 let tEdit = null;
+function challengeSection() {
+  const rows = challenges.flatMap(c => Object.entries(c.m || {}).filter(([, e]) => e?.drawn?.length).map(([k, e]) => ({ c, k, e }))).sort((a, b) => (b.e.ts || 0) - (a.e.ts || 0));
+  return `<section><h2 class="h">Mission Phrasal Verbs: wyzwania na żywo</h2><p class="mute" style="margin-top:-8px">Kursant losuje 3 phrasale z misji i ma ich użyć na zajęciach. Kliknij phrasal, gdy usłyszysz go w rozmowie (kliknij jeszcze raz, żeby cofnąć). Kursant też może odhaczać sam.</p>
+  ${rows.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Misja</th><th>Phrasale do użycia</th><th>Zaliczone</th></tr></thead><tbody>${rows.map(({ c, k, e }) => `<tr><td><strong>${esc(c.name || 'Bez imienia')}</strong></td><td>${esc(k.replace('pv-', 'Misja '))}</td><td><div class="pv-chips">${e.drawn.map(p => { const u = (e.used || []).find(x => x.p === p); return `<button class="small ${u ? 'pv-used' : ''}" data-a="chT" data-v="${esc(c.id + '|' + k + '|' + p)}" title="${u ? (u.by === 'teacher' ? 'Odhaczone przez Ciebie' : 'Odhaczone przez kursanta') : 'Kliknij, gdy kursant użyje'}">${u ? '✓ ' : ''}${esc(p)}${u ? (u.by === 'teacher' ? ' (L)' : ' (K)') : ''}</button>`; }).join('')}</div>${liveDone(e) ? '<span class="small score">Wyzwanie zaliczone</span>' : ''}</td><td>${e.done || 0}</td></tr>`).join('')}</tbody></table><p class="small mute">K = odhaczył kursant, L = odhaczyła lektorka.</p>` : '<p class="mute">Gdy kursanci przyjmą wyzwanie w Mission Phrasal Verbs, zobaczysz je tutaj.</p>'}</section>`;
+}
 function speakSection() {
   const ls = learners.filter(l => l.stats?.n).sort((a, b) => (b.stats.last || 0) - (a.stats.last || 0));
   const mins = ms => ms >= 60000 ? Math.round(ms / 60000) + ' min' : Math.round(ms / 1000) + ' s';
@@ -438,6 +444,7 @@ async function becomeTeacher() {
 }
 function startTeacher() {
   if (startTeacher.on) return; startTeacher.on = true;
+  unsubs.push(onSnapshot(collection(db, 'challenges'), snap => { challenges = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit) render(); }, e => console.warn(e)));
   unsubs.push(onSnapshot(collection(db, 'results'), snap => { results = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit) render(); }, e => console.warn(e)));
   unsubs.push(onSnapshot(collection(db, 'users'), snap => { learners = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit) render(); }, e => console.warn(e)));
 }
@@ -451,6 +458,7 @@ onAuthStateChanged(auth, async u => {
   const timer = setTimeout(() => { if (!setsReady) { loadErr = 'Nie udało się wczytać materiałów. Odśwież stronę.'; safeRender(); } }, 12000);
   unsubs.push(onSnapshot(collection(db, 'speakTopics'), snap => { speakTopics = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit && !document.activeElement?.closest?.('#tp')) render(); }, e => console.warn(e)));
   unsubs.push(onSnapshot(collection(db, 'sets'), snap => { clearTimeout(timer); sets = snap.docs.map(d => ({ ...d.data(), id: d.id })); setsReady = true; loadErr = ''; if (tab === 'set' && act && !sets.some(x => x.id === cur)) act = null; safeRender(); }, e => { clearTimeout(timer); console.warn(e); loadErr = 'Nie udało się wczytać materiałów. Odśwież stronę.'; safeRender(); }));
+  myCh = null; unsubs.push(onSnapshot(doc(db, 'challenges', u.uid), snap => { myCh = snap.exists() ? snap.data() : null; pvOff?.refresh?.(); }, e => console.warn(e)));
   try { await loadProg(); } catch (e) { console.warn(e); }
   if (!prog.name) { prog.name = pendingName || (isGoogle ? (u.displayName || '').split(' ')[0] : '') || ''; if (prog.name) saveProg(); }
   pendingName = '';
@@ -516,6 +524,10 @@ app.addEventListener('click', async e => {
     document.getElementById('lr').innerHTML = `<div class="fb ${pct >= 70 ? 'ok' : 'bad'}">Wynik: ${ok} z ${st.qs.length} (${pct}%)</div><div class="row"><button data-a="act" data-v="listen">Posłuchaj jeszcze raz</button><button class="ghost" data-a="leave">Inne ćwiczenie</button></div>`;
   }
   else if (a === 'readDone') finish(100);
+  else if (a === 'chT') {
+    const [uid, k, ...rest] = v.split('|'), p = rest.join('|'), c = challenges.find(x => x.id === uid), e = c?.m?.[k]; if (!e) return;
+    try { await setDoc(doc(db, 'challenges', uid), { m: { [k]: toggleUse(e, p, 'teacher') }, updated: Date.now() }, { merge: true }); } catch (er) { console.warn(er); toast('Nie udało się zapisać. Sprawdź, czy wkleiłaś nowe zasady w Firebase.'); }
+  }
   else if (a === 'new') { tab = 'teacher'; edit = {}; act = null; render(); scrollTo(0, 0); }
   else if (a === 'sample') { try { await setDoc(doc(db, 'sets', 'sample-travel'), { ...SAMPLE, created: Date.now(), updated: Date.now() }); toast('Dodano przykładowy zestaw.'); } catch { toast('Nie udało się dodać zestawu.'); } }
   else if (a === 'edit') { const s = sets.find(x => x.id === v); if (s) { tab = 'teacher'; edit = { ...s }; act = null; render(); scrollTo(0, 0); } }

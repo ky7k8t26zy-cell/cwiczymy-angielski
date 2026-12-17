@@ -17,15 +17,32 @@ export const PV_ACTS = {
   match: ['Dopasuj znaczenia', 'Połącz phrasal z polskim znaczeniem']
 };
 const ACT_KEYS = Object.keys(PV_ACTS);
+const LIVE_N = 3;
+
+/* ---------- wyzwanie „Użyj na żywo” (wspólne dla kursanta i lektorki) ---------- */
+// Wpis misji w challenges/{uid}.m[pv-N]: { drawn: [phrasal], used: [{ p, by: 'self'|'teacher', ts }], live: [phrasal], done: liczba, ts }
+export function toggleUse(entry, phrasal, by) {
+  const e = { drawn: [], used: [], live: [], done: 0, ...entry };
+  const has = e.used.some(u => u.p === phrasal);
+  e.used = has ? e.used.filter(u => u.p !== phrasal) : [...e.used, { p: phrasal, by, ts: Date.now() }];
+  e.live = has ? e.live.filter(x => x !== phrasal) : [...new Set([...e.live, phrasal])];
+  if (!has && e.drawn.every(d => e.used.some(u => u.p === d))) e.done = (e.done || 0) + 1;
+  if (has && e.drawn.length && e.drawn.filter(d => d !== phrasal).every(d => e.used.some(u => u.p === d))) e.done = Math.max(0, (e.done || 0) - 1);
+  e.ts = Date.now();
+  return e;
+}
+export const liveDone = e => !!e?.drawn?.length && e.drawn.every(d => e.used?.some(u => u.p === d));
 let cache = null;
 
 export function mountPhrasal(root, ctx) {
-  const { record, prog, toast, say } = ctx;
+  const { record, prog, toast, say, ch, saveCh } = ctx;
   let data = cache, view = 'home', mi = null, act = null, st = null, alive = true;
 
   const mission = () => data.zestawy[mi];
   const key = m => 'pv-' + m.zestaw;
   const best = m => (prog().sets[key(m)] || { best: {} }).best;
+  const chOf = m => (ch?.()?.m || {})[key(m)] || null;
+  const unlocked = m => { const b = best(m); return b.learn != null && ['quiz', 'gaps', 'match'].some(a => b[a] != null); };
   const sayBtn = t => say ? `<button class="say" data-pv="say" data-v="${esc(t)}" aria-label="Posłuchaj">▶ posłuchaj</button>` : '';
 
   async function load() {
@@ -42,7 +59,7 @@ export function mountPhrasal(root, ctx) {
     const done = data.zestawy.reduce((n, m) => n + ACT_KEYS.filter(a => best(m)[a] != null).length, 0);
     root.innerHTML = `<div class="pv-hero"><p class="ms-kick">Mission Phrasal Verbs</p><h2>${all} phrasal verbs w ${data.zestawy.length} misjach</h2>
       <p>Każda misja to jedna sytuacja z życia. Najpierw poznajesz phrasale: co znaczą, jak mówi się nimi na co dzień i w mailach, skąd się wzięły i jak je zapamiętać. Potem sprawdzasz się w quizie, zdaniach z lukami i dopasowywaniu.</p>
-      <span class="bar"><i style="width:${Math.round(done / (data.zestawy.length * ACT_KEYS.length) * 100)}%"></i></span><span class="small mute">Ukończone ćwiczenia: ${done} z ${data.zestawy.length * ACT_KEYS.length}</span></div>
+      <span class="bar"><i style="width:${Math.round(done / (data.zestawy.length * ACT_KEYS.length) * 100)}%"></i></span><span class="small mute">Ukończone ćwiczenia: ${done} z ${data.zestawy.length * ACT_KEYS.length}${ch ? ` · Użyte na żywo: <b>${data.zestawy.reduce((n, m) => n + (chOf(m)?.live?.length || 0), 0)}</b> phrasali` : ''}</span></div>
       <div class="grid">${data.zestawy.map((m, i) => { const b = best(m), d = ACT_KEYS.filter(a => b[a] != null).length; return `<button class="set" data-pv="open" data-v="${i}"><span class="lvl">${esc(m.poziom)}</span><span class="small mute" style="font-weight:800">Misja ${m.zestaw}</span><strong>${esc(m.nazwa)}</strong><span class="mute">${esc(m.misja)}</span><span class="small mute">${m.phrasal_verbs.length} phrasal verbs</span><span class="bar"><i style="width:${Math.round(d / ACT_KEYS.length * 100)}%"></i></span><span class="small mute">Zrobione: ${d} z ${ACT_KEYS.length} ćwiczeń</span></button>`; }).join('')}</div>`;
   }
 
@@ -50,7 +67,28 @@ export function mountPhrasal(root, ctx) {
     const m = mission(), b = best(m);
     root.innerHTML = `<button class="back" data-pv="home">← Wszystkie misje</button><div class="top"><div><span class="lvl">${esc(m.poziom)}</span> <span class="small mute" style="font-weight:800">Misja ${m.zestaw}</span><h2>${esc(m.nazwa)}</h2><p class="mute" style="margin:6px 0 0">${esc(m.misja)}</p></div></div>
       <div class="acts">${ACT_KEYS.map(a => `<button class="act" data-pv="act" data-v="${a}"><strong>${PV_ACTS[a][0]}</strong><span class="mute small">${PV_ACTS[a][1]}</span>${b[a] != null ? `<span class="score">Najlepszy wynik: ${b[a]}%</span>` : '<span class="small mute">Jeszcze nie ćwiczone</span>'}</button>`).join('')}</div>
+      ${liveSection(m)}
       <h3 style="margin:28px 0 12px">Phrasale w tej misji</h3><div class="pv-chips">${m.phrasal_verbs.map((p, i) => `<button data-pv="peek" data-v="${i}">${esc(p.phrasal)}</button>`).join('')}</div>`;
+  }
+
+  function liveSection(m) {
+    if (!ch) return '';
+    const e = chOf(m), find = p => m.phrasal_verbs.find(x => x.phrasal === p);
+    let body;
+    if (!unlocked(m)) body = `<p>Odblokujesz je po „Poznaj” i co najmniej jednym ćwiczeniu z tej misji.</p>`;
+    else if (!e?.drawn?.length) body = `<p>Aplikacja wylosuje ${LIVE_N} phrasale z tej misji. Twoje zadanie: użyć ich w prawdziwej rozmowie na najbliższych zajęciach. Po zajęciach odhacz je tutaj (może to zrobić też lektorka).</p><div class="row"><button data-pv="chDraw">Przyjmij wyzwanie</button></div>`;
+    else {
+      const all = liveDone(e), left = m.phrasal_verbs.filter(p => !(e.live || []).includes(p.phrasal)).length;
+      body = `<p>${all ? '' : 'Użyj tych phrasali na najbliższych zajęciach. <b>Secret mission:</b> wpleć je tak naturalnie, żeby grupa nie zgadła, które to były!'}</p>
+        <div class="pv-live-list">${e.drawn.map(p => { const u = e.used?.find(x => x.p === p), d = find(p); return `<div class="pv-live-item ${u ? 'on' : ''}"><div><strong>${esc(p)}</strong><span class="mute small">${esc(d?.znaczenia?.[0]?.pl || '')}</span>${u ? `<span class="small pv-by">Użyte na żywo${u.by === 'teacher' ? ' · odhaczyła lektorka' : ''}</span>` : ''}</div><button class="${u ? 'ghost ' : ''}small" data-pv="chUse" data-v="${esc(p)}">${u ? 'Cofnij' : 'Użyłam/em ✓'}</button></div>`; }).join('')}</div>
+        ${all ? `<div class="fb ok">Wyzwanie zaliczone! Te phrasale są już naprawdę Twoje.</div><div class="row"><button data-pv="chDraw">${left ? 'Nowe wyzwanie' : 'Wszystkie użyte! Losuj od nowa'}</button></div>` : ''}`;
+    }
+    return `<section class="pv-live"><div class="pv-live-head"><h3>Wyzwanie: użyj na żywo</h3>${e?.done ? `<span class="lvl">Zaliczone: ${e.done}</span>` : ''}</div>${body}</section>`;
+  }
+
+  async function chSave(m, entry) {
+    try { await saveCh(key(m), entry); }
+    catch (er) { console.warn(er); toast?.('Nie udało się zapisać wyzwania. Sprawdź internet albo poproś lektorkę o aktualizację zasad w Firebase.'); }
   }
 
   function head(n, t) { return `<button class="back" data-pv="leave">← Wróć do misji</button><div class="prog"><span>${PV_ACTS[act][0]}</span><span>${t != null ? `${Math.min(n + 1, t)} / ${t}` : ''}</span></div>`; }
@@ -138,6 +176,13 @@ export function mountPhrasal(root, ctx) {
     else if (a === 'pick') { if (st.pick != null) return; st.pick = +v; const q = st.qs[st.i]; if (st.pick === q.ans) st.ok++; else st.miss.push(q.p.phrasal); draw(); }
     else if (a === 'gskip') { const g = st.qs[st.i]; st.miss.push(g.p.phrasal); st.res = { ok: false, oks: parts(g.odpowiedz).map(() => false), vals: [...root.querySelectorAll('#pv-gf input')].map(i => i.value) }; draw(); }
     else if (a === 'next') { st.i++; st.pick = null; st.res = null; if (st.i >= st.qs.length) finish(Math.round(st.ok / st.qs.length * 100), st.miss); else { draw(); } }
+    else if (a === 'chDraw') {
+      const m = mission(), e = chOf(m) || {}, live = e.live || [];
+      let pool = m.phrasal_verbs.map(p => p.phrasal).filter(p => !live.includes(p));
+      if (!pool.length) pool = m.phrasal_verbs.map(p => p.phrasal);
+      chSave(m, { drawn: shuffle(pool).slice(0, LIVE_N), used: [], live: pool.length === m.phrasal_verbs.length ? [] : live, done: e.done || 0, ts: Date.now() });
+    }
+    else if (a === 'chUse') { const m = mission(); chSave(m, toggleUse(chOf(m), v, 'self')); }
     else if (a === 'ml') { st.sel = +v; st.wrong = null; draw(); }
     else if (a === 'mr') {
       if (st.sel == null) { toast?.('Najpierw kliknij phrasal po lewej.'); return; }
@@ -162,8 +207,11 @@ export function mountPhrasal(root, ctx) {
   root.innerHTML = '<p class="note">Wczytuję misje…</p>';
   load();
 
-  return function unmount() {
+  const unmount = function () {
     alive = false;
     root.removeEventListener('click', onClick); root.removeEventListener('submit', onSubmit); root.removeEventListener('keydown', onKey);
   };
+  // Wołane przez app.js, gdy zmieni się wyzwanie w Firestore (np. lektorka coś odhaczy).
+  unmount.refresh = () => { if (alive && data && !act) draw(); };
+  return unmount;
 }

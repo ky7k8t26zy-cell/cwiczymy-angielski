@@ -64,6 +64,15 @@ service cloud.firestore {
         && (!('topic' in d) || (d.topic is string && d.topic.size() <= 120));
     }
 
+    // Mission Phrasal Verbs, wyzwanie „Użyj na żywo”: kursant i lektorka mogą odhaczać użyte phrasale.
+    match /challenges/{uid} {
+      allow read, delete: if isSelf(uid) || isTeacher();
+      allow create, update: if (isSelf(uid) || isTeacher())
+        && request.resource.data.keys().hasOnly(['name', 'm', 'updated'])
+        && request.resource.data.m is map
+        && request.resource.data.m.size() <= 10;
+    }
+
     match /users/{uid} {
       allow read: if isSelf(uid) || isTeacher();
       allow create, update: if isSelf(uid) && validProfile(request.resource.data);
