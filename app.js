@@ -1,6 +1,6 @@
 import { firebaseConfig } from './config.js';
 import { mountSpeak, STEPS, streakOf as speakStreak } from './speak.js?v=20261217h';
-import { mountPhrasal, toggleUse, liveDone } from './phrasal.js?v=20261218a';
+import { mountPhrasal, toggleUse, liveDone, PV_ACTS } from './phrasal.js?v=20261218a';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
@@ -29,7 +29,7 @@ const ACTS = {
 
 let me = null, isGoogle = false, ownerUid = null, owner = false, pendingName = '';
 let sets = [], setsReady = false, results = [], lvlFilter = '', loadErr = '';
-let prog = { name: '', sets: {}, days: [] }, progReady = false;
+let prog = { name: '', sets: {}, days: [], ans: {}, hist: [], talks: [] }, progReady = false, viewR = null;
 let tab = 'home', cur = null, act = null, st = null, edit = null, delAsk = null, busy = false;
 let unsubs = [], speakOff = null, pvOff = null, myCh = null, challenges = [], learners = [], speakTopics = [];
 const isFuture = d => /^\d{4}-\d\d-\d\d$/.test(d || '') && d > today();
@@ -86,15 +86,52 @@ function embed(url) {
 function merge(a, b) {
   const out = { name: b.name || a.name || '', sets: {}, days: [...new Set([...(a.days || []), ...(b.days || [])])].sort().slice(-120) };
   for (const src of [a, b]) for (const [k, v] of Object.entries(src.sets || {})) { const o = out.sets[k] || (out.sets[k] = { best: {}, last: 0 }); o.last = Math.max(o.last, v.last || 0); for (const [x, y] of Object.entries(v.best || {})) o.best[x] = Math.max(o.best[x] || 0, y || 0); }
+  out.ans = {};
+  for (const src of [a, b]) for (const [k, v] of Object.entries(src.ans || {})) for (const [x, y] of Object.entries(v || {})) { const o = out.ans[k] || (out.ans[k] = {}); if (y && (!o[x] || (y.ts || 0) > (o[x].ts || 0))) o[x] = y; }
+  const uniq = (xs, key) => { const m = new Map(); for (const x of xs) if (x && x.ts) m.set(key(x), x); return [...m.values()].sort((p, q) => p.ts - q.ts); };
+  out.hist = uniq([...(a.hist || []), ...(b.hist || [])], x => x.ts + x.act).slice(-300);
+  out.talks = uniq([...(a.talks || []), ...(b.talks || [])], x => x.ts).slice(-20);
   return out;
 }
 async function loadProg() { const snap = await getDoc(doc(db, 'results', me.uid)); if (snap.exists()) { const d = snap.data(); prog = merge(prog, d); if (!prog.name && d.name) prog.name = d.name; } progReady = true; }
 async function saveProg() { if (!me) return; try { if (!progReady) await loadProg(); await setDoc(doc(db, 'results', me.uid), JSON.parse(JSON.stringify({ ...prog, google: isGoogle, updated: Date.now() }))); } catch (e) { console.warn(e); toast('Wynik widzisz tutaj, ale nie udało się go zapisać.'); } }
-function record(id, a, pct) { const s = prog.sets[id] || (prog.sets[id] = { best: {}, last: 0 }); s.best[a] = Math.max(s.best[a] || 0, pct); s.last = Date.now(); const t = today(); if (!prog.days.includes(t)) { prog.days.push(t); prog.days = prog.days.slice(-120); } renderStats(); saveProg(); }
+function record(id, a, pct, items) { const s = prog.sets[id] || (prog.sets[id] = { best: {}, last: 0 }), ts = Date.now(); s.best[a] = Math.max(s.best[a] || 0, pct); s.last = ts; (prog.ans[id] || (prog.ans[id] = {}))[a] = { ts, pct, items: (items || []).slice(0, 40) }; prog.hist = [...(prog.hist || []), { ts, set: id, act: a, pct }].slice(-300); const t = today(); if (!prog.days.includes(t)) { prog.days.push(t); prog.days = prog.days.slice(-120); } renderStats(); saveProg(); }
 function streakOf(days) { const s = new Set(days || []); let n = 0; const d = new Date(); if (!s.has(fmt(d))) d.setDate(d.getDate() - 1); while (s.has(fmt(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
 const doneOf = p => Object.values(p.sets || {}).reduce((n, s) => n + Object.keys(s.best || {}).length, 0);
 function avgOf(p) { const v = Object.values(p.sets || {}).flatMap(s => Object.values(s.best || {})); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; }
 const lastOf = r => Math.max(0, ...Object.values(r.sets || {}).map(s => s.last || 0));
+const cut = (t, n = 300) => String(t ?? '').slice(0, n);
+const logItem = (q, a, c, ok) => (st.log || (st.log = [])).push({ q: cut(q), a: cut(a), c: cut(c), ok: !!ok });
+const shortDate = ts => new Date(ts).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' });
+function answersHtml(items, forTeacher) {
+  if (!items?.length) return '<p class="small mute">W tym ćwiczeniu nie ma odpowiedzi do pokazania.</p>';
+  return `<ol class="ans">${items.map(x => `<li class="${x.ok ? 'ok' : 'bad'}"><span class="mk">${x.ok ? '✓' : '✗'}</span><div><div>${esc(x.q)}</div><div class="small">${x.ok || forTeacher ? 'Odpowiedź' : 'Twoja odpowiedź'}: <b>${esc(x.a || '(brak)')}</b>${x.ok ? '' : ` · poprawnie: <b>${esc(x.c)}</b>`}</div></div></li>`).join('')}</ol>`;
+}
+function renderProgress(p, forTeacher) {
+  const setName = id => sets.find(x => x.id === id)?.title || (/^pv-/.test(id) ? 'Mission Phrasal Verbs: misja ' + id.slice(3) : 'Usunięty zestaw');
+  const days = new Set(p.days || []), cal = [], d = new Date(); d.setDate(d.getDate() - 27);
+  for (let i = 0; i < 28; i++) { const k = fmt(d); cal.push(`<i class="${days.has(k) ? 'on' : ''}" title="${esc(plDate(k))}"></i>`); d.setDate(d.getDate() + 1); }
+  const a = avgOf(p), week = (p.hist || []).filter(h => h.ts > Date.now() - 7 * 864e5).length;
+  const ids = Object.keys(p.sets || {}).sort((x, y) => (p.sets[y].last || 0) - (p.sets[x].last || 0));
+  const hist = (p.hist || []);
+  const setsHtml = ids.map(id => {
+    const best = p.sets[id].best || {}, ans = p.ans?.[id] || {};
+    const AN = /^pv-/.test(id) ? PV_ACTS : ACTS; const rows = Object.keys(AN).filter(k => best[k] != null).map(k => { const last = ans[k], tries = hist.filter(h => h.set === id && h.act === k), first = tries[0];
+      return `<div class="pr-act"><div class="pr-row"><strong>${esc(AN[k][0])}</strong><span class="small mute">${last ? 'ostatnio ' + esc(shortDate(last.ts)) + ': ' + last.pct + '% · ' : ''}najlepiej: <b>${best[k]}%</b>${tries.length > 1 ? ` · podejść: ${tries.length}${first && last && last.pct > first.pct ? ` · postęp +${last.pct - first.pct} pkt` : ''}` : ''}</span></div>${last?.items?.length ? `<details><summary>${forTeacher ? 'Zobacz odpowiedzi' : 'Zobacz moje odpowiedzi'}</summary>${answersHtml(last.items, forTeacher)}</details>` : ''}</div>`; }).join('');
+    return `<div class="pr-set"><h3>${esc(setName(id))}</h3>${rows}</div>`;
+  }).join('');
+  const talks = (p.talks || []).slice().reverse();
+  const talksHtml = talks.map(t => `<details class="pr-set"><summary><strong>${esc(shortDate(t.ts))}</strong> · ${esc(t.name || '')}${t.topic ? ' · ' + esc(t.topic) : ''}</summary><div class="talk">${(t.log || []).map(([w, x]) => `<p class="${w === 'me' ? 'me' : 'ai'}"><b>${w === 'me' ? (forTeacher ? esc(p.name || 'Kursant') : 'Ty') : 'Rozmówca'}:</b> ${esc(x)}</p>`).join('') || '<p class="mute small">Brak zapisanych wypowiedzi.</p>'}</div></details>`).join('');
+  return `<div class="pr-tiles"><div><b>${streakOf(p.days)}</b><span>dni z rzędu</span></div><div><b>${week}</b><span>ćwiczeń w tym tygodniu</span></div><div><b>${doneOf(p)}</b><span>ukończonych ćwiczeń</span></div><div><b>${a == null ? '–' : a + '%'}</b><span>średni wynik</span></div></div>
+  <section class="pr-cal"><h3>Ostatnie 4 tygodnie</h3><div class="cal">${cal.join('')}</div><p class="small mute">Kolorowy kwadrat to dzień, w którym ${forTeacher ? 'kursant ćwiczył' : 'ćwiczyłaś/eś'}.</p></section>
+  <h2 class="h">Zestawy</h2>${setsHtml || `<p class="mute">${forTeacher ? 'Ten kursant nie zrobił jeszcze żadnego ćwiczenia.' : 'Zrób pierwsze ćwiczenie, a tutaj zobaczysz swoje wyniki i odpowiedzi.'}</p>`}
+  <h2 class="h">Rozmowy w „Mów śmiało”</h2>${talksHtml || `<p class="mute">${forTeacher ? 'Brak zapisanych rozmów.' : 'Tutaj pojawią się Twoje wypowiedzi z „Mów śmiało”.'}</p>`}`;
+}
+function renderMe() { app.innerHTML = `<h2 class="h">Moje postępy</h2>${renderProgress(prog, false)}`; }
+function renderLearner() {
+  const r = results.find(x => x.id === viewR); if (!r) { viewR = null; return renderTeacher(); }
+  app.innerHTML = `<button class="back" data-a="lback">← Wróć do panelu</button><h2 class="h">${esc(r.name || 'Bez imienia')}</h2>${renderProgress(r, true)}`;
+}
 
 /* ---------- chrome ---------- */
 function renderStats() {
@@ -102,7 +139,7 @@ function renderStats() {
   const n = streakOf(prog.days);
   statsEl.innerHTML = `<span>Cześć, <b>${esc(prog.name || 'kursancie')}</b>!</span><span>Seria: <b>${n}</b> ${n === 1 ? 'dzień' : 'dni'}</span><span>Ukończone ćwiczenia: <b>${doneOf(prog)}</b></span>`;
 }
-function renderNav() { nav.innerHTML = me ? `<button data-tab="home" class="${tab !== 'teacher' && tab !== 'speak' && tab !== 'pv' ? 'on' : ''}">Materiały</button><button data-tab="speak" class="${tab === 'speak' ? 'on' : ''}">Mów śmiało</button><button data-tab="pv" class="${tab === 'pv' ? 'on' : ''}">Mission Phrasal Verbs</button>` + (owner ? `<button data-tab="teacher" class="${tab === 'teacher' ? 'on' : ''}">Panel nauczyciela</button>` : '') : ''; }
+function renderNav() { nav.innerHTML = me ? `<button data-tab="home" class="${tab !== 'teacher' && tab !== 'speak' && tab !== 'pv' && tab !== 'me' ? 'on' : ''}">Materiały</button><button data-tab="speak" class="${tab === 'speak' ? 'on' : ''}">Mów śmiało</button><button data-tab="pv" class="${tab === 'pv' ? 'on' : ''}">Mission Phrasal Verbs</button><button data-tab="me" class="${tab === 'me' ? 'on' : ''}">Moje postępy</button>` + (owner ? `<button data-tab="teacher" class="${tab === 'teacher' ? 'on' : ''}">Panel nauczyciela</button>` : '') : ''; }
 function renderFoot() {
   if (!me) { foot.innerHTML = ''; return; }
   const parts = [];
@@ -120,9 +157,9 @@ function render() {
   if (tab !== 'pv' || !me) leavePv();
   if (!me) return renderLogin();
   if (tab === 'pv') { if (!pvOff) pvOff = mountPhrasal(app, { record, prog: () => prog, toast, say: canSay ? speak : null, ch: () => myCh, saveCh: saveMyCh }); return; }
-  if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast, topics: () => speakTopics.filter(t => !isFuture(t.from) && t.topic) }); return; }
-  if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
-function safeRender() { if (!me || tab === 'home' || (tab === 'teacher' && !edit) || (tab === 'set' && !act)) render(); }
+  if (tab === 'speak') { if (!speakOff) speakOff = mountSpeak(app, { db, uid: me.uid, name: prog.name, toast, topics: () => speakTopics.filter(t => !isFuture(t.from) && t.topic), onTalk: t => { prog.talks = [...(prog.talks || []), { ts: Date.now(), name: cut(t.name, 60), topic: cut(t.topic, 120), log: (t.log || []).slice(0, 30).map(([w, x]) => [w === 'me' ? 'me' : 'ai', cut(x)]) }].slice(-20); saveProg(); } }); return; }
+  if (tab === 'me') renderMe(); else if (tab === 'teacher') renderTeacher(); else if (tab === 'set' && cur) renderSet(); else renderHome(); }
+function safeRender() { if (!me || tab === 'home' || tab === 'me' || (tab === 'teacher' && !edit) || (tab === 'set' && !act)) render(); }
 
 function renderLogin() {
   app.innerHTML = `<div class="login"><h2>Witaj!</h2><p>Wpisz swoje imię i zaczynamy. Nie musisz zakładać konta.</p>
@@ -187,7 +224,7 @@ function start(a) {
   if (a === 'read') st = { text: i.text, link: i.link };
   render();
 }
-function finish(pct) { record(cur, act, pct); st = { done: true, pct }; render(); }
+function finish(pct) { const items = st.log || []; record(cur, act, pct, items); st = { done: true, pct, items }; render(); }
 const head = (n, t) => `<button class="back" data-a="leave">← Wróć do zestawu</button><div class="prog"><span>${ACTS[act][0]}</span><span>${t != null ? `${Math.min(n + 1, t)} / ${t}` : ''}</span></div>`;
 const nextBtn = () => `<button type="button" data-a="next">${st.i + 1 < st.qs.length ? 'Dalej' : 'Zobacz wynik'}</button>`;
 
@@ -195,7 +232,7 @@ function renderAct(s) {
   let h = '';
   if (st.done) {
     const m = st.pct >= 90 ? 'Świetnie! Brawo!' : st.pct >= 70 ? 'Bardzo dobrze!' : st.pct >= 50 ? 'Nieźle, powtórz jeszcze raz.' : 'Warto to jeszcze poćwiczyć.';
-    h = `<button class="back" data-a="leave">← Wróć do zestawu</button><div class="done"><div class="big">${st.pct}%</div><h2 style="margin:14px 0 6px">${m}</h2><p class="mute">${esc(ACTS[act][0])} · ${esc(s.title)}</p><div class="row"><button data-a="act" data-v="${act}">Jeszcze raz</button><button class="ghost" data-a="leave">Inne ćwiczenie</button></div></div>`;
+    h = `<button class="back" data-a="leave">← Wróć do zestawu</button><div class="done"><div class="big">${st.pct}%</div><h2 style="margin:14px 0 6px">${m}</h2><p class="mute">${esc(ACTS[act][0])} · ${esc(s.title)}</p><div class="row"><button data-a="act" data-v="${act}">Jeszcze raz</button><button class="ghost" data-a="leave">Inne ćwiczenie</button></div></div>${st.items?.length ? `<details class="pr-set" style="margin-top:18px"><summary>Zobacz moje odpowiedzi</summary>${answersHtml(st.items)}</details>` : ''}`;
   } else if (act === 'flash') {
     const w = st.q[0], done = st.total - st.q.length;
     h = head(done, st.total) + `<button class="flash" data-a="flip" aria-label="Odwróć kartę"><span class="w">${esc(w.en)}</span>${st.flip ? `<span class="t">${esc(w.pl)}</span>${w.ex ? `<span class="ex">${esc(w.ex)}</span>` : ''}` : '<span class="mute small">Kliknij, aby zobaczyć tłumaczenie</span>'}</button><div class="row" style="justify-content:center">${say(w.en + (st.flip && w.ex ? '. ' + w.ex : ''))}</div><div class="row">${st.flip ? '<button class="ghost" data-a="again">Jeszcze nie umiem</button><button data-a="know">Umiem</button>' : '<button data-a="flip">Pokaż tłumaczenie</button>'}</div>`;
@@ -236,7 +273,9 @@ function checkGaps() {
     inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good);
     if (good) ok++; else inp.insertAdjacentHTML('afterend', `<span class="fix">→ ${esc(a.split('/')[0])}</span>`);
   });
-  const pct = Math.round(ok / ans.length * 100); record(cur, 'gaps', pct);
+  const log = []; let k = 0; const vals = [...document.querySelectorAll('#gw input')].map(i => i.value.trim());
+  for (const parts of st.items) { const q = parts.map(p => p.a != null ? '___' : p.t).join(''); for (const p of parts) if (p.a != null) { const v = vals[k++] || ''; log.push({ q: cut(q), a: cut(v), c: cut(p.a.split('/')[0]), ok: alts(p.a).includes(norm(v)) }); } }
+  const pct = Math.round(ok / ans.length * 100); record(cur, 'gaps', pct, log);
   document.getElementById('gr').innerHTML = `<div class="fb ${pct >= 70 ? 'ok' : 'bad'}">Wynik: ${ok} z ${ans.length} (${pct}%)</div><div class="row"><button data-a="act" data-v="gaps">Spróbuj ponownie</button><button class="ghost" data-a="leave">Inne ćwiczenie</button></div>`;
 }
 
@@ -244,11 +283,12 @@ function checkGaps() {
 function renderTeacher() {
   if (!owner) { tab = 'home'; return render(); }
   if (edit) return renderEditor();
+  if (viewR) return renderLearner();
   const list = sets.slice().sort((a, b) => (b.created || 0) - (a.created || 0));
   const rs = results.filter(r => r.id !== me.uid || doneOf(r) > 0).sort((a, b) => lastOf(b) - lastOf(a));
   app.innerHTML = `<div class="panel"><section><div class="top"><h2 class="h" style="margin:0">Twoje zestawy</h2><div class="row" style="margin:0"><button data-a="new">+ Nowy zestaw</button>${list.length ? '' : '<button class="ghost" data-a="sample">Przykładowy zestaw</button>'}</div></div>
   ${list.length ? `<div class="list">${list.map(s => `<div class="item"><div><strong>${esc(s.title || 'Bez tytułu')}</strong> ${s.level ? `<span class="lvl">${esc(s.level)}</span>` : ''} ${s.visible === false ? '<span class="lvl" style="background:var(--sun);color:#1f1c2e">Szkic</span>' : fromBadge(s.from)}<div class="small mute">${esc(metaText(s))}</div></div><div class="btns"><button class="ghost small" data-a="open" data-v="${esc(s.id)}">Podgląd</button><button class="ghost small" data-a="edit" data-v="${esc(s.id)}">Edytuj</button><button class="ghost small" data-a="vis" data-v="${esc(s.id)}">${s.visible === false ? 'Pokaż kursantom' : 'Ukryj'}</button><button class="small" style="background:${delAsk === s.id ? 'var(--bad)' : 'transparent'};color:${delAsk === s.id ? '#fff' : 'var(--bad)'};border:2px solid var(--line)" data-a="del" data-v="${esc(s.id)}">${delAsk === s.id ? 'Na pewno usunąć?' : 'Usuń'}</button></div></div>`).join('')}</div>` : '<p class="mute">Nie masz jeszcze zestawów. Kliknij „Nowy zestaw”.</p>'}</section>
-  <section><h2 class="h">Postępy kursantów</h2>${rs.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Ostatnio</th><th>Seria</th><th>Ukończone</th><th>Średni wynik</th><th></th></tr></thead><tbody>${rs.map(r => { const a = avgOf(r), l = lastOf(r); return `<tr><td><strong>${esc(r.name || 'Bez imienia')}</strong>${r.id === me.uid ? ' <span class="small mute">(Ty)</span>' : ''}</td><td>${l ? esc(new Date(l).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })) : '–'}</td><td>${streakOf(r.days)} dni</td><td>${doneOf(r)}</td><td>${a == null ? '–' : a + '%'}</td><td>${r.id === me.uid ? '' : `<button class="small ghost" data-a="rmres" data-v="${esc(r.id)}">${delAsk === 'r:' + r.id ? 'Na pewno?' : 'Usuń'}</button>`}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Gdy kursanci zaczną ćwiczyć, zobaczysz tu ich wyniki.</p>'}</section>
+  <section><h2 class="h">Postępy kursantów</h2>${rs.length ? `<table class="stack"><thead><tr><th>Kursant</th><th>Ostatnio</th><th>Seria</th><th>Ukończone</th><th>Średni wynik</th><th></th></tr></thead><tbody>${rs.map(r => { const a = avgOf(r), l = lastOf(r); return `<tr><td><strong>${esc(r.name || 'Bez imienia')}</strong>${r.id === me.uid ? ' <span class="small mute">(Ty)</span>' : ''}</td><td>${l ? esc(new Date(l).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })) : '–'}</td><td>${streakOf(r.days)} dni</td><td>${doneOf(r)}</td><td>${a == null ? '–' : a + '%'}</td><td><button class="small ghost" data-a="viewr" data-v="${esc(r.id)}">Odpowiedzi</button> ${r.id === me.uid ? '' : `<button class="small ghost" data-a="rmres" data-v="${esc(r.id)}">${delAsk === 'r:' + r.id ? 'Na pewno?' : 'Usuń'}</button>`}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Gdy kursanci zaczną ćwiczyć, zobaczysz tu ich wyniki.</p>'}</section>
   ${topicsSection()}
   ${speakSection()}
   ${challengeSection()}
@@ -462,15 +502,15 @@ async function becomeTeacher() {
 }
 function startTeacher() {
   if (startTeacher.on) return; startTeacher.on = true;
-  unsubs.push(onSnapshot(collection(db, 'challenges'), snap => { challenges = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit) render(); }, e => console.warn(e)));
-  unsubs.push(onSnapshot(collection(db, 'results'), snap => { results = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit) render(); }, e => console.warn(e)));
+  unsubs.push(onSnapshot(collection(db, 'challenges'), snap => { challenges = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit && !viewR) render(); }, e => console.warn(e)));
+  unsubs.push(onSnapshot(collection(db, 'results'), snap => { results = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit && !viewR) render(); }, e => console.warn(e)));
   unsubs.push(onSnapshot(collection(db, 'users'), snap => { learners = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (tab === 'teacher' && !edit) render(); }, e => console.warn(e)));
 }
 function stopAll() { leaveSpeak(); unsubs.forEach(u => { try { u(); } catch { } }); unsubs = []; startTeacher.on = false; }
 
 onAuthStateChanged(auth, async u => {
   stopAll();
-  me = u; sets = []; setsReady = false; results = []; learners = []; prog = { name: '', sets: {}, days: [] }; progReady = false; owner = false; tab = 'home'; cur = null; act = null; edit = null;
+  me = u; sets = []; setsReady = false; results = []; learners = []; prog = { name: '', sets: {}, days: [], ans: {}, hist: [], talks: [] }; progReady = false; viewR = null; owner = false; tab = 'home'; cur = null; act = null; edit = null;
   if (!u) { render(); return; }
   isGoogle = u.providerData.some(p => p.providerId === 'google.com');
   const timer = setTimeout(() => { if (!setsReady) { loadErr = 'Nie udało się wczytać materiałów. Odśwież stronę.'; safeRender(); } }, 12000);
@@ -486,7 +526,7 @@ onAuthStateChanged(auth, async u => {
 });
 
 /* ---------- events ---------- */
-nav.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; cur = null; act = null; edit = null; render(); scrollTo(0, 0); });
+nav.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; cur = null; act = null; edit = null; viewR = null; render(); scrollTo(0, 0); });
 foot.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
   if (a === 'link') linkGoogle();
   if (a === 'logout') signOut(auth);
@@ -526,10 +566,10 @@ app.addEventListener('click', async e => {
   else if (a === 'say') speak(v);
   else if (a === 'sayText') speak(st.text);
   else if (a === 'flip') { st.flip = !st.flip; render(); }
-  else if (a === 'know' || a === 'again') { const w = st.q.shift(); if (a === 'know') { if (!st.miss.has(w)) st.first.add(w); } else { st.miss.add(w); st.q.push(w); } st.flip = false; if (!st.q.length) finish(Math.round(st.first.size / st.total * 100)); else render(); }
-  else if (a === 'pick') { if (st.pick != null) return; st.pick = +v; const q = st.qs[st.i]; if (act === 'choose' ? q.opts[st.pick] === q.w : st.pick === q.ans) st.ok++; render(); }
+  else if (a === 'know' || a === 'again') { const w = st.q.shift(); if (a === 'know') { if (!st.miss.has(w)) st.first.add(w); } else { st.miss.add(w); st.q.push(w); } st.flip = false; if (!st.q.length) { st.log = []; for (const x of shuffle([...st.first, ...st.miss])) logItem(x.en, st.first.has(x) ? 'umiem' : 'jeszcze nie umiem', x.pl, st.first.has(x)); finish(Math.round(st.first.size / st.total * 100)); } else render(); }
+  else if (a === 'pick') { if (st.pick != null) return; st.pick = +v; const q = st.qs[st.i], isC = act === 'choose', good = isC ? q.opts[st.pick] === q.w : st.pick === q.ans; if (good) st.ok++; if (isC) logItem('Jak po angielsku: ' + q.w.pl + '?', q.opts[st.pick].en, q.w.en, good); else logItem(q.q, q.opts[st.pick], q.opts[q.ans], good); render(); }
   else if (a === 'skip') { st.res = { ok: false, val: document.getElementById('wi').value }; render(); }
-  else if (a === 'next') { st.i++; st.pick = null; st.res = null; if (st.i >= st.qs.length) finish(Math.round(st.ok / st.qs.length * 100)); else render(); }
+  else if (a === 'next') { if ((act === 'write' || act === 'translate') && st.res) { const w = st.qs[st.i]; logItem(act === 'write' ? 'Napisz po angielsku: ' + w.pl : w.pl, st.res.val.trim() || '(nie wiem)', w.en.split('/').map(x => x.trim()).join(' / '), st.res.ok); } st.i++; st.pick = null; st.res = null; if (st.i >= st.qs.length) finish(Math.round(st.ok / st.qs.length * 100)); else render(); }
   else if (a === 'check') checkGaps();
   else if (a === 'trSkip') { st.res = { ok: false, judged: true, val: document.getElementById('ti').value }; render(); }
   else if (a === 'trOk') { st.ok++; st.res.ok = true; st.res.judged = true; render(); }
@@ -538,7 +578,7 @@ app.addEventListener('click', async e => {
   else if (a === 'lcheck') {
     if (st.checked) return; st.checked = true; let ok = 0;
     document.querySelectorAll('#lq .opts').forEach((g, qi) => { const q = st.qs[qi]; g.querySelectorAll('button').forEach((x, j) => { x.classList.remove('sel'); if (j === q.ans) x.classList.add('ok'); else if (j === st.picks[qi]) x.classList.add('bad'); }); if (st.picks[qi] === q.ans) ok++; });
-    const pct = Math.round(ok / st.qs.length * 100); record(cur, 'listen', pct);
+    const pct = Math.round(ok / st.qs.length * 100); record(cur, 'listen', pct, st.qs.map((q, qi) => ({ q: cut(q.q), a: cut(st.picks[qi] != null ? q.opts[st.picks[qi]] : '(brak)'), c: cut(q.opts[q.ans]), ok: st.picks[qi] === q.ans })));
     document.getElementById('lr').innerHTML = `<div class="fb ${pct >= 70 ? 'ok' : 'bad'}">Wynik: ${ok} z ${st.qs.length} (${pct}%)</div><div class="row"><button data-a="act" data-v="listen">Posłuchaj jeszcze raz</button><button class="ghost" data-a="leave">Inne ćwiczenie</button></div>`;
   }
   else if (a === 'readDone') finish(100);
@@ -552,6 +592,8 @@ app.addEventListener('click', async e => {
     const [uid, k, ...rest] = v.split('|'), p = rest.join('|'), c = challenges.find(x => x.id === uid), e = c?.m?.[k]; if (!e) return;
     try { await setDoc(doc(db, 'challenges', uid), { m: { [k]: toggleUse(e, p, 'teacher') }, updated: Date.now() }, { merge: true }); } catch (er) { console.warn(er); toast('Nie udało się zapisać. Sprawdź, czy wkleiłaś nowe zasady w Firebase.'); }
   }
+  else if (a === 'viewr') { viewR = v; render(); scrollTo(0, 0); }
+  else if (a === 'lback') { viewR = null; render(); scrollTo(0, 0); }
   else if (a === 'new') { tab = 'teacher'; edit = {}; act = null; render(); scrollTo(0, 0); }
   else if (a === 'sample') { try { await setDoc(doc(db, 'sets', 'sample-travel'), { ...SAMPLE, created: Date.now(), updated: Date.now() }); toast('Dodano przykładowy zestaw.'); } catch { toast('Nie udało się dodać zestawu.'); } }
   else if (a === 'edit') { const s = sets.find(x => x.id === v); if (s) { tab = 'teacher'; edit = { ...s }; act = null; render(); scrollTo(0, 0); } }

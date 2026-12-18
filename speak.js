@@ -244,6 +244,7 @@ export function mountSpeak(root, ctx) {
     if (!t.days.includes(s.date)) t.days = [...t.days, s.date].sort().slice(-120);
     P.stats = t; if (levelUp) P.level = Math.min(5, P.level + 1);
     recent = [...recent, s].slice(-8);
+    try { ctx.onTalk?.({ name: ex.name, topic: ex.topic, log: ex.log.length ? ex.log : ex.said.map(t => ['me', t]) }); } catch (e) { console.warn(e); }
     try { await addDoc(sessRef, s); await save(); }
     catch (e) { console.warn(e); toast('Ćwiczenie widzisz tutaj, ale nie udało się go zapisać.'); }
     view = 'home'; draw();
