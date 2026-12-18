@@ -293,6 +293,7 @@ function renderTeacher() {
   ${speakSection()}
   ${challengeSection()}
   <section class="help"><strong>Jak dać dostęp kursantom?</strong> Wyślij im po prostu adres tej strony: <code>${esc(location.origin + location.pathname)}</code>. Na telefonie mogą wybrać w przeglądarce „Dodaj do ekranu głównego”, a wtedy będą mieć ikonkę jak w aplikacji.</section>
+  <section class="help" style="margin-bottom:14px"><strong>Wklej zestaw z Claude</strong><p style="margin:4px 0 10px">W wersji Claude kliknij przy zestawie „Kopiuj dla kursantów”, a potem wklej tutaj i kliknij „Dodaj zestaw”.</p><textarea id="pasteSet" rows="3" placeholder="Wklej tutaj skopiowany zestaw" style="width:100%"></textarea><div class="row" style="margin:10px 0 0"><button class="small" data-a="pasteSet">Dodaj zestaw</button></div></section>
   <section class="help"><strong>Kopia zapasowa</strong><p style="margin:4px 0 10px">Pobierz wszystkie zestawy do pliku albo wczytaj je z wcześniej pobranej kopii.</p><div class="row" style="margin:0"><button class="ghost small" data-a="export">Pobierz kopię materiałów</button><label class="small" style="align-self:center;font-weight:700;cursor:pointer;color:var(--link)">Wczytaj kopię<input type="file" id="imp" accept="application/json,.json" style="display:none"></label></div></section></div>`;
 }
 
@@ -459,6 +460,19 @@ function exportSets() {
   a.href = URL.createObjectURL(blob); a.download = 'cwiczymy-angielski-kopia-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+async function saveImported(arr) {
+  let n = 0;
+  for (const s of arr) { if (!s || typeof s !== 'object' || !s.title) continue; const o = {}; for (const k of FIELDS) o[k] = String(s[k] ?? ''); o.visible = s.visible !== false; o.created = +s.created || Date.now(); o.updated = Date.now(); const id = /^[\w-]{1,60}$/.test(s.id || '') ? s.id : newId(); await setDoc(doc(db, 'sets', id), o); n++; }
+  return n;
+}
+async function pasteSet() {
+  const t = document.getElementById('pasteSet'), raw = (t?.value || '').trim(); if (!raw || busy) return;
+  let data; try { const a = raw.search(/[[{]/); data = JSON.parse(raw.slice(a)); } catch { toast('Nie udało się odczytać zestawu. Skopiuj go w Claude jeszcze raz i wklej całość.'); return; }
+  busy = true;
+  try { const arr = Array.isArray(data) ? data : [data], ex = arr.filter(s => s?.id && sets.some(x => x.id === s.id)).length, n = await saveImported(arr); if (!n) toast('W tym tekście nie ma zestawu.'); else { t.value = ''; toast(n === 1 ? (ex ? 'Zaktualizowano zestaw. Kursanci już go widzą.' : 'Dodano zestaw. Kursanci już go widzą.') : `Dodano zestawy: ${n}.`); } }
+  catch (e) { console.warn(e); toast('Nie udało się zapisać zestawu. Spróbuj jeszcze raz.'); }
+  busy = false;
+}
 async function importSets(file) {
   try {
     const arr = JSON.parse(await file.text()); if (!Array.isArray(arr)) throw 0;
@@ -601,6 +615,7 @@ app.addEventListener('click', async e => {
   else if (a === 'copyPrompt') { try { await navigator.clipboard.writeText(CLAUDE_PROMPT); toast('Skopiowano polecenie. Wklej je w Claude razem z PDF-em.'); } catch { const t = document.getElementById('aijson'); t.value = CLAUDE_PROMPT; t.select(); toast('Zaznaczyłam polecenie w polu. Skopiuj je (Ctrl+C), a potem wyczyść pole.'); } }
   else if (a === 'fill') fillFromPaste();
   else if (a === 'export') exportSets();
+  else if (a === 'pasteSet') pasteSet();
   else if (a === 'vis') { const s = sets.find(x => x.id === v); if (s) { const { id, ...rest } = s; try { await setDoc(doc(db, 'sets', v), { ...rest, visible: s.visible === false, updated: Date.now() }); } catch { toast('Nie udało się zmienić.'); } } }
   else if (a === 'tEdit') { tEdit = speakTopics.find(t => t.id === v) || null; render(); document.getElementById('tp')?.scrollIntoView({ block: 'center' }); }
   else if (a === 'tCancel') { tEdit = null; render(); }
